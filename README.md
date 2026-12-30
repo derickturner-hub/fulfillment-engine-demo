@@ -4,6 +4,8 @@ A file-backed system for running agency fulfillment work (local SEO, Google Busi
 
 Specialist agents draft the work. A deterministic QA gate checks every asset against the client's rules. Failures get targeted fixes, up to three passes. Anything still failing is published anyway and handed to a person, so the pipeline never stalls and nothing slips through silently.
 
+**See it without installing anything:** [live dashboard](https://claude.ai/artifact/9LK7urN5qbwVRXQhvRUzsb) (results from one run across three fictional clients).
+
 **Try it in under a minute:**
 
 ```bash
