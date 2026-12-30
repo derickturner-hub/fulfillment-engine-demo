@@ -7,5 +7,6 @@
     "name": "Jordan",
     "slack": "@jordan"
   },
-  "demo_note": "Start here. Four asset types in one run: a clean post, a post with contact details in the wrong place, a blog with five different problems fixed over three passes, and a thin city page that a rules engine can't fix, so it goes to a person."
+  "demo_note": "Start here. Four asset types in one run: a clean post, a post with contact details in the wrong place, a blog with five different problems fixed over three passes, and a thin city page that a rules engine can't fix, so it goes to a person.",
+  "brand_color": "#1f5fa8"
 }

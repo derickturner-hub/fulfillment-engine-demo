@@ -50,5 +50,20 @@ test('demo client produces passed, corrected and escalated outcomes plus escalat
   assert.ok(readFileSync(join(root, 'issues', 'issues-log.md'), 'utf8').includes('city-roy-ut'));
   assert.equal(readdirSync(join(root, 'outbox', 'slack')).length, 1);
   assert.ok(existsSync(join(root, 'dashboard', 'data', 'demo-summit-ridge-plumbing.json')));
-  assert.equal(readdirSync(join(root, 'clients', 'demo-summit-ridge-plumbing', 'published')).length, 4);
+  const published = readdirSync(join(root, 'clients', 'demo-summit-ridge-plumbing', 'published'));
+  assert.equal(published.filter(f => f.endsWith('.json')).length, 4);
+  assert.equal(published.filter(f => f.endsWith('.html')).length, 4, 'one preview page per asset');
+});
+
+test('publisher renders a preview page for every published asset', async () => {
+  const { renderPreview, searchSnippet } = await import('../pipeline/publishers/preview.js');
+  const profile = { name: 'Test Co', city: 'Ogden, UT', booking_url: 'https://example.com/test/book', brand_color: '#123456' };
+  const gbp = renderPreview({ id: 'g', type: 'gbp_post', body: 'Hello <b>there</b>', cta_url: '', image_flag: '' }, profile);
+  assert.match(gbp, /^<!DOCTYPE html>/);
+  assert.match(gbp, /No button/);
+  assert.ok(!gbp.includes('<b>there</b>'), 'GBP text is escaped');
+  const blog = renderPreview({ id: 'b', type: 'blog', title: 'T', body: '<h1>Hi</h1><p>x</p><script>alert(1)</script>' }, profile);
+  assert.match(blog, /<h1>Hi<\/h1>/);
+  assert.ok(!blog.includes('alert(1)'));
+  assert.equal(searchSnippet({ id: 'b', type: 'blog', title: 'T', primary_keyword: 'water heater Ogden' }, profile).url, 'example.com/test/blog/water-heater-ogden');
 });

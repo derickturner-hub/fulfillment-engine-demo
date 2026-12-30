@@ -20,7 +20,7 @@ npm run demo
 npm run serve
 ```
 
-Open http://localhost:4321. Read the "Start here" box, then open a few assets. Each one shows the draft next to what was published, every pass of the fix loop, and the final rule check.
+Open http://localhost:4321. Read the "Start here" box, then open a few assets. Each one shows a preview of the content where it would live (a page on the client's website, or a post on their Google profile) with a Draft / Published toggle, the draft text next to the published text, every pass of the fix loop, and the final rule check.
 
 The terminal output from `npm run demo` tells the same story in text: which assets passed, which were fixed and how, and which were escalated.
 
@@ -68,7 +68,7 @@ Two rules now fail: `no_emojis` and `no_nap_in_body` (Google Business posts shou
 node pipeline/run.js --client demo-summit-ridge-plumbing
 ```
 
-The post that used to pass now shows **CORRECTED in 1 revision**. Open `clients/demo-summit-ridge-plumbing/published/gbp-winter-pipes.json` to see the published version: the emoji is gone and the sentence with the phone number was removed. Your draft file is untouched.
+The post that used to pass now shows **CORRECTED in 1 revision**. Open `clients/demo-summit-ridge-plumbing/published/gbp-winter-pipes.json` to see the published version: the emoji is gone and the sentence with the phone number was removed. Open `gbp-winter-pipes.html` in the same folder in a browser to see it as a Google post. Your draft file is untouched.
 
 ---
 
@@ -166,6 +166,7 @@ Same three-pass limit, same escalation path. This mode is experimental and uses 
 | The rule-based fixer | `pipeline/revisers/mechanical.js` |
 | The 3-pass loop | `pipeline/selfCorrect.js` |
 | Escalation (to-do, issues log, Slack) | `pipeline/escalate.js` |
+| Publishing (renders preview pages; swap for a CMS, GoHighLevel or Google call) | `pipeline/publishers/preview.js` |
 | Each client's settings and drafts | `clients/<client>/` |
 | Agent instructions and per-channel rules | `.claude/agents/`, `domains/*/rules.md` |
 

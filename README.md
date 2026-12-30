@@ -13,7 +13,7 @@ git clone https://github.com/derickturner-hub/fulfillment-engine-demo
 cd fulfillment-engine-demo
 npm run demo     # runs 10 sample assets for 3 fictional clients
 npm run serve    # open http://localhost:4321 to see the dashboard
-npm test         # 16 tests
+npm test         # 17 tests
 ```
 
 Requires Node 18 or newer. No dependencies, no API keys.
@@ -100,7 +100,7 @@ Check a single asset: `node content-review/lib/qaChecklist.js path/to/item.json`
 - **Add a client:** create `clients/<slug>/profile.json` and drop drafts in `clients/<slug>/queue/`, then `node pipeline/run.js --client <slug>`.
 - **Let Claude fix writing problems:** `npm run demo:claude` uses the Claude Code CLI (`claude -p`) on your existing plan to make targeted revisions, including the ones the mechanical reviser can't, like expanding a thin page. Requires Claude Code installed and logged in.
 - **Send real Slack alerts:** set `SLACK_WEBHOOK_URL`. Without it, alerts are written to `outbox/slack/` instead.
-- **Publish for real:** `publish()` in `pipeline/run.js` writes to `clients/<slug>/published/`. Swap it for a WordPress, GoHighLevel or Google Business Profile call.
+- **Publish for real:** `publish()` in `pipeline/run.js` saves each final asset and renders a preview page with `pipeline/publishers/preview.js` (a page on a sample client website, or a mock Google Business post). Swap that publisher for a WordPress, GoHighLevel or Google Business Profile call.
 
 ## Status
 

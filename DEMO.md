@@ -20,8 +20,8 @@ For showing the engine live. Have a terminal open in the repo folder and the das
 Read the output: three clients, ten assets. Each one has a clean post that passes, posts fixed automatically, and one escalation. "Sixteen rule fixes across sixteen passes, and nobody touched it."
 
 **4. Walk the dashboard (90 seconds)**
-- Click the slow drains post. "The draft had a phone number and URL in the body. Google Business rules say those belong in the button. It moved them and set the button."
-- Open the water heater blog. "Five problems. Two fixed per pass, done in three passes. Every pass is logged."
+- Click the slow drains post and flip the preview between Draft and Published. "This is the post on the client's Google profile. The draft had a phone number and URL in the text and no button. Google Business rules say contact details belong in the button. It removed them and set the button."
+- Open the water heater blog. Point at the Google search preview and flip Draft and Published: the title changes from a copy of the headline to a keyword title, and the emoji leaves the page. "Five problems. Two fixed per pass, done in three passes. Every pass is logged."
 - Open the Roy city page. "This one is 455 words; the standard is 1,800. A rules engine can't write 1,300 words, so it didn't pretend to. It published on time and sent this alert to the account manager." Point at the alert on the right.
 
 - Switch the client dropdown to Peak Line Roofing or Brightside Family Dental. "Same engine, same rules, different industry. A roofer and a dental office get the same checks, and each escalation goes to that client's own account manager."

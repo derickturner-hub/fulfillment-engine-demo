@@ -11,6 +11,7 @@
  * Results go to dashboard/data/<slug>.json for the dashboard.
  */
 import { stripTags } from '../content-review/lib/qaUtils.js';
+import { renderPreview, searchSnippet } from './publishers/preview.js';
 import { readFileSync, readdirSync, writeFileSync, mkdirSync, existsSync, rmSync } from 'node:fs';
 import { join, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -40,10 +41,12 @@ export function loadQueue(clientDir) {
     });
 }
 
-function publish(clientDir, item) {
+// "Publish" = save the final asset plus a rendered preview page. Swap this for a CMS, GHL or GBP call.
+function publish(clientDir, item, profile) {
   const out = join(clientDir, 'published');
   mkdirSync(out, { recursive: true });
   writeFileSync(join(out, `${item.id}.json`), JSON.stringify(item, null, 2));
+  writeFileSync(join(out, `${item.id}.html`), renderPreview(item, profile));
 }
 
 // Short before/after view for the dashboard: full text for GBP posts, the opening for long pages.
@@ -88,7 +91,7 @@ export async function runClient(slug, { reviserName = 'mechanical', root = ROOT,
 
   for (const draft of loadQueue(clientDir)) {
     const result = await runSelfCorrection(draft, reviser, { profile, root });
-    publish(clientDir, result.item);
+    publish(clientDir, result.item, profile);
 
     let escalation = null;
     if (result.outcome === 'escalated') {
@@ -113,6 +116,12 @@ export async function runClient(slug, { reviserName = 'mechanical', root = ROOT,
       final_rules: result.report.rules,
       before: snapshot(draft),
       after: snapshot(result.item),
+      preview: {
+        draft_html: renderPreview(draft, profile),
+        published_html: renderPreview(result.item, profile),
+        draft_search: searchSnippet(draft, profile),
+        published_search: searchSnippet(result.item, profile),
+      },
       escalation: escalation ? { channel: escalation.notification.channel, to: escalation.notification.to, message: escalation.notification.message } : null,
     });
 
