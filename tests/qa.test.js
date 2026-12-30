@@ -85,3 +85,10 @@ test('mechanical fixers keep sentences readable', async () => {
   assert.equal(await run('Slow drains rarely fix themselves — they usually mean buildup.'), 'Slow drains rarely fix themselves. They usually mean buildup.');
   assert.equal(await run('This is an HQ priority service.'), 'This is a priority service.');
 });
+
+test('reviser does not claim a fix when nothing changed', async () => {
+  const { mechanicalReviser } = await import('../pipeline/revisers/mechanical.js');
+  const item = { id: 'x', type: 'gbp_post', body: 'Plain text.', cta_url: 'https://example.com', image_flag: 'a.jpg' };
+  const { fixed } = await mechanicalReviser.revise(item, [{ id: 'no_internal_jargon' }], {});
+  assert.deepEqual(fixed, []);
+});

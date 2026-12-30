@@ -3,5 +3,9 @@
   "city": "Boise, ID",
   "note": "Fictional demo client. Not a real business.",
   "booking_url": "https://example.com/peak-line-roofing/book",
-  "account_manager": { "name": "Priya", "slack": "@priya" }
+  "account_manager": {
+    "name": "Priya",
+    "slack": "@priya"
+  },
+  "demo_note": "Brand rules in action. Watch emojis, em dashes and internal jargon get cleaned out of a post, and see what happens when a post is more than twice Google's length limit."
 }

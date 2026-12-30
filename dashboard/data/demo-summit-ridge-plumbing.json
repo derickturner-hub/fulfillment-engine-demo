@@ -3,11 +3,12 @@
     "slug": "demo-summit-ridge-plumbing",
     "name": "Summit Ridge Plumbing",
     "city": "Ogden, UT",
-    "account_manager": "Jordan"
+    "account_manager": "Jordan",
+    "demo_note": "Start here. Four asset types in one run: a clean post, a post with contact details in the wrong place, a blog with five different problems fixed over three passes, and a thin city page that a rules engine can't fix, so it goes to a person."
   },
   "reviser": "mechanical",
   "max_revisions": 3,
-  "generated_at": "2026-12-30T19:40:53.204Z",
+  "generated_at": "2026-12-30T20:56:45.434Z",
   "summary": {
     "total": 4,
     "passed": 1,
@@ -94,6 +95,18 @@
           "detail": "394 characters."
         }
       ],
+      "before": {
+        "title": "GBP post: Winter pipe protection",
+        "text": "Cold snaps are hard on Ogden homes. A few minutes of prep can save you from a burst pipe: disconnect garden hoses, open cabinet doors under sinks on outside walls, and keep the thermostat at 55 degrees or higher when you travel. If a pipe does freeze, shut off the main valve and leave the faucet open while it thaws. Our team can inspect exposed lines and add insulation before the next storm.",
+        "cta_url": "https://example.com/summit-ridge-plumbing/book",
+        "image_flag": "frozen-pipe-photo.jpg"
+      },
+      "after": {
+        "title": "GBP post: Winter pipe protection",
+        "text": "Cold snaps are hard on Ogden homes. A few minutes of prep can save you from a burst pipe: disconnect garden hoses, open cabinet doors under sinks on outside walls, and keep the thermostat at 55 degrees or higher when you travel. If a pipe does freeze, shut off the main valve and leave the faucet open while it thaws. Our team can inspect exposed lines and add insulation before the next storm.",
+        "cta_url": "https://example.com/summit-ridge-plumbing/book",
+        "image_flag": "frozen-pipe-photo.jpg"
+      },
       "escalation": null
     },
     {
@@ -200,6 +213,18 @@
           "detail": "204 characters."
         }
       ],
+      "before": {
+        "title": "GBP post: Slow drains",
+        "text": "Slow drains rarely fix themselves — they usually mean buildup deeper in the line. Our technicians use camera inspection to find the clog and clear it without guesswork. Call us at (801) 555-0142 or visit https://example.com/summit-ridge-plumbing to get on the schedule this week.",
+        "cta_url": "",
+        "image_flag": "drain-camera.jpg"
+      },
+      "after": {
+        "title": "GBP post: Slow drains",
+        "text": "Slow drains rarely fix themselves. They usually mean buildup deeper in the line. Our technicians use camera inspection to find the clog and clear it without guesswork. Use the button below to book a time.",
+        "cta_url": "https://example.com/summit-ridge-plumbing/book",
+        "image_flag": "drain-camera.jpg"
+      },
       "escalation": null
     },
     {
@@ -422,6 +447,18 @@
           "detail": "1550 words."
         }
       ],
+      "before": {
+        "title": "Should You Repair or Replace Your Water Heater?",
+        "text": "If your water heater is more than ten years old and needs a major repair, replacement is usually the better investment. If it is newer and the problem is a single part, a repair often makes sense. This guide walks Ogden homeowners through the signs, costs and tradeoffs so you can decide with confidence, whether you are weighing a simple fix or planning a water heater replacement in Ogden this year. 🔥\nKey Takeaways\nMost tank water heaters last 8 to 12 years in Northern Utah, ...",
+        "cta_url": "",
+        "image_flag": ""
+      },
+      "after": {
+        "title": "Water heater replacement in Ogden | Summit Ridge Plumbing",
+        "text": "If your water heater is more than ten years old and needs a major repair, replacement is usually the better investment. If it is newer and the problem is a single part, a repair often makes sense. This guide walks Ogden homeowners through the signs, costs and tradeoffs so you can decide with confidence, whether you are weighing a simple fix or planning a water heater replacement in Ogden this year.\nKey Takeaways\nMost tank water heaters last 8 to 12 years in Northern Utah, ...",
+        "cta_url": "",
+        "image_flag": ""
+      },
       "escalation": null
     },
     {
@@ -639,6 +676,18 @@
           "detail": "5 <h2> sections; needs 7 to 11."
         }
       ],
+      "before": {
+        "title": "Plumber in Roy, UT | Summit Ridge Plumbing",
+        "text": "Homes in Roy range from 1960s ranch houses near the base to newer builds on the west side, and each era comes with its own plumbing quirks. Summit Ridge Plumbing has worked on both for years. We handle everything from a stubborn kitchen drain to a full repipe, and we explain the problem and the price before any work starts.\nPlumbing Services for Roy Homes\nOur licensed plumbers cover the work most Roy homeowners need, with trucks stocked so most jobs are finished in a single ...",
+        "cta_url": "",
+        "image_flag": ""
+      },
+      "after": {
+        "title": "Plumber in Roy, UT | Summit Ridge Plumbing",
+        "text": "Homes in Roy range from 1960s ranch houses near the base to newer builds on the west side, and each era comes with its own plumbing quirks. Summit Ridge Plumbing has worked on both for years. We handle everything from a stubborn kitchen drain to a full repipe, and we explain the problem and the price before any work starts.\nPlumbing Services for Roy Homes\nOur licensed plumbers cover the work most Roy homeowners need, with trucks stocked so most jobs are finished in a single ...",
+        "cta_url": "",
+        "image_flag": ""
+      },
       "escalation": {
         "channel": "outbox",
         "to": "@jordan",
@@ -652,7 +701,7 @@
       "text": "Plumber in Roy, UT | Summit Ridge Plumbing (city_page) still fails QA after 3 self-correction attempts: word_count_depth, h2_section_depth",
       "done": false,
       "priority": "high",
-      "created_at": "2026-12-30T19:40:53.222Z"
+      "created_at": "2026-12-30T20:56:45.452Z"
     }
   ]
 }

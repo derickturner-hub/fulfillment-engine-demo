@@ -81,7 +81,10 @@ export const mechanicalReviser = {
       if (fixed.length >= FIXES_PER_PASS) break;
       const fix = FIXERS[f.id];
       if (!fix) continue;
-      current = fix(current, context);
+      const next = fix(current, context);
+      // Only count it as a fix if something actually changed.
+      if (JSON.stringify(next) === JSON.stringify(current)) continue;
+      current = next;
       fixed.push(f.id);
     }
     return { item: current, fixed };

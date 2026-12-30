@@ -10,6 +10,7 @@
  * "Publish" writes to clients/<slug>/published/. Swap publish() for a CMS, GHL or GBP call.
  * Results go to dashboard/data/<slug>.json for the dashboard.
  */
+import { stripTags } from '../content-review/lib/qaUtils.js';
 import { readFileSync, readdirSync, writeFileSync, mkdirSync, existsSync, rmSync } from 'node:fs';
 import { join, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -45,6 +46,17 @@ function publish(clientDir, item) {
   writeFileSync(join(out, `${item.id}.json`), JSON.stringify(item, null, 2));
 }
 
+// Short before/after view for the dashboard: full text for GBP posts, the opening for long pages.
+function snapshot(item) {
+  const text = item.type === 'gbp_post' ? (item.body || '') : stripTags(String(item.body || '')
+    .replace(/<script[\s\S]*?<\/script>/gi, '')
+    .replace(/<h1[\s\S]*?<\/h1>/i, '')
+    .replace(/<\/(p|h2|h3|li)>/gi, ' \u00b6 '))
+    .split('\u00b6').map(l => l.replace(/\s+/g, ' ').trim()).filter(Boolean).join('\n');
+  const short = item.type !== 'gbp_post' && text.length > 480;
+  return { title: item.title || '', text: short ? `${text.slice(0, 480).replace(/\s+\S*$/, '')} ...` : text, cta_url: item.cta_url || '', image_flag: item.image_flag || '' };
+}
+
 export async function runClient(slug, { reviserName = 'mechanical', root = ROOT, quiet = false } = {}) {
   const clientDir = join(root, 'clients', slug);
   const profile = { slug, ...JSON.parse(readFileSync(join(clientDir, 'profile.json'), 'utf8')) };
@@ -62,7 +74,7 @@ export async function runClient(slug, { reviserName = 'mechanical', root = ROOT,
   }
 
   const dashboard = {
-    client: { slug, name: profile.name, city: profile.city, account_manager: profile.account_manager?.name },
+    client: { slug, name: profile.name, city: profile.city, account_manager: profile.account_manager?.name, demo_note: profile.demo_note || '' },
     reviser: reviser.name,
     max_revisions: MAX_REVISIONS,
     generated_at: new Date().toISOString(),
@@ -99,6 +111,8 @@ export async function runClient(slug, { reviserName = 'mechanical', root = ROOT,
       revisions: result.revisions,
       checks: result.checks,
       final_rules: result.report.rules,
+      before: snapshot(draft),
+      after: snapshot(result.item),
       escalation: escalation ? { channel: escalation.notification.channel, to: escalation.notification.to, message: escalation.notification.message } : null,
     });
 

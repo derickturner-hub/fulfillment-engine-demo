@@ -11,10 +11,12 @@ git clone https://github.com/derickturner-hub/fulfillment-engine-demo
 cd fulfillment-engine-demo
 npm run demo     # runs 10 sample assets for 3 fictional clients
 npm run serve    # open http://localhost:4321 to see the dashboard
-npm test         # 15 tests
+npm test         # 16 tests
 ```
 
 Requires Node 18 or newer. No dependencies, no API keys.
+
+**Want to poke at it?** [EXPLORE.md](EXPLORE.md) is a 20-minute hands-on tour: break a draft on purpose, add your own rule, add your own client.
 
 ---
 

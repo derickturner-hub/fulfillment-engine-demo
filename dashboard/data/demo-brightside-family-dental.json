@@ -3,18 +3,19 @@
     "slug": "demo-brightside-family-dental",
     "name": "Brightside Family Dental",
     "city": "Mesa, AZ",
-    "account_manager": "Marcus"
+    "account_manager": "Marcus",
+    "demo_note": "Same engine, different industry. Formatting problems on a dental blog get fixed automatically, but the blog is a third of the required length, so it ships and the account manager is told exactly what's missing."
   },
   "reviser": "mechanical",
   "max_revisions": 3,
-  "generated_at": "2026-12-30T19:40:53.225Z",
+  "generated_at": "2026-12-30T20:56:45.457Z",
   "summary": {
     "total": 3,
     "passed": 1,
     "corrected": 1,
     "escalated": 1,
     "revisions": 4,
-    "fixes": 5
+    "fixes": 4
   },
   "runs": [
     {
@@ -94,6 +95,18 @@
           "detail": "372 characters."
         }
       ],
+      "before": {
+        "title": "GBP post: Now welcoming new patients",
+        "text": "Brightside Family Dental is welcoming new patients of all ages in Mesa. We offer cleanings, exams, fillings and gentle care for kids and nervous adults, with early morning and Saturday appointments so you do not have to miss work or school. Most major insurance plans are accepted, and we will check your benefits before your first visit. Pick a time below to get started.",
+        "cta_url": "https://example.com/brightside-family-dental/book",
+        "image_flag": "front-desk-team.jpg"
+      },
+      "after": {
+        "title": "GBP post: Now welcoming new patients",
+        "text": "Brightside Family Dental is welcoming new patients of all ages in Mesa. We offer cleanings, exams, fillings and gentle care for kids and nervous adults, with early morning and Saturday appointments so you do not have to miss work or school. Most major insurance plans are accepted, and we will check your benefits before your first visit. Pick a time below to get started.",
+        "cta_url": "https://example.com/brightside-family-dental/book",
+        "image_flag": "front-desk-team.jpg"
+      },
       "escalation": null
     },
     {
@@ -133,8 +146,7 @@
           },
           "failing": [],
           "fixed": [
-            "no_nap_in_body",
-            "has_cta_url"
+            "no_nap_in_body"
           ]
         }
       ],
@@ -196,6 +208,18 @@
           "detail": "226 characters."
         }
       ],
+      "before": {
+        "title": "GBP post: Whitening before the holidays",
+        "text": "Want a brighter smile for photos this season? Our in-office whitening takes about an hour and is done by our hygienists, so it is safe for your enamel and gums. Call (480) 555-0187 to book. Spots fill fast in December. You can also learn more at https://example.com/brightside-family-dental/whitening before your visit.",
+        "cta_url": "",
+        "image_flag": "smile-whitening.jpg"
+      },
+      "after": {
+        "title": "GBP post: Whitening before the holidays",
+        "text": "Want a brighter smile for photos this season? Our in-office whitening takes about an hour and is done by our hygienists, so it is safe for your enamel and gums. Spots fill fast in December. Use the button below to book a time.",
+        "cta_url": "https://example.com/brightside-family-dental/book",
+        "image_flag": "smile-whitening.jpg"
+      },
       "escalation": null
     },
     {
@@ -412,6 +436,18 @@
           "detail": "448 words; needs 1500 to 2000."
         }
       ],
+      "before": {
+        "title": "What to Expect at Your Child's First Dental Visit",
+        "text": "Your child's first dental visit should happen by their first birthday, or within six months of their first tooth coming in. That first appointment is short, gentle and mostly about getting comfortable. This guide covers what happens during the visit and how to prepare, so your family's first dental visit in Mesa feels easy for everyone.\nKey Takeaways\nSchedule the first visit by age one or within six months of the first tooth.\nThe appointment usually lasts 20 to 30 minutes ...",
+        "cta_url": "",
+        "image_flag": ""
+      },
+      "after": {
+        "title": "First dental visit in Mesa | Brightside Family Dental",
+        "text": "Your child's first dental visit should happen by their first birthday, or within six months of their first tooth coming in. That first appointment is short, gentle and mostly about getting comfortable. This guide covers what happens during the visit and how to prepare, so your family's first dental visit in Mesa feels easy for everyone.\nKey Takeaways\nSchedule the first visit by age one or within six months of the first tooth.\nThe appointment usually lasts 20 to 30 minutes ...",
+        "cta_url": "",
+        "image_flag": ""
+      },
       "escalation": {
         "channel": "outbox",
         "to": "@marcus",
@@ -425,7 +461,7 @@
       "text": "First dental visit in Mesa | Brightside Family Dental (blog) still fails QA after 3 self-correction attempts: word_count_depth",
       "done": false,
       "priority": "high",
-      "created_at": "2026-12-30T19:40:53.227Z"
+      "created_at": "2026-12-30T20:56:45.460Z"
     }
   ]
 }
