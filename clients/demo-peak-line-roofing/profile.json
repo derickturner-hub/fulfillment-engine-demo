@@ -8,5 +8,13 @@
     "slack": "@priya"
   },
   "demo_note": "Brand rules in action. Watch emojis, em dashes and internal jargon get cleaned out of a post, and see what happens when a post is more than twice Google's length limit.",
-  "brand_color": "#9a3412"
+  "brand_color": "#9a3412",
+  "rules": {
+    "tone": "Calm and trustworthy. Photos and facts, never storm-chaser urgency.",
+    "banned_phrases": [
+      "act now",
+      "limited time"
+    ],
+    "gbp_max_chars": 1500
+  }
 }

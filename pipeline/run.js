@@ -132,6 +132,16 @@ export async function runClient(slug, { reviserName = 'mechanical', root = ROOT,
     for (const c of result.checks.slice(1)) log(`      pass ${c.pass}: fixed ${c.fixed.join(', ') || 'nothing it can fix'} -> ${c.status}`);
   }
 
+  // Briefs filed but not drafted yet: the upcoming work a project manager plans around.
+  const drafted = new Set(dashboard.runs.map(r => r.item_id));
+  const briefDir = join(clientDir, 'briefs');
+  dashboard.backlog = existsSync(briefDir)
+    ? readdirSync(briefDir).filter(f => f.endsWith('.json')).map(f => JSON.parse(readFileSync(join(briefDir, f), 'utf8')))
+        .filter(b => !drafted.has(b.id)).sort((a, b) => String(a.due).localeCompare(String(b.due)))
+    : [];
+  dashboard.client.rules = profile.rules || {};
+  dashboard.client.am_slack = profile.account_manager?.slack || '';
+
   const dataDir = join(root, 'dashboard', 'data');
   mkdirSync(dataDir, { recursive: true });
   writeFileSync(join(dataDir, `${slug}.json`), JSON.stringify(dashboard, null, 2));

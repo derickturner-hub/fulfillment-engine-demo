@@ -18,7 +18,8 @@ export const MAX_REVISIONS = 3;
  */
 export async function runSelfCorrection(item, reviser, context = {}, maxRevisions = MAX_REVISIONS) {
   let current = item;
-  let report = runQaChecklist(current);
+  const clientRules = context.profile?.rules || {};
+  let report = runQaChecklist(current, clientRules);
   const checks = [{ pass: 0, status: report.status, counts: report.counts, failing: summarize(report), fixed: [] }];
   let revisions = 0;
 
@@ -26,7 +27,7 @@ export async function runSelfCorrection(item, reviser, context = {}, maxRevision
     revisions++;
     const { item: revised, fixed } = await reviser.revise(current, failingRules(report), context);
     current = revised;
-    report = runQaChecklist(current);
+    report = runQaChecklist(current, clientRules);
     checks.push({ pass: revisions, status: report.status, counts: report.counts, failing: summarize(report), fixed });
   }
 

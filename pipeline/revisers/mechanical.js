@@ -9,6 +9,7 @@
  * model attempt those as well.
  */
 import { sanitizeContent } from '../../content-review/lib/qaUtils.js';
+import { bannedList, phraseRegex } from '../../content-review/lib/qaChecklist.js';
 
 export const FIXES_PER_PASS = 2;
 
@@ -63,6 +64,12 @@ const FIXERS = {
   has_cta_url: (item, ctx) => ({ ...item, cta_url: ctx.profile?.booking_url }),
 
   has_image_flag: item => ({ ...item, image_flag: 'needs-image' }),
+
+  // Only phrases the client gave a replacement for; the rest need a person.
+  client_banned_phrases: (item, ctx) => {
+    const swaps = bannedList(ctx.profile?.rules).filter(b => b.use);
+    return mapText(item, s => swaps.reduce((t, b) => t.replace(phraseRegex(b.phrase, 'gi'), b.use), s));
+  },
 };
 
 function mapText(item, fn) {

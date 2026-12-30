@@ -68,7 +68,7 @@ function pageChecks(item, results) {
   const h1s = tagTexts(html, 'h1');
   const h2s = tagTexts(html, 'h2');
   const levels = headingLevels(html);
-  const limits = LIMITS[item.type];
+  const limits = ACTIVE[item.type];
 
   // Phone numbers in body copy (call tracking numbers vary by source).
   const phone = text.match(PHONE);
@@ -187,15 +187,56 @@ function gbpChecks(item, results) {
     item.image_flag ? 'pass' : 'fail', item.image_flag ? 'Set.' : 'No image flag.'));
 
   const chars = body.length;
-  results.push(rule('gbp_length', 'Post under 1,500 characters', 'channel',
-    chars <= LIMITS.gbp_post.maxChars ? 'pass' : 'fail', `${chars} characters.`));
+  results.push(rule('gbp_length', 'Post within the character limit', 'channel',
+    chars <= ACTIVE.gbp_post.maxChars ? 'pass' : 'fail', `${chars} characters (limit ${ACTIVE.gbp_post.maxChars.toLocaleString()}).`));
 }
 
-export function runQaChecklist(item) {
+/**
+ * Client-specific rules come from clients/<slug>/profile.json "rules" and override
+ * the house defaults without touching code:
+ *   banned_phrases   words or phrases this client never allows (fails, goes to a person)
+ *   blog_words       [min, max] word count for blogs
+ *   city_words       [min, max] word count for city pages
+ *   city_sections    [min, max] H2 sections for city pages
+ *   gbp_max_chars    character limit for Google Business posts
+ *   tone             guidance passed to the AI agents (not checked by code)
+ */
+export function effectiveLimits(clientRules = {}) {
+  const r = clientRules || {};
+  return {
+    ...LIMITS,
+    blog: r.blog_words ? { minWords: r.blog_words[0], maxWords: r.blog_words[1] } : LIMITS.blog,
+    city_page: {
+      ...LIMITS.city_page,
+      ...(r.city_words ? { minWords: r.city_words[0], maxWords: r.city_words[1] } : {}),
+      ...(r.city_sections ? { minH2: r.city_sections[0], maxH2: r.city_sections[1] } : {}),
+    },
+    gbp_post: r.gbp_max_chars ? { maxChars: r.gbp_max_chars } : LIMITS.gbp_post,
+  };
+}
+
+let ACTIVE = LIMITS;
+
+// banned_phrases entries are "phrase" or { "phrase": "pain-free", "use": "comfortable" }.
+export function bannedList(clientRules = {}) {
+  return (clientRules?.banned_phrases || []).map(b => (typeof b === 'string' ? { phrase: b } : b));
+}
+export function phraseRegex(phrase, flags = 'i') {
+  return new RegExp(`\\b${phrase.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, flags);
+}
+
+export function runQaChecklist(item, clientRules = {}) {
   const results = [];
+  ACTIVE = effectiveLimits(clientRules);
   const visible = item.type === 'gbp_post' ? String(item.body || '') : `${item.title || ''} ${item.meta_description || ''} ${stripTags(item.body)}`;
 
   brandChecks(visible, results);
+  const banned = bannedList(clientRules).filter(b => phraseRegex(b.phrase).test(visible)).map(b => b.phrase);
+  if (clientRules?.banned_phrases?.length) {
+    results.push(rule('client_banned_phrases', 'No phrases this client has banned', 'client',
+      banned.length ? 'fail' : 'pass',
+      banned.length ? `Banned for this client: ${banned.join(', ')}. Needs a rewrite by a person or the AI reviser.` : 'Clean'));
+  }
   if (item.type === 'gbp_post') gbpChecks(item, results);
   else if (item.type === 'blog' || item.type === 'city_page') pageChecks(item, results);
   else throw new Error(`Unknown item type: ${item.type}`);

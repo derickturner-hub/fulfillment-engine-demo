@@ -4,11 +4,23 @@
     "name": "Summit Ridge Plumbing",
     "city": "Ogden, UT",
     "account_manager": "Jordan",
-    "demo_note": "Start here. Four asset types in one run: a clean post, a post with contact details in the wrong place, a blog with five different problems fixed over three passes, and a thin city page that a rules engine can't fix, so it goes to a person."
+    "demo_note": "Start here. Four asset types in one run: a clean post, a post with contact details in the wrong place, a blog with five different problems fixed over three passes, and a thin city page that a rules engine can't fix, so it goes to a person.",
+    "rules": {
+      "tone": "Plain-spoken and practical. Explain the problem and the price before the pitch. No scare tactics.",
+      "banned_phrases": [
+        {
+          "phrase": "cheap",
+          "use": "affordable"
+        },
+        "guaranteed",
+        "best in town"
+      ]
+    },
+    "am_slack": "@jordan"
   },
   "reviser": "mechanical",
   "max_revisions": 3,
-  "generated_at": "2026-12-30T21:49:51.100Z",
+  "generated_at": "2026-12-30T21:55:35.493Z",
   "summary": {
     "total": 4,
     "passed": 1,
@@ -29,7 +41,7 @@
           "pass": 0,
           "status": "pass",
           "counts": {
-            "pass": 8,
+            "pass": 9,
             "warn": 0,
             "fail": 0
           },
@@ -67,6 +79,13 @@
           "detail": "Clean"
         },
         {
+          "id": "client_banned_phrases",
+          "name": "No phrases this client has banned",
+          "category": "client",
+          "status": "pass",
+          "detail": "Clean"
+        },
+        {
           "id": "no_nap_in_body",
           "name": "No phone numbers or URLs in post body",
           "category": "channel",
@@ -89,10 +108,10 @@
         },
         {
           "id": "gbp_length",
-          "name": "Post under 1,500 characters",
+          "name": "Post within the character limit",
           "category": "channel",
           "status": "pass",
-          "detail": "394 characters."
+          "detail": "394 characters (limit 1,500)."
         }
       ],
       "chain": {
@@ -165,7 +184,7 @@
           "pass": 0,
           "status": "fail",
           "counts": {
-            "pass": 5,
+            "pass": 6,
             "warn": 0,
             "fail": 3
           },
@@ -189,7 +208,7 @@
           "pass": 1,
           "status": "pass",
           "counts": {
-            "pass": 8,
+            "pass": 9,
             "warn": 0,
             "fail": 0
           },
@@ -230,6 +249,13 @@
           "detail": "Clean"
         },
         {
+          "id": "client_banned_phrases",
+          "name": "No phrases this client has banned",
+          "category": "client",
+          "status": "pass",
+          "detail": "Clean"
+        },
+        {
           "id": "no_nap_in_body",
           "name": "No phone numbers or URLs in post body",
           "category": "channel",
@@ -252,10 +278,10 @@
         },
         {
           "id": "gbp_length",
-          "name": "Post under 1,500 characters",
+          "name": "Post within the character limit",
           "category": "channel",
           "status": "pass",
-          "detail": "204 characters."
+          "detail": "204 characters (limit 1,500)."
         }
       ],
       "chain": {
@@ -326,7 +352,7 @@
           "pass": 0,
           "status": "fail",
           "counts": {
-            "pass": 12,
+            "pass": 13,
             "warn": 0,
             "fail": 5
           },
@@ -358,7 +384,7 @@
           "pass": 1,
           "status": "fail",
           "counts": {
-            "pass": 14,
+            "pass": 15,
             "warn": 0,
             "fail": 3
           },
@@ -385,7 +411,7 @@
           "pass": 2,
           "status": "fail",
           "counts": {
-            "pass": 16,
+            "pass": 17,
             "warn": 0,
             "fail": 1
           },
@@ -404,7 +430,7 @@
           "pass": 3,
           "status": "pass",
           "counts": {
-            "pass": 17,
+            "pass": 18,
             "warn": 0,
             "fail": 0
           },
@@ -440,6 +466,13 @@
           "id": "no_hardcoded_reviews",
           "name": "Review counts only at 100+ and from a live source",
           "category": "brand",
+          "status": "pass",
+          "detail": "Clean"
+        },
+        {
+          "id": "client_banned_phrases",
+          "name": "No phrases this client has banned",
+          "category": "client",
           "status": "pass",
           "detail": "Clean"
         },
@@ -621,7 +654,7 @@
           "pass": 0,
           "status": "fail",
           "counts": {
-            "pass": 13,
+            "pass": 14,
             "warn": 1,
             "fail": 3
           },
@@ -645,7 +678,7 @@
           "pass": 1,
           "status": "fail",
           "counts": {
-            "pass": 14,
+            "pass": 15,
             "warn": 1,
             "fail": 2
           },
@@ -667,7 +700,7 @@
           "pass": 2,
           "status": "fail",
           "counts": {
-            "pass": 14,
+            "pass": 15,
             "warn": 1,
             "fail": 2
           },
@@ -687,7 +720,7 @@
           "pass": 3,
           "status": "fail",
           "counts": {
-            "pass": 14,
+            "pass": 15,
             "warn": 1,
             "fail": 2
           },
@@ -732,6 +765,13 @@
           "category": "brand",
           "status": "warn",
           "detail": "Hardcoded review count \"47 five-star reviews\" is under 100. Confirm a live source or remove."
+        },
+        {
+          "id": "client_banned_phrases",
+          "name": "No phrases this client has banned",
+          "category": "client",
+          "status": "pass",
+          "detail": "Clean"
         },
         {
           "id": "no_hardcoded_phone",
@@ -910,7 +950,29 @@
       "text": "Plumber in Roy, UT | Summit Ridge Plumbing (city_page) still fails QA after 3 self-correction attempts: word_count_depth, h2_section_depth",
       "done": false,
       "priority": "high",
-      "created_at": "2026-12-30T21:49:51.126Z"
+      "created_at": "2026-12-30T21:55:35.524Z"
+    }
+  ],
+  "backlog": [
+    {
+      "id": "blog-tankless-vs-tank",
+      "type": "blog",
+      "requested_by": "Jordan",
+      "due": "2027-01-12",
+      "topic": "Tankless vs tank water heaters for Ogden homes",
+      "primary_keyword": "tankless water heater Ogden",
+      "audience": "Homeowners replacing a water heater",
+      "goal": "Capture comparison searches"
+    },
+    {
+      "id": "city-layton-ut",
+      "type": "city_page",
+      "requested_by": "Jordan",
+      "due": "2027-01-19",
+      "topic": "Service area page for Layton, UT",
+      "primary_keyword": "plumber in Layton UT",
+      "audience": "Layton homeowners",
+      "goal": "Rank in Layton"
     }
   ]
 }

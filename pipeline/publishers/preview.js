@@ -95,6 +95,7 @@ ${siteFooter(profile)}`;
 
 function renderGbpPost(item, profile) {
   const color = '#1a73e8';
+  const max = profile.rules?.gbp_max_chars || 1500;
   const img = item.image_flag
     ? `<div class="sans" style="height:180px;background:linear-gradient(135deg,#dfe6ee,#c9d3de);display:flex;align-items:center;justify-content:center;color:#52606d;font-size:13px">${item.image_flag === 'needs-image' ? 'Image needed: flagged for the design team' : `Photo: ${esc(item.image_flag)}`}</div>`
     : `<div class="sans" style="height:60px;background:#fdecea;display:flex;align-items:center;justify-content:center;color:#a33;font-size:13px">No image attached</div>`;
@@ -118,7 +119,7 @@ function renderGbpPost(item, profile) {
       <div style="border-radius:8px;overflow:hidden;margin-bottom:12px">${img}</div>
       <div style="font-family:Roboto,Arial,sans-serif;font-size:14px;line-height:1.55;color:#202124;white-space:pre-wrap">${esc(item.body)}</div>
       <div style="margin-top:14px">${cta}</div>
-      <div style="margin-top:10px;font-size:12px;color:${item.body && item.body.length > 1500 ? '#a33' : '#5f6368'}">${(item.body || '').length.toLocaleString()} of 1,500 characters${item.body && item.body.length > 1500 ? ': Google would reject this post' : ''}</div>
+      <div style="margin-top:10px;font-size:12px;color:${(item.body || '').length > max ? '#a33' : '#5f6368'}">${(item.body || '').length.toLocaleString()} of ${max.toLocaleString()} characters${(item.body || '').length > max ? (max >= 1500 ? ': Google would reject this post' : ': over this client\'s limit') : ''}</div>
     </div>
   </div>
 </div>`;

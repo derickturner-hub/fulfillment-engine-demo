@@ -8,5 +8,23 @@
     "slack": "@marcus"
   },
   "demo_note": "Same engine, different industry. Formatting problems on a dental blog get fixed automatically, but the blog is a third of the required length, so it ships and the account manager is told exactly what's missing.",
-  "brand_color": "#0f766e"
+  "brand_color": "#0f766e",
+  "rules": {
+    "tone": "Warm and reassuring, written for parents and nervous patients. No clinical claims.",
+    "banned_phrases": [
+      {
+        "phrase": "pain-free",
+        "use": "comfortable"
+      },
+      {
+        "phrase": "painless",
+        "use": "gentle"
+      },
+      "cure"
+    ],
+    "blog_words": [
+      1200,
+      1800
+    ]
+  }
 }

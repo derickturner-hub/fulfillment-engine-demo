@@ -92,3 +92,22 @@ test('reviser does not claim a fix when nothing changed', async () => {
   const { fixed } = await mechanicalReviser.revise(item, [{ id: 'no_internal_jargon' }], {});
   assert.deepEqual(fixed, []);
 });
+
+test('client rules: banned phrases, replacements and custom limits', async () => {
+  const { mechanicalReviser } = await import('../pipeline/revisers/mechanical.js');
+  const { failingRules } = await import('../content-review/lib/qaChecklist.js');
+  const rules = { banned_phrases: [{ phrase: 'pain-free', use: 'comfortable' }, 'cure'], gbp_max_chars: 60 };
+  const item = { id: 'x', type: 'gbp_post', body: 'Whitening is pain-free and quick.', cta_url: 'https://example.com', image_flag: 'a.jpg' };
+  const r1 = runQaChecklist(item, rules);
+  assert.equal(status(r1, 'client_banned_phrases'), 'fail');
+  const { item: fixed } = await mechanicalReviser.revise(item, failingRules(r1), { profile: { rules } });
+  assert.equal(fixed.body, 'Whitening is comfortable and quick.');
+  assert.equal(status(runQaChecklist(fixed, rules), 'client_banned_phrases'), 'pass');
+  // A phrase with no replacement can't be fixed automatically, so it escalates.
+  const cure = { ...item, body: 'This will cure sensitivity.' };
+  const { fixed: none } = await mechanicalReviser.revise(cure, failingRules(runQaChecklist(cure, rules)), { profile: { rules } });
+  assert.deepEqual(none, []);
+  // Custom Google post limit.
+  assert.equal(status(runQaChecklist({ ...item, body: 'x'.repeat(61) }, rules), 'gbp_length'), 'fail');
+  assert.equal(status(runQaChecklist({ ...item, body: 'x'.repeat(61) }), 'gbp_length'), 'pass');
+});

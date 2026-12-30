@@ -4,18 +4,37 @@
     "name": "Brightside Family Dental",
     "city": "Mesa, AZ",
     "account_manager": "Marcus",
-    "demo_note": "Same engine, different industry. Formatting problems on a dental blog get fixed automatically, but the blog is a third of the required length, so it ships and the account manager is told exactly what's missing."
+    "demo_note": "Same engine, different industry. Formatting problems on a dental blog get fixed automatically, but the blog is a third of the required length, so it ships and the account manager is told exactly what's missing.",
+    "rules": {
+      "tone": "Warm and reassuring, written for parents and nervous patients. No clinical claims.",
+      "banned_phrases": [
+        {
+          "phrase": "pain-free",
+          "use": "comfortable"
+        },
+        {
+          "phrase": "painless",
+          "use": "gentle"
+        },
+        "cure"
+      ],
+      "blog_words": [
+        1200,
+        1800
+      ]
+    },
+    "am_slack": "@marcus"
   },
   "reviser": "mechanical",
   "max_revisions": 3,
-  "generated_at": "2026-12-30T21:49:51.128Z",
+  "generated_at": "2026-12-30T21:55:35.529Z",
   "summary": {
     "total": 3,
     "passed": 1,
     "corrected": 1,
     "escalated": 1,
     "revisions": 4,
-    "fixes": 4
+    "fixes": 5
   },
   "runs": [
     {
@@ -29,7 +48,7 @@
           "pass": 0,
           "status": "pass",
           "counts": {
-            "pass": 8,
+            "pass": 9,
             "warn": 0,
             "fail": 0
           },
@@ -67,6 +86,13 @@
           "detail": "Clean"
         },
         {
+          "id": "client_banned_phrases",
+          "name": "No phrases this client has banned",
+          "category": "client",
+          "status": "pass",
+          "detail": "Clean"
+        },
+        {
           "id": "no_nap_in_body",
           "name": "No phone numbers or URLs in post body",
           "category": "channel",
@@ -89,10 +115,10 @@
         },
         {
           "id": "gbp_length",
-          "name": "Post under 1,500 characters",
+          "name": "Post within the character limit",
           "category": "channel",
           "status": "pass",
-          "detail": "372 characters."
+          "detail": "372 characters (limit 1,500)."
         }
       ],
       "chain": {
@@ -167,9 +193,13 @@
           "counts": {
             "pass": 6,
             "warn": 0,
-            "fail": 2
+            "fail": 3
           },
           "failing": [
+            {
+              "id": "client_banned_phrases",
+              "detail": "Banned for this client: pain-free. Needs a rewrite by a person or the AI reviser."
+            },
             {
               "id": "no_nap_in_body",
               "detail": "Found in body: (480) 555-0187, https://. Move to the CTA button."
@@ -185,12 +215,13 @@
           "pass": 1,
           "status": "pass",
           "counts": {
-            "pass": 8,
+            "pass": 9,
             "warn": 0,
             "fail": 0
           },
           "failing": [],
           "fixed": [
+            "client_banned_phrases",
             "no_nap_in_body"
           ]
         }
@@ -225,6 +256,13 @@
           "detail": "Clean"
         },
         {
+          "id": "client_banned_phrases",
+          "name": "No phrases this client has banned",
+          "category": "client",
+          "status": "pass",
+          "detail": "Clean"
+        },
+        {
           "id": "no_nap_in_body",
           "name": "No phone numbers or URLs in post body",
           "category": "channel",
@@ -247,10 +285,10 @@
         },
         {
           "id": "gbp_length",
-          "name": "Post under 1,500 characters",
+          "name": "Post within the character limit",
           "category": "channel",
           "status": "pass",
-          "detail": "226 characters."
+          "detail": "242 characters (limit 1,500)."
         }
       ],
       "chain": {
@@ -293,19 +331,19 @@
       },
       "before": {
         "title": "GBP post: Whitening before the holidays",
-        "text": "Want a brighter smile for photos this season? Our in-office whitening takes about an hour and is done by our hygienists, so it is safe for your enamel and gums. Call (480) 555-0187 to book. Spots fill fast in December. You can also learn more at https://example.com/brightside-family-dental/whitening before your visit.",
+        "text": "Want a brighter smile for photos this season? Our in-office whitening takes about an hour and is done by our hygienists, so it is pain-free and safe for your enamel and gums. Call (480) 555-0187 to book. Spots fill fast in December. You can also learn more at https://example.com/brightside-family-dental/whitening before your visit.",
         "cta_url": "",
         "image_flag": "smile-whitening.jpg"
       },
       "after": {
         "title": "GBP post: Whitening before the holidays",
-        "text": "Want a brighter smile for photos this season? Our in-office whitening takes about an hour and is done by our hygienists, so it is safe for your enamel and gums. Spots fill fast in December. Use the button below to book a time.",
+        "text": "Want a brighter smile for photos this season? Our in-office whitening takes about an hour and is done by our hygienists, so it is comfortable and safe for your enamel and gums. Spots fill fast in December. Use the button below to book a time.",
         "cta_url": "https://example.com/brightside-family-dental/book",
         "image_flag": "smile-whitening.jpg"
       },
       "preview": {
-        "draft_html": "<!DOCTYPE html>\n<html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Brightside Family Dental on Google</title>\n<style>\n  * { box-sizing: border-box; }\n  body { margin: 0; font: 16px/1.65 Georgia, \"Times New Roman\", serif; color: #1f2933; background: #fff; }\n  .sans, header, footer, .btn, .demo, .crumbs, .meta, aside { font-family: -apple-system, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif; }\n  .demo { background: #fff8e1; color: #7a5b00; font-size: 12px; text-align: center; padding: 6px 10px; border-bottom: 1px solid #f1e2b3; }\n  header { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 32px; border-bottom: 1px solid #e6e9ee; flex-wrap: wrap; }\n  .logo { font-weight: 700; font-size: 19px; color: #1a73e8; letter-spacing: -.01em; }\n  nav { display: flex; gap: 20px; font-size: 14px; color: #52606d; align-items: center; flex-wrap: wrap; }\n  .btn { display: inline-block; background: #1a73e8; color: #fff; text-decoration: none; padding: 9px 16px; border-radius: 6px; font-size: 14px; font-weight: 600; }\n  .btn.ghost { background: #fff; color: #1a73e8; border: 1px solid #1a73e8; }\n  footer { margin-top: 48px; padding: 24px 32px; background: #f5f7fa; color: #616e7c; font-size: 13px; }\n  h1, h2, h3 { font-family: -apple-system, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif; line-height: 1.25; color: #102a43; }\n  h1 { font-size: 34px; margin: 0 0 12px; }\n  h2 { font-size: 23px; margin: 34px 0 10px; }\n  h3 { font-size: 18px; margin: 22px 0 6px; }\n  a { color: #1a73e8; }\n  \n</style></head>\n<body>\n<div class=\"demo\">Preview of a fictional business, generated by the fulfillment engine demo.</div>\n<div style=\"max-width:440px;margin:24px auto;padding:0 12px\" class=\"sans\">\n  <div style=\"border:1px solid #dadce0;border-radius:12px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.08)\">\n    <div style=\"padding:16px 18px;border-bottom:1px solid #eceff1\">\n      <div style=\"font-size:20px;font-weight:500;color:#202124\">Brightside Family Dental</div>\n      <div style=\"font-size:13px;color:#5f6368\">Mesa, AZ · Business Profile on Google</div>\n      <div style=\"display:flex;gap:18px;margin-top:12px;font-size:13px;color:#5f6368\">\n        <span>Overview</span><span style=\"color:#1a73e8;border-bottom:2px solid #1a73e8;padding-bottom:4px\">Updates</span><span>Reviews</span><span>About</span>\n      </div>\n    </div>\n    <div style=\"padding:16px 18px\">\n      <div style=\"display:flex;align-items:center;gap:10px;margin-bottom:10px\">\n        <div style=\"width:32px;height:32px;border-radius:50%;background:#0f766e;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px\">B</div>\n        <div><div style=\"font-size:14px;color:#202124\">Brightside Family Dental</div><div style=\"font-size:12px;color:#5f6368\">Just now</div></div>\n      </div>\n      <div style=\"border-radius:8px;overflow:hidden;margin-bottom:12px\"><div class=\"sans\" style=\"height:180px;background:linear-gradient(135deg,#dfe6ee,#c9d3de);display:flex;align-items:center;justify-content:center;color:#52606d;font-size:13px\">Photo: smile-whitening.jpg</div></div>\n      <div style=\"font-family:Roboto,Arial,sans-serif;font-size:14px;line-height:1.55;color:#202124;white-space:pre-wrap\">Want a brighter smile for photos this season? Our in-office whitening takes about an hour and is done by our hygienists, so it is safe for your enamel and gums. Call (480) 555-0187 to book. Spots fill fast in December. You can also learn more at https://example.com/brightside-family-dental/whitening before your visit.</div>\n      <div style=\"margin-top:14px\"><span class=\"sans\" style=\"font-size:13px;color:#a33\">No button: customers have no way to act on this post</span></div>\n      <div style=\"margin-top:10px;font-size:12px;color:#5f6368\">319 of 1,500 characters</div>\n    </div>\n  </div>\n</div>\n</body></html>",
-        "published_html": "<!DOCTYPE html>\n<html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Brightside Family Dental on Google</title>\n<style>\n  * { box-sizing: border-box; }\n  body { margin: 0; font: 16px/1.65 Georgia, \"Times New Roman\", serif; color: #1f2933; background: #fff; }\n  .sans, header, footer, .btn, .demo, .crumbs, .meta, aside { font-family: -apple-system, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif; }\n  .demo { background: #fff8e1; color: #7a5b00; font-size: 12px; text-align: center; padding: 6px 10px; border-bottom: 1px solid #f1e2b3; }\n  header { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 32px; border-bottom: 1px solid #e6e9ee; flex-wrap: wrap; }\n  .logo { font-weight: 700; font-size: 19px; color: #1a73e8; letter-spacing: -.01em; }\n  nav { display: flex; gap: 20px; font-size: 14px; color: #52606d; align-items: center; flex-wrap: wrap; }\n  .btn { display: inline-block; background: #1a73e8; color: #fff; text-decoration: none; padding: 9px 16px; border-radius: 6px; font-size: 14px; font-weight: 600; }\n  .btn.ghost { background: #fff; color: #1a73e8; border: 1px solid #1a73e8; }\n  footer { margin-top: 48px; padding: 24px 32px; background: #f5f7fa; color: #616e7c; font-size: 13px; }\n  h1, h2, h3 { font-family: -apple-system, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif; line-height: 1.25; color: #102a43; }\n  h1 { font-size: 34px; margin: 0 0 12px; }\n  h2 { font-size: 23px; margin: 34px 0 10px; }\n  h3 { font-size: 18px; margin: 22px 0 6px; }\n  a { color: #1a73e8; }\n  \n</style></head>\n<body>\n<div class=\"demo\">Preview of a fictional business, generated by the fulfillment engine demo.</div>\n<div style=\"max-width:440px;margin:24px auto;padding:0 12px\" class=\"sans\">\n  <div style=\"border:1px solid #dadce0;border-radius:12px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.08)\">\n    <div style=\"padding:16px 18px;border-bottom:1px solid #eceff1\">\n      <div style=\"font-size:20px;font-weight:500;color:#202124\">Brightside Family Dental</div>\n      <div style=\"font-size:13px;color:#5f6368\">Mesa, AZ · Business Profile on Google</div>\n      <div style=\"display:flex;gap:18px;margin-top:12px;font-size:13px;color:#5f6368\">\n        <span>Overview</span><span style=\"color:#1a73e8;border-bottom:2px solid #1a73e8;padding-bottom:4px\">Updates</span><span>Reviews</span><span>About</span>\n      </div>\n    </div>\n    <div style=\"padding:16px 18px\">\n      <div style=\"display:flex;align-items:center;gap:10px;margin-bottom:10px\">\n        <div style=\"width:32px;height:32px;border-radius:50%;background:#0f766e;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px\">B</div>\n        <div><div style=\"font-size:14px;color:#202124\">Brightside Family Dental</div><div style=\"font-size:12px;color:#5f6368\">Just now</div></div>\n      </div>\n      <div style=\"border-radius:8px;overflow:hidden;margin-bottom:12px\"><div class=\"sans\" style=\"height:180px;background:linear-gradient(135deg,#dfe6ee,#c9d3de);display:flex;align-items:center;justify-content:center;color:#52606d;font-size:13px\">Photo: smile-whitening.jpg</div></div>\n      <div style=\"font-family:Roboto,Arial,sans-serif;font-size:14px;line-height:1.55;color:#202124;white-space:pre-wrap\">Want a brighter smile for photos this season? Our in-office whitening takes about an hour and is done by our hygienists, so it is safe for your enamel and gums. Spots fill fast in December. Use the button below to book a time.</div>\n      <div style=\"margin-top:14px\"><a class=\"btn\" style=\"background:#1a73e8\" href=\"https://example.com/brightside-family-dental/book\">Book</a></div>\n      <div style=\"margin-top:10px;font-size:12px;color:#5f6368\">226 of 1,500 characters</div>\n    </div>\n  </div>\n</div>\n</body></html>",
+        "draft_html": "<!DOCTYPE html>\n<html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Brightside Family Dental on Google</title>\n<style>\n  * { box-sizing: border-box; }\n  body { margin: 0; font: 16px/1.65 Georgia, \"Times New Roman\", serif; color: #1f2933; background: #fff; }\n  .sans, header, footer, .btn, .demo, .crumbs, .meta, aside { font-family: -apple-system, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif; }\n  .demo { background: #fff8e1; color: #7a5b00; font-size: 12px; text-align: center; padding: 6px 10px; border-bottom: 1px solid #f1e2b3; }\n  header { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 32px; border-bottom: 1px solid #e6e9ee; flex-wrap: wrap; }\n  .logo { font-weight: 700; font-size: 19px; color: #1a73e8; letter-spacing: -.01em; }\n  nav { display: flex; gap: 20px; font-size: 14px; color: #52606d; align-items: center; flex-wrap: wrap; }\n  .btn { display: inline-block; background: #1a73e8; color: #fff; text-decoration: none; padding: 9px 16px; border-radius: 6px; font-size: 14px; font-weight: 600; }\n  .btn.ghost { background: #fff; color: #1a73e8; border: 1px solid #1a73e8; }\n  footer { margin-top: 48px; padding: 24px 32px; background: #f5f7fa; color: #616e7c; font-size: 13px; }\n  h1, h2, h3 { font-family: -apple-system, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif; line-height: 1.25; color: #102a43; }\n  h1 { font-size: 34px; margin: 0 0 12px; }\n  h2 { font-size: 23px; margin: 34px 0 10px; }\n  h3 { font-size: 18px; margin: 22px 0 6px; }\n  a { color: #1a73e8; }\n  \n</style></head>\n<body>\n<div class=\"demo\">Preview of a fictional business, generated by the fulfillment engine demo.</div>\n<div style=\"max-width:440px;margin:24px auto;padding:0 12px\" class=\"sans\">\n  <div style=\"border:1px solid #dadce0;border-radius:12px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.08)\">\n    <div style=\"padding:16px 18px;border-bottom:1px solid #eceff1\">\n      <div style=\"font-size:20px;font-weight:500;color:#202124\">Brightside Family Dental</div>\n      <div style=\"font-size:13px;color:#5f6368\">Mesa, AZ · Business Profile on Google</div>\n      <div style=\"display:flex;gap:18px;margin-top:12px;font-size:13px;color:#5f6368\">\n        <span>Overview</span><span style=\"color:#1a73e8;border-bottom:2px solid #1a73e8;padding-bottom:4px\">Updates</span><span>Reviews</span><span>About</span>\n      </div>\n    </div>\n    <div style=\"padding:16px 18px\">\n      <div style=\"display:flex;align-items:center;gap:10px;margin-bottom:10px\">\n        <div style=\"width:32px;height:32px;border-radius:50%;background:#0f766e;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px\">B</div>\n        <div><div style=\"font-size:14px;color:#202124\">Brightside Family Dental</div><div style=\"font-size:12px;color:#5f6368\">Just now</div></div>\n      </div>\n      <div style=\"border-radius:8px;overflow:hidden;margin-bottom:12px\"><div class=\"sans\" style=\"height:180px;background:linear-gradient(135deg,#dfe6ee,#c9d3de);display:flex;align-items:center;justify-content:center;color:#52606d;font-size:13px\">Photo: smile-whitening.jpg</div></div>\n      <div style=\"font-family:Roboto,Arial,sans-serif;font-size:14px;line-height:1.55;color:#202124;white-space:pre-wrap\">Want a brighter smile for photos this season? Our in-office whitening takes about an hour and is done by our hygienists, so it is pain-free and safe for your enamel and gums. Call (480) 555-0187 to book. Spots fill fast in December. You can also learn more at https://example.com/brightside-family-dental/whitening before your visit.</div>\n      <div style=\"margin-top:14px\"><span class=\"sans\" style=\"font-size:13px;color:#a33\">No button: customers have no way to act on this post</span></div>\n      <div style=\"margin-top:10px;font-size:12px;color:#5f6368\">333 of 1,500 characters</div>\n    </div>\n  </div>\n</div>\n</body></html>",
+        "published_html": "<!DOCTYPE html>\n<html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Brightside Family Dental on Google</title>\n<style>\n  * { box-sizing: border-box; }\n  body { margin: 0; font: 16px/1.65 Georgia, \"Times New Roman\", serif; color: #1f2933; background: #fff; }\n  .sans, header, footer, .btn, .demo, .crumbs, .meta, aside { font-family: -apple-system, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif; }\n  .demo { background: #fff8e1; color: #7a5b00; font-size: 12px; text-align: center; padding: 6px 10px; border-bottom: 1px solid #f1e2b3; }\n  header { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 32px; border-bottom: 1px solid #e6e9ee; flex-wrap: wrap; }\n  .logo { font-weight: 700; font-size: 19px; color: #1a73e8; letter-spacing: -.01em; }\n  nav { display: flex; gap: 20px; font-size: 14px; color: #52606d; align-items: center; flex-wrap: wrap; }\n  .btn { display: inline-block; background: #1a73e8; color: #fff; text-decoration: none; padding: 9px 16px; border-radius: 6px; font-size: 14px; font-weight: 600; }\n  .btn.ghost { background: #fff; color: #1a73e8; border: 1px solid #1a73e8; }\n  footer { margin-top: 48px; padding: 24px 32px; background: #f5f7fa; color: #616e7c; font-size: 13px; }\n  h1, h2, h3 { font-family: -apple-system, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif; line-height: 1.25; color: #102a43; }\n  h1 { font-size: 34px; margin: 0 0 12px; }\n  h2 { font-size: 23px; margin: 34px 0 10px; }\n  h3 { font-size: 18px; margin: 22px 0 6px; }\n  a { color: #1a73e8; }\n  \n</style></head>\n<body>\n<div class=\"demo\">Preview of a fictional business, generated by the fulfillment engine demo.</div>\n<div style=\"max-width:440px;margin:24px auto;padding:0 12px\" class=\"sans\">\n  <div style=\"border:1px solid #dadce0;border-radius:12px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.08)\">\n    <div style=\"padding:16px 18px;border-bottom:1px solid #eceff1\">\n      <div style=\"font-size:20px;font-weight:500;color:#202124\">Brightside Family Dental</div>\n      <div style=\"font-size:13px;color:#5f6368\">Mesa, AZ · Business Profile on Google</div>\n      <div style=\"display:flex;gap:18px;margin-top:12px;font-size:13px;color:#5f6368\">\n        <span>Overview</span><span style=\"color:#1a73e8;border-bottom:2px solid #1a73e8;padding-bottom:4px\">Updates</span><span>Reviews</span><span>About</span>\n      </div>\n    </div>\n    <div style=\"padding:16px 18px\">\n      <div style=\"display:flex;align-items:center;gap:10px;margin-bottom:10px\">\n        <div style=\"width:32px;height:32px;border-radius:50%;background:#0f766e;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px\">B</div>\n        <div><div style=\"font-size:14px;color:#202124\">Brightside Family Dental</div><div style=\"font-size:12px;color:#5f6368\">Just now</div></div>\n      </div>\n      <div style=\"border-radius:8px;overflow:hidden;margin-bottom:12px\"><div class=\"sans\" style=\"height:180px;background:linear-gradient(135deg,#dfe6ee,#c9d3de);display:flex;align-items:center;justify-content:center;color:#52606d;font-size:13px\">Photo: smile-whitening.jpg</div></div>\n      <div style=\"font-family:Roboto,Arial,sans-serif;font-size:14px;line-height:1.55;color:#202124;white-space:pre-wrap\">Want a brighter smile for photos this season? Our in-office whitening takes about an hour and is done by our hygienists, so it is comfortable and safe for your enamel and gums. Spots fill fast in December. Use the button below to book a time.</div>\n      <div style=\"margin-top:14px\"><a class=\"btn\" style=\"background:#1a73e8\" href=\"https://example.com/brightside-family-dental/book\">Book</a></div>\n      <div style=\"margin-top:10px;font-size:12px;color:#5f6368\">242 of 1,500 characters</div>\n    </div>\n  </div>\n</div>\n</body></html>",
         "draft_search": null,
         "published_search": null
       },
@@ -322,7 +360,7 @@
           "pass": 0,
           "status": "fail",
           "counts": {
-            "pass": 13,
+            "pass": 14,
             "warn": 0,
             "fail": 4
           },
@@ -341,7 +379,7 @@
             },
             {
               "id": "word_count_depth",
-              "detail": "450 words; needs 1500 to 2000."
+              "detail": "450 words; needs 1200 to 1800."
             }
           ],
           "fixed": []
@@ -350,7 +388,7 @@
           "pass": 1,
           "status": "fail",
           "counts": {
-            "pass": 15,
+            "pass": 16,
             "warn": 0,
             "fail": 2
           },
@@ -361,7 +399,7 @@
             },
             {
               "id": "word_count_depth",
-              "detail": "448 words; needs 1500 to 2000."
+              "detail": "448 words; needs 1200 to 1800."
             }
           ],
           "fixed": [
@@ -373,14 +411,14 @@
           "pass": 2,
           "status": "fail",
           "counts": {
-            "pass": 16,
+            "pass": 17,
             "warn": 0,
             "fail": 1
           },
           "failing": [
             {
               "id": "word_count_depth",
-              "detail": "448 words; needs 1500 to 2000."
+              "detail": "448 words; needs 1200 to 1800."
             }
           ],
           "fixed": [
@@ -391,14 +429,14 @@
           "pass": 3,
           "status": "fail",
           "counts": {
-            "pass": 16,
+            "pass": 17,
             "warn": 0,
             "fail": 1
           },
           "failing": [
             {
               "id": "word_count_depth",
-              "detail": "448 words; needs 1500 to 2000."
+              "detail": "448 words; needs 1200 to 1800."
             }
           ],
           "fixed": []
@@ -430,6 +468,13 @@
           "id": "no_hardcoded_reviews",
           "name": "Review counts only at 100+ and from a live source",
           "category": "brand",
+          "status": "pass",
+          "detail": "Clean"
+        },
+        {
+          "id": "client_banned_phrases",
+          "name": "No phrases this client has banned",
+          "category": "client",
           "status": "pass",
           "detail": "Clean"
         },
@@ -519,10 +564,10 @@
         },
         {
           "id": "word_count_depth",
-          "name": "Word count 1500 to 2000",
+          "name": "Word count 1200 to 1800",
           "category": "depth",
           "status": "fail",
-          "detail": "448 words; needs 1500 to 2000."
+          "detail": "448 words; needs 1200 to 1800."
         }
       ],
       "chain": {
@@ -600,7 +645,7 @@
       "escalation": {
         "channel": "outbox",
         "to": "@marcus",
-        "message": "Hi Marcus, a blog post for Brightside Family Dental was published but still fails QA after 3 automatic fixes.\nAsset: First dental visit in Mesa | Brightside Family Dental\nStill failing:\n- word_count_depth: 448 words; needs 1500 to 2000.\nIt's on the Brightside Family Dental dashboard as a high-priority todo."
+        "message": "Hi Marcus, a blog post for Brightside Family Dental was published but still fails QA after 3 automatic fixes.\nAsset: First dental visit in Mesa | Brightside Family Dental\nStill failing:\n- word_count_depth: 448 words; needs 1200 to 1800.\nIt's on the Brightside Family Dental dashboard as a high-priority todo."
       }
     }
   ],
@@ -610,7 +655,19 @@
       "text": "First dental visit in Mesa | Brightside Family Dental (blog) still fails QA after 3 self-correction attempts: word_count_depth",
       "done": false,
       "priority": "high",
-      "created_at": "2026-12-30T21:49:51.130Z"
+      "created_at": "2026-12-30T21:55:35.532Z"
+    }
+  ],
+  "backlog": [
+    {
+      "id": "gbp-january-checkups",
+      "type": "gbp_post",
+      "requested_by": "Marcus",
+      "due": "2027-01-06",
+      "topic": "New year, new benefits: book your checkup",
+      "primary_keyword": "dental checkup Mesa",
+      "audience": "Patients with renewed insurance benefits",
+      "goal": "Fill January appointments"
     }
   ]
 }

@@ -20,7 +20,9 @@ npm run demo
 npm run serve
 ```
 
-Open http://localhost:4321. Read the "Start here" box, then open a few assets. Each one shows a preview of the content where it would live (a page on the client's website, or a post on their Google profile) with a Draft / Published toggle, the draft text next to the published text, every pass of the fix loop, and the final rule check.
+Open http://localhost:4321. Read the "Start here" box, then open a few assets. Then try the tabs along the top: Account manager (approve an escalation), Project manager (watch the card move), Operations, Client report and New client.
+
+In the Pipeline view, open a few assets. Each one shows a preview of the content where it would live (a page on the client's website, or a post on their Google profile) with a Draft / Published toggle, the draft text next to the published text, every pass of the fix loop, and the final rule check.
 
 The terminal output from `npm run demo` tells the same story in text: which assets passed, which were fixed and how, and which were escalated.
 
@@ -125,7 +127,19 @@ That's the design: one line added a rule for every client, and anything the engi
 
 ---
 
-## 5. Add your own client (5 minutes)
+## 5. Give one client its own rule (3 minutes)
+
+Rules don't have to live in code. Open `clients/demo-peak-line-roofing/profile.json` and add a line to its `banned_phrases` list so it reads:
+
+```json
+"banned_phrases": ["act now", "limited time", { "phrase": "fascia rot", "use": "rotting trim boards" }]
+```
+
+Run `node pipeline/run.js --client demo-peak-line-roofing`. The gutter guards post now says "rotting trim boards" instead of the trade term "fascia rot," which this client thinks homeowners won't understand. It applies only to this client. A phrase without a `use` replacement can't be fixed safely, so it goes to the account manager instead.
+
+---
+
+## 6. Add your own client (5 minutes)
 
 Copy an existing client folder:
 
@@ -146,9 +160,15 @@ Your client now appears in the dashboard's dropdown.
 
 ---
 
-## 6. Optional: let Claude make the fixes
+## 7. Optional: let Claude do the writing
 
-The demo uses a free, rule-based fixer so results are repeatable. If you have Claude Code installed and signed in, this hands failing rules to Claude instead, including ones the rule-based fixer can't handle, like expanding a thin page:
+The demo replays a recorded agent run and uses a free, rule-based fixer, so results are repeatable. If you have Claude Code installed and signed in, you can run the agents live. This drafts every brief for a client (keyword research, outline, draft):
+
+```bash
+npm run draft -- --client demo-summit-ridge-plumbing
+```
+
+And this hands failing rules to Claude instead of the rule-based fixer, including ones it can't handle, like expanding a thin page:
 
 ```bash
 npm run demo:claude
@@ -167,7 +187,8 @@ Same three-pass limit, same escalation path. This mode is experimental and uses 
 | The 3-pass loop | `pipeline/selfCorrect.js` |
 | Escalation (to-do, issues log, Slack) | `pipeline/escalate.js` |
 | Publishing (renders preview pages; swap for a CMS, GoHighLevel or Google call) | `pipeline/publishers/preview.js` |
-| Each client's settings and drafts | `clients/<client>/` |
+| Each client's settings, rules, briefs and drafts | `clients/<client>/` |
+| The agent chain (brief to draft) | `pipeline/agents.js` |
 | Agent instructions and per-channel rules | `.claude/agents/`, `domains/*/rules.md` |
 
 To send real Slack alerts instead of writing them to `outbox/slack/`, set `SLACK_WEBHOOK_URL` before running.

@@ -95,6 +95,50 @@
   .ch .more { color: var(--muted); }
   .ch .badge { white-space: normal; display: inline-block; }
   @media (max-width: 820px) { .chain { grid-template-columns: 1fr 1fr; } .ch::after { display: none; } }
+  nav.views { background: #fff; border-bottom: 1px solid var(--line); padding: 0 24px; display: flex; gap: 4px; flex-wrap: wrap; position: sticky; top: 0; z-index: 5; }
+  nav.views button { font: inherit; font-size: 14px; background: none; border: 0; border-bottom: 3px solid transparent; padding: 12px 12px 9px; cursor: pointer; color: var(--muted); }
+  nav.views button.on { color: var(--ink); border-bottom-color: var(--fix); font-weight: 600; }
+  .view { display: none; } .view.on { display: block; }
+  .vhead { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+  .vhead h2 { font-size: 20px; margin: 0; }
+  .vhead p { margin: 4px 0 0; color: var(--muted); font-size: 14px; max-width: 720px; }
+  .rules { font-size: 13px; color: var(--muted); margin-top: 8px; display: flex; gap: 14px; flex-wrap: wrap; }
+  .rules b { color: var(--ink); font-weight: 600; }
+  .pill { display: inline-block; font-size: 11.5px; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: #eef1f5; color: var(--muted); }
+  .pill.red { background: var(--fail-bg); color: var(--fail); } .pill.green { background: var(--pass-bg); color: var(--pass); } .pill.blue { background: var(--fix-bg); color: var(--fix); } .pill.amber { background: var(--warn-bg); color: var(--warn); }
+  table.list { width: 100%; border-collapse: collapse; font-size: 13.5px; background: #fff; }
+  table.list th { text-align: left; font-size: 11.5px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); padding: 8px 10px; border-bottom: 1px solid var(--line); font-weight: 600; }
+  table.list td { padding: 9px 10px; border-top: 1px solid var(--line); vertical-align: top; }
+  .board { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; align-items: start; }
+  .col { background: #eef1f5; border-radius: 10px; padding: 10px; min-height: 120px; }
+  .col h3 { font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); margin: 2px 4px 10px; display: flex; justify-content: space-between; }
+  .tk { background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 9px 10px; margin-bottom: 8px; font-size: 13px; }
+  .tk .c { font-size: 11.5px; color: var(--muted); }
+  .tk .t { font-weight: 600; margin: 2px 0 6px; }
+  .tk .f { display: flex; justify-content: space-between; gap: 6px; align-items: center; font-size: 11.5px; color: var(--muted); flex-wrap: wrap; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .panel { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; margin-bottom: 16px; }
+  .panel h3 { font-size: 15px; margin: 0 0 10px; }
+  .bar { height: 8px; background: #eef1f5; border-radius: 4px; overflow: hidden; margin-top: 4px; }
+  .bar span { display: block; height: 100%; background: var(--fix); }
+  .esc { border: 1px solid var(--line); border-left: 4px solid var(--fail); border-radius: 8px; padding: 12px 14px; margin-bottom: 10px; background: #fff; }
+  .esc.done { border-left-color: var(--pass); opacity: .85; }
+  .esc .acts { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+  .esc button, .btn2 { font: inherit; font-size: 13px; border: 1px solid var(--line); background: #fff; border-radius: 6px; padding: 5px 11px; cursor: pointer; }
+  .esc button.primary, .btn2.primary { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .esc textarea { width: 100%; font: inherit; font-size: 13px; border: 1px solid var(--line); border-radius: 6px; padding: 6px 8px; margin-top: 8px; min-height: 52px; }
+  .form { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 16px; }
+  .form label { font-size: 13px; font-weight: 600; display: block; }
+  .form input, .form textarea, .form select { width: 100%; font: inherit; font-size: 14px; border: 1px solid var(--line); border-radius: 6px; padding: 7px 9px; margin-top: 4px; background: #fff; }
+  .form .full { grid-column: 1 / -1; }
+  .form .hint { font-weight: 400; color: var(--muted); font-size: 12px; }
+  pre.code { background: #17202a; color: #e6edf3; border-radius: 8px; padding: 12px 14px; font-size: 12.5px; overflow: auto; white-space: pre; }
+  .num { font-size: 26px; font-weight: 700; }
+  .report { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 28px 32px; }
+  .report h2 { font-size: 22px; margin: 0 0 2px; }
+  .report .sub { color: var(--muted); margin-bottom: 18px; }
+  @media (max-width: 820px) { .board, .two, .form { grid-template-columns: 1fr; } }
+  @media print { header, nav.views, footer, .noprint, .view:not(#v-report) { display: none !important; } #v-report { display: block !important; } body { background: #fff; } main { padding: 0; } .report { border: 0; } }
   footer { max-width: 1100px; margin: 0 auto; padding: 0 20px 40px; color: var(--muted); font-size: 13px; }
   footer a { color: var(--fix); }
   @media (max-width: 820px) { .ba { grid-template-columns: 1fr; } }
@@ -106,7 +150,16 @@
   <h1>Multi-Agent Fulfillment Engine</h1>
   <p>Every asset is checked against the client's rules before it ships. Failures get targeted fixes, up to 3 times. Anything still failing ships anyway and goes to a person.</p>
 </header>
+<nav class="views" id="views">
+  <button data-v="pipeline" class="on">Pipeline</button>
+  <button data-v="am">Account manager</button>
+  <button data-v="pm">Project manager</button>
+  <button data-v="ops">Operations</button>
+  <button data-v="report">Client report</button>
+  <button data-v="new">New client</button>
+</nav>
 <main>
+<section class="view on" id="v-pipeline">
   <section class="intro" id="intro">
     <button class="close" onclick="document.getElementById('intro').style.display='none'">Hide</button>
     <h2>Start here: what you're looking at</h2>
@@ -126,6 +179,7 @@
     <span class="meta" id="meta"></span>
   </div>
   <div class="clientnote" id="clientnote" hidden></div>
+  <div class="rules" id="clientrules"></div>
 
   <div class="flow">
     <div><b>1. Draft</b>Specialist agent writes the asset</div>
@@ -149,6 +203,34 @@
       <div class="card" id="alerts"></div>
     </aside>
   </div>
+</section>
+
+<section class="view" id="v-am">
+  <div class="vhead"><div><h2>Account manager</h2><p>Your clients, what needs a decision, and what shipped. Approve, send back or reassign anything the engine escalated.</p></div>
+    <div class="row"><label for="amsel"><b>Signed in as</b></label><select id="amsel"></select></div></div>
+  <div id="am-body"></div>
+</section>
+
+<section class="view" id="v-pm">
+  <div class="vhead"><div><h2>Project manager</h2><p>Every asset across every client, by stage. Upcoming briefs, what's in production, what shipped, and what's blocked on a person. Dates past due are flagged.</p></div></div>
+  <div id="pm-body"></div>
+</section>
+
+<section class="view" id="v-ops">
+  <div class="vhead"><div><h2>Operations</h2><p>How the system is performing across all clients, which rules fail most (so prompts and writer training improve), and the account manager time it saves.</p></div></div>
+  <div id="ops-body"></div>
+</section>
+
+<section class="view" id="v-report">
+  <div class="vhead noprint"><div><h2>Client report</h2><p>A one-page summary to send a client. Pick a client, then print or save as PDF.</p></div>
+    <div class="row"><select id="repsel"></select><button class="btn2 primary" onclick="window.print()">Print or save PDF</button></div></div>
+  <div id="report-body"></div>
+</section>
+
+<section class="view" id="v-new">
+  <div class="vhead"><div><h2>New client</h2><p>Onboard a client without touching code. Fill this in and it produces the client's settings file. Their rules apply to every asset the moment it's saved.</p></div></div>
+  <div id="new-body"></div>
+</section>
 </main>
 <footer>
   Code, rules and a hands-on guide: <a href="https://github.com/derickturner-hub/fulfillment-engine-demo" target="_blank" rel="noopener">github.com/derickturner-hub/fulfillment-engine-demo</a>. Built by Derick Turner.
@@ -265,7 +347,8 @@ function renderRun(r, i) {
 }
 
 async function load(slug) {
-  const d = await getJSON(`data/${slug}.json`);
+  const d = ALL[slug] || (ALL[slug] = await getJSON(`data/${slug}.json`));
+  document.getElementById('clientrules').innerHTML = rulesLine(d.client.rules);
   document.getElementById('meta').textContent =
     `${d.client.city} · AM: ${d.client.account_manager} · ${d.reviser} reviser · run ${new Date(d.generated_at).toLocaleString()}`;
   const note = document.getElementById('clientnote');
@@ -289,13 +372,298 @@ async function load(slug) {
     : '<div class="empty">No alerts sent.</div>';
 }
 
+// ---------- Shared data across views ----------
+let ALL = {};        // slug -> dashboard data
+let CLIENTS = [];    // [{slug, name}]
+const store = {
+  get(k, d) { try { return JSON.parse(localStorage.getItem('fe:' + k)) ?? d; } catch { return d; } },
+  set(k, v) { try { localStorage.setItem('fe:' + k, JSON.stringify(v)); } catch { /* storage off: decisions last for this visit */ } },
+};
+let MEMO = {};
+const getDecision = id => MEMO[id] ?? store.get('d:' + id, null);
+const setDecision = (id, v) => { MEMO[id] = v; store.set('d:' + id, v); };
+const today = () => {
+  const ds = Object.values(ALL).map(d => d.generated_at).sort();
+  return (ds[ds.length - 1] || new Date().toISOString()).slice(0, 10);
+};
+const isPast = due => due && due < today();
+const dueTxt = due => due ? `${isPast(due) ? '<span class="pill red">Past due</span> ' : ''}${esc(fmtDate(due))}` : '';
+const allRuns = () => CLIENTS.flatMap(c => (ALL[c.slug].runs || []).map(r => ({ ...r, client: ALL[c.slug].client })));
+const allBacklog = () => CLIENTS.flatMap(c => (ALL[c.slug].backlog || []).map(b => ({ ...b, client: ALL[c.slug].client })));
+
+function rulesLine(rules) {
+  if (!rules || !Object.keys(rules).length) return '';
+  const parts = [];
+  if (rules.tone) parts.push(`<span><b>Tone:</b> ${esc(rules.tone)}</span>`);
+  if (rules.banned_phrases?.length) parts.push(`<span><b>Banned:</b> ${rules.banned_phrases.map(b => typeof b === 'string' ? esc(b) : `${esc(b.phrase)} (use "${esc(b.use)}")`).join(', ')}</span>`);
+  if (rules.blog_words) parts.push(`<span><b>Blogs:</b> ${rules.blog_words[0].toLocaleString()} to ${rules.blog_words[1].toLocaleString()} words</span>`);
+  if (rules.city_words) parts.push(`<span><b>City pages:</b> ${rules.city_words[0].toLocaleString()} to ${rules.city_words[1].toLocaleString()} words</span>`);
+  if (rules.gbp_max_chars) parts.push(`<span><b>Google posts:</b> max ${rules.gbp_max_chars.toLocaleString()} characters</span>`);
+  return parts.join('');
+}
+
+// ---------- Account manager ----------
+function renderAM() {
+  const sel = document.getElementById('amsel');
+  const ams = [...new Set(CLIENTS.map(c => ALL[c.slug].client.account_manager))];
+  if (!sel.options.length) { sel.innerHTML = ams.map(a => `<option>${esc(a)}</option>`).join(''); sel.onchange = renderAM; }
+  const am = sel.value || ams[0];
+  const mine = CLIENTS.filter(c => ALL[c.slug].client.account_manager === am).map(c => ALL[c.slug]);
+  const runs = mine.flatMap(d => d.runs.map(r => ({ ...r, client: d.client })));
+  const esc_ = runs.filter(r => r.outcome === 'escalated');
+  const open = esc_.filter(r => !getDecision(r.item_id));
+  const shipped = runs.filter(r => r.outcome !== 'escalated');
+  const next = mine.flatMap(d => (d.backlog || []).map(b => ({ ...b, client: d.client })));
+
+  const escCard = r => {
+    const d = getDecision(r.item_id);
+    const failing = r.checks[r.checks.length - 1].failing;
+    const label = d ? { approved: 'Approved as published', sent_back: 'Sent back to the writer', reassigned: 'Reassigned' }[d.action] : '';
+    return `<div class="esc ${d ? 'done' : ''}" id="esc-${esc(r.item_id)}">
+      <div class="row" style="justify-content:space-between"><div><span class="type">${esc(r.client.name)} · ${typeName(r.type)}</span><div class="run-title">${esc(r.title)}</div></div>
+        ${d ? `<span class="pill green">${esc(label)}</span>` : `<span class="pill red">Needs your decision</span>`}</div>
+      <div style="font-size:13px;margin-top:6px">Published on time. Still failing: ${failing.map(f => `<code>${esc(f.id)}</code> ${esc(f.detail)}`).join('; ')}</div>
+      ${d ? `<div class="note">${d.note ? 'Note: ' + esc(d.note) + ' · ' : ''}${new Date(d.at).toLocaleString()} <button class="btn2" style="margin-left:6px" onclick="undoDecision('${esc(r.item_id)}')">Undo</button></div>` : `
+      <textarea id="note-${esc(r.item_id)}" placeholder="Note for the writer or the client file (optional)"></textarea>
+      <div class="acts">
+        <button class="primary" onclick="decide('${esc(r.item_id)}','approved')">Approve as published</button>
+        <button onclick="decide('${esc(r.item_id)}','sent_back')">Send back to writer</button>
+        <button onclick="decide('${esc(r.item_id)}','reassigned')">Reassign</button>
+        <button onclick="openAsset('${esc(r.client.slug)}','${esc(r.item_id)}')">Open in pipeline</button>
+      </div>`}
+    </div>`;
+  };
+
+  document.getElementById('am-body').innerHTML = `
+    <div class="tiles" style="grid-template-columns:repeat(4,1fr)">
+      <div class="tile"><div class="n">${mine.length}</div><div class="l">My clients</div></div>
+      <div class="tile fail"><div class="n">${open.length}</div><div class="l">Waiting on my decision</div></div>
+      <div class="tile pass"><div class="n">${shipped.length}</div><div class="l">Shipped clean</div></div>
+      <div class="tile fix"><div class="n">${next.length}</div><div class="l">Briefs coming up</div></div>
+    </div>
+    <div class="grid">
+      <section><h2>Escalations</h2>${esc_.length ? esc_.map(escCard).join('') : '<div class="card empty">Nothing escalated for your clients.</div>'}
+        <div class="note">Demo: decisions are saved in this browser only. In production they write back to the task system and notify the writer.</div></section>
+      <aside>
+        <h2>My clients</h2>
+        <div class="card">${mine.map(d => `<div class="todo"><b>${esc(d.client.name)}</b> <span class="meta">${esc(d.client.city)}</span><br>
+          <span class="pill green">${d.summary.passed} passed</span> <span class="pill blue">${d.summary.corrected} fixed</span> <span class="pill ${d.summary.escalated ? 'red' : ''}">${d.summary.escalated} escalated</span>
+          <div style="margin-top:6px"><button class="btn2" onclick="openReport('${esc(d.client.slug)}')">Client report</button></div></div>`).join('')}</div>
+        <h2>Coming up</h2>
+        <div class="card">${next.length ? next.map(b => `<div class="todo"><span class="type">${esc(b.client.name)} · ${typeName(b.type)}</span><br>${esc(b.topic)}<div class="note">Due ${dueTxt(b.due)}</div></div>`).join('') : '<div class="empty">No briefs waiting.</div>'}</div>
+        <h2>File a brief</h2>
+        <div class="panel"><div class="form" style="grid-template-columns:1fr">
+          <label>Client<select id="bf-client">${mine.map(d => `<option value="${esc(d.client.slug)}">${esc(d.client.name)}</option>`).join('')}</select></label>
+          <label>Type<select id="bf-type"><option value="gbp_post">Google Business post</option><option value="blog">Blog post</option><option value="city_page">City page</option></select></label>
+          <label>Topic<input id="bf-topic" placeholder="What should it cover?"></label>
+          <label>Target keyword<input id="bf-kw" placeholder="e.g. furnace repair Ogden"></label>
+          <label>Goal<input id="bf-goal" placeholder="e.g. Book furnace tune-ups"></label>
+          <label>Due<input id="bf-due" type="date"></label>
+        </div><button class="btn2 primary" style="margin-top:10px" onclick="fileBrief()">Create brief</button>
+        <pre class="code" id="bf-out" hidden style="margin-top:10px"></pre><div class="note" id="bf-note"></div></div>
+      </aside>
+    </div>`;
+}
+function decide(id, action) {
+  const note = (document.getElementById('note-' + id)?.value || '').trim();
+  setDecision(id, { action, note, at: new Date().toISOString(), by: document.getElementById('amsel').value });
+  renderAM();
+}
+function fileBrief() {
+  const v = id => document.getElementById(id).value.trim();
+  const slug = v('bf-client'), topic = v('bf-topic') || 'New topic';
+  const id = `${v('bf-type').replace('_post', '').replace('_page', '')}-${topic.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40)}`;
+  const brief = { id, type: v('bf-type'), requested_by: document.getElementById('amsel').value, due: v('bf-due') || today(), topic, primary_keyword: v('bf-kw'), audience: '', goal: v('bf-goal') };
+  const out = document.getElementById('bf-out');
+  out.hidden = false; out.textContent = JSON.stringify(brief, null, 2);
+  document.getElementById('bf-note').innerHTML = `Saved as <code>clients/${esc(slug)}/briefs/${esc(id)}.json</code>, the agents pick it up on the next run: keyword research, outline, draft, then QA. (Demo: shown here; in production this writes to the task system.)`;
+}
+function undoDecision(id) { MEMO[id] = null; store.set('d:' + id, null); renderAM(); }
+
+// ---------- Project manager ----------
+function renderPM() {
+  const runs = allRuns(), backlog = allBacklog();
+  const stage = r => r.outcome === 'escalated' ? (getDecision(r.item_id) ? (getDecision(r.item_id).action === 'approved' ? 'done' : 'rework') : 'blocked') : 'done';
+  const cols = [
+    { k: 'brief', t: 'Brief filed', items: backlog.map(b => ({ kind: 'brief', ...b })) },
+    { k: 'rework', t: 'Rework', items: runs.filter(r => stage(r) === 'rework').map(r => ({ kind: 'run', ...r })) },
+    { k: 'blocked', t: 'Needs a person', items: runs.filter(r => stage(r) === 'blocked').map(r => ({ kind: 'run', ...r })) },
+    { k: 'done', t: 'Published', items: runs.filter(r => stage(r) === 'done').map(r => ({ kind: 'run', ...r })) },
+  ];
+  const tk = i => {
+    const due = i.kind === 'brief' ? i.due : i.chain?.brief?.due;
+    const late = i.kind === 'brief' ? isPast(due) : (stage(i) !== 'done' && isPast(due));
+    return `<div class="tk"><div class="c">${esc(i.client.name)} · ${typeName(i.type)}</div>
+      <div class="t">${esc(i.kind === 'brief' ? i.topic : (i.chain?.brief?.topic || i.title))}</div>
+      <div class="f"><span>${esc(i.kind === 'brief' ? i.requested_by : i.client.account_manager)}</span><span>${late ? '<span class="pill red">Past due</span> ' : ''}${esc(fmtDate(due))}</span></div>
+      ${i.kind === 'run' && i.outcome !== 'passed' ? `<div class="f" style="margin-top:4px"><span class="badge b-${i.outcome}" style="font-size:11px">${outcomeLabel(i)}</span></div>` : ''}</div>`;
+  };
+  const ams = [...new Set(CLIENTS.map(c => ALL[c.slug].client.account_manager))];
+  const load = ams.map(a => {
+    const openRuns = runs.filter(r => r.client.account_manager === a && stage(r) !== 'done').length;
+    const briefs = backlog.filter(b => b.client.account_manager === a).length;
+    const late = runs.filter(r => r.client.account_manager === a && stage(r) !== 'done' && isPast(r.chain?.brief?.due)).length + backlog.filter(b => b.client.account_manager === a && isPast(b.due)).length;
+    return { a, openRuns, briefs, late, total: openRuns + briefs };
+  });
+  const maxT = Math.max(1, ...load.map(l => l.total));
+  document.getElementById('pm-body').innerHTML = `
+    <div class="tiles" style="grid-template-columns:repeat(4,1fr)">
+      <div class="tile"><div class="n">${runs.length + backlog.length}</div><div class="l">Assets in view</div></div>
+      <div class="tile fix"><div class="n">${backlog.length}</div><div class="l">Briefs not started</div></div>
+      <div class="tile fail"><div class="n">${cols[1].items.length + cols[2].items.length}</div><div class="l">Blocked or in rework</div></div>
+      <div class="tile pass"><div class="n">${cols[3].items.length}</div><div class="l">Published</div></div>
+    </div>
+    <div class="board">${cols.map(c => `<div class="col"><h3><span>${c.t}</span><span>${c.items.length}</span></h3>${c.items.map(tk).join('') || '<div class="note" style="padding:4px">Empty</div>'}</div>`).join('')}</div>
+    <div class="two" style="margin-top:18px">
+      <div class="panel"><h3>Workload by account manager</h3>${load.map(l => `<div style="margin-bottom:10px"><div class="row" style="justify-content:space-between"><b>${esc(l.a)}</b><span class="meta">${l.openRuns} open · ${l.briefs} upcoming${l.late ? ` · <span style="color:var(--fail)">${l.late} past due</span>` : ''}</span></div><div class="bar"><span style="width:${(l.total / maxT) * 100}%"></span></div></div>`).join('')}</div>
+      <div class="panel"><h3>Due next</h3><table class="list"><tr><th>Due</th><th>Client</th><th>Asset</th></tr>${backlog.slice().sort((a, b) => a.due.localeCompare(b.due)).map(b => `<tr><td>${dueTxt(b.due)}</td><td>${esc(b.client.name)}</td><td>${esc(b.topic)}</td></tr>`).join('')}</table></div>
+    </div>
+    <div class="note">Decisions made in the Account manager view move cards between Needs a person, Rework and Published. "Today" is the date of the last run (${esc(fmtDate(today()))}).</div>`;
+}
+
+// ---------- Operations ----------
+function renderOps() {
+  const runs = allRuns();
+  const tot = runs.length;
+  const s = { passed: 0, corrected: 0, escalated: 0, fixes: 0, revisions: 0 };
+  runs.forEach(r => { s[r.outcome]++; s.revisions += r.revisions; s.fixes += r.checks.reduce((n, c) => n + c.fixed.length, 0); });
+  const firstFails = {};
+  runs.forEach(r => (r.checks[0].failing || []).forEach(f => { firstFails[f.id] = (firstFails[f.id] || 0) + 1; }));
+  const ranked = Object.entries(firstFails).sort((a, b) => b[1] - a[1]);
+  const maxF = Math.max(1, ...ranked.map(x => x[1]));
+  const mins = MEMO.mins || store.get('mins', { gbp: 10, page: 30, fix: 4 });
+  const reviewMins = runs.filter(r => r.outcome !== 'escalated').reduce((n, r) => n + (r.type === 'gbp_post' ? mins.gbp : mins.page), 0);
+  const fixMins = s.fixes * mins.fix;
+  const saved = reviewMins + fixMins;
+  const why = { no_em_dashes: 'Drafting prompt: add "no em dashes" with an example.', no_nap_in_body: 'GBP prompt: phone and links go in the button only.', title_vs_h1: 'Outline step: write the meta title separately from the H1.', faq_real_headings: 'Template: FAQs as H3 headings.', no_emojis: 'Drafting prompt: no emojis in client copy.', no_internal_jargon: 'Keep research terms out of the drafting context.', word_count_depth: 'Outline step: plan sections to hit the word target.', h2_section_depth: 'Outline step: require 7 or more sections for city pages.', gbp_length: 'Brief check: long topics become blogs, not posts.', client_banned_phrases: 'Pass each client\'s banned list to the drafting agent.', has_cta_url: 'Fill the button from the client profile automatically.', has_image_flag: 'Ask for an image in every brief.', no_hardcoded_phone: 'Use the tracking number component instead of typed numbers.' };
+  document.getElementById('ops-body').innerHTML = `
+    <div class="tiles">
+      <div class="tile"><div class="n">${tot}</div><div class="l">Assets this run</div></div>
+      <div class="tile pass"><div class="n">${Math.round((s.passed / tot) * 100)}%</div><div class="l">Passed first check</div></div>
+      <div class="tile fix"><div class="n">${Math.round(((s.passed + s.corrected) / tot) * 100)}%</div><div class="l">Shipped without a person</div></div>
+      <div class="tile fail"><div class="n">${s.escalated}</div><div class="l">Sent to a person</div></div>
+      <div class="tile fix"><div class="n">${(saved / 60).toFixed(1)} h</div><div class="l">AM time saved (est.)</div></div>
+    </div>
+    <div class="two">
+      <div class="panel"><h3>Most common problems in first drafts</h3>
+        <table class="list"><tr><th>Rule</th><th style="width:40%">Drafts</th><th>Fix upstream</th></tr>
+        ${ranked.map(([id, n]) => `<tr><td><code>${esc(id)}</code></td><td>${n} of ${tot}<div class="bar"><span style="width:${(n / maxF) * 100}%"></span></div></td><td style="font-size:12.5px">${esc(why[id] || 'Review the drafting prompt for this rule.')}</td></tr>`).join('')}</table>
+        <div class="note">Each rule that fails often points at a prompt or template to fix, so the next batch needs fewer corrections.</div></div>
+      <div>
+        <div class="panel"><h3>By client</h3><table class="list"><tr><th>Client</th><th>AM</th><th>Passed</th><th>Fixed</th><th>To a person</th></tr>
+          ${CLIENTS.map(c => { const d = ALL[c.slug]; return `<tr><td>${esc(d.client.name)}</td><td>${esc(d.client.account_manager)}</td><td>${d.summary.passed}</td><td>${d.summary.corrected}</td><td>${d.summary.escalated}</td></tr>`; }).join('')}</table></div>
+        <div class="panel"><h3>How time saved is estimated</h3>
+          <div class="form" style="grid-template-columns:1fr 1fr 1fr">
+            <label>Manual QA, Google post <span class="hint">minutes</span><input type="number" min="0" value="${mins.gbp}" onchange="setMins('gbp', this.value)"></label>
+            <label>Manual QA, blog or page <span class="hint">minutes</span><input type="number" min="0" value="${mins.page}" onchange="setMins('page', this.value)"></label>
+            <label>Each fix by hand <span class="hint">minutes</span><input type="number" min="0" value="${mins.fix}" onchange="setMins('fix', this.value)"></label>
+          </div>
+          <div class="note">${runs.filter(r => r.outcome !== 'escalated').length} assets shipped without manual QA (${reviewMins} min) plus ${s.fixes} fixes made automatically (${fixMins} min). Adjust the minutes to match your team.</div></div>
+      </div>
+    </div>`;
+}
+function setMins(k, v) { const m = { ...(MEMO.mins || store.get('mins', { gbp: 10, page: 30, fix: 4 })) }; m[k] = Math.max(0, Number(v) || 0); store.set('mins', m); MEMO.mins = m; renderOps(); }
+
+// ---------- Client report ----------
+function renderReport() {
+  const sel = document.getElementById('repsel');
+  if (!sel.options.length) { sel.innerHTML = CLIENTS.map(c => `<option value="${esc(c.slug)}">${esc(c.name)}</option>`).join(''); sel.onchange = renderReport; }
+  const d = ALL[sel.value || CLIENTS[0].slug];
+  const caught = d.runs.reduce((n, r) => n + (r.checks[0].failing || []).length, 0);
+  const plain = { no_em_dashes: 'style fixes', no_emojis: 'emoji removed', no_nap_in_body: 'contact details moved to the button', title_vs_h1: 'search titles improved', faq_real_headings: 'FAQ formatting', no_internal_jargon: 'internal terms removed', client_banned_phrases: 'your banned phrases replaced', has_cta_url: 'booking button added', has_image_flag: 'image requested', no_hardcoded_phone: 'phone number handled' };
+  const fixedKinds = [...new Set(d.runs.flatMap(r => r.checks.flatMap(c => c.fixed)))].map(f => plain[f] || f);
+  const month = new Date(d.generated_at).toLocaleDateString(undefined, { month: 'long', year: 'numeric' });
+  document.getElementById('report-body').innerHTML = `<div class="report">
+    <h2>${esc(d.client.name)}: content report</h2>
+    <div class="sub">${esc(month)} · Prepared by ${esc(d.client.account_manager)} · Fictional demo client</div>
+    <div class="tiles" style="grid-template-columns:repeat(4,1fr)">
+      <div class="tile"><div class="n">${d.runs.length}</div><div class="l">Pieces published</div></div>
+      <div class="tile pass"><div class="n">${d.summary.passed + d.summary.corrected}</div><div class="l">Met every standard</div></div>
+      <div class="tile fix"><div class="n">${caught}</div><div class="l">Issues caught before going live</div></div>
+      <div class="tile"><div class="n">${(d.backlog || []).length}</div><div class="l">Planned next</div></div>
+    </div>
+    <h3>What we published</h3>
+    <table class="list"><tr><th>Piece</th><th>Where</th><th>Quality check</th></tr>
+      ${d.runs.map(r => `<tr><td>${esc(r.chain?.brief?.topic || r.title)}</td><td>${r.type === 'gbp_post' ? 'Google Business Profile' : 'Website'}</td><td>${r.outcome === 'escalated' ? '<span class="pill amber">Live, improvement in progress</span>' : '<span class="pill green">Met all standards</span>'}</td></tr>`).join('')}</table>
+    <h3 style="margin-top:18px">Caught and fixed before anything went live</h3>
+    <p>${fixedKinds.length ? esc(fixedKinds.join(', ').replace(/^./, c => c.toUpperCase())) + '.' : 'Nothing needed fixing this month.'} Every piece is checked against your brand rules${d.client.rules?.tone ? ` ("${esc(d.client.rules.tone)}")` : ''} before it publishes.</p>
+    ${d.runs.some(r => r.outcome === 'escalated') ? `<h3>Being improved</h3><ul>${d.runs.filter(r => r.outcome === 'escalated').map(r => `<li>${esc(r.chain?.brief?.topic || r.title)}: ${esc(r.checks[r.checks.length - 1].failing.map(f => ({ word_count_depth: 'expanding for more depth', h2_section_depth: 'adding sections', gbp_length: 'shortening for Google, full guide moving to the blog', client_banned_phrases: 'rewording to your guidelines' })[f.id] || f.id).join(', '))}</li>`).join('')}</ul>` : ''}
+    <h3>Coming next</h3>
+    ${(d.backlog || []).length ? `<ul>${d.backlog.map(b => `<li>${esc(b.topic)} (${typeName(b.type)}, due ${esc(fmtDate(b.due))})</li>`).join('')}</ul>` : '<p>Planning next month with you.</p>'}
+  </div>`;
+}
+
+// ---------- New client ----------
+function renderNew() {
+  const el = document.getElementById('new-body');
+  if (el.dataset.ready) return;
+  el.dataset.ready = '1';
+  el.innerHTML = `<div class="two">
+    <div class="panel"><div class="form" id="nc">
+      <label>Business name<input id="nc-name" value="Canyon Electric"></label>
+      <label>City<input id="nc-city" value="St. George, UT"></label>
+      <label class="full">Booking link<input id="nc-book" value="https://example.com/canyon-electric/book"></label>
+      <label>Account manager<input id="nc-am" value="Jordan"></label>
+      <label>AM Slack handle<input id="nc-slack" value="@jordan"></label>
+      <label>Brand color<input id="nc-color" type="color" value="#b45309" style="height:38px;padding:2px"></label>
+      <label>Google post limit <span class="hint">characters</span><input id="nc-gbp" type="number" value="1500"></label>
+      <label>Blog length <span class="hint">min to max words</span><input id="nc-blog" value="1500-2000"></label>
+      <label>City page length <span class="hint">min to max words</span><input id="nc-city-w" value="1800-2200"></label>
+      <label class="full">Tone <span class="hint">passed to the AI agents</span><textarea id="nc-tone" rows="2">Straightforward and safety-first. Explain code requirements in plain words.</textarea></label>
+      <label class="full">Banned phrases <span class="hint">one per line; add "=> replacement" to let the engine fix it automatically</span><textarea id="nc-banned" rows="3">cheap => affordable
+guaranteed
+DIY electrical</textarea></label>
+    </div></div>
+    <div><div class="panel"><h3>Settings file</h3><div class="note" style="margin-top:0">Save as <code id="nc-path"></code></div><pre class="code" id="nc-out"></pre>
+      <button class="btn2" onclick="navigator.clipboard && navigator.clipboard.writeText(document.getElementById('nc-out').textContent)">Copy</button></div>
+      <div class="panel"><h3>Then</h3><ol style="margin:0;padding-left:18px;font-size:14px"><li>File briefs in <code id="nc-briefs"></code> (or let the AM do it from the task system).</li><li>Run <code id="nc-run"></code>. The agents draft, the rules engine checks against these settings, and the client appears in every view.</li></ol></div></div>
+  </div>`;
+  el.querySelectorAll('input,textarea').forEach(i => i.addEventListener('input', buildProfile));
+  buildProfile();
+}
+function buildProfile() {
+  const v = id => document.getElementById(id).value.trim();
+  const range = t => { const m = t.match(/(\d[\d,]*)\D+(\d[\d,]*)/); return m ? [Number(m[1].replace(/,/g, '')), Number(m[2].replace(/,/g, ''))] : undefined; };
+  const banned = v('nc-banned').split('\n').map(l => l.trim()).filter(Boolean).map(l => { const [p, u] = l.split('=>').map(x => x.trim()); return u ? { phrase: p, use: u } : p; });
+  const slug = v('nc-name').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'new-client';
+  const profile = { name: v('nc-name'), city: v('nc-city'), booking_url: v('nc-book'), brand_color: v('nc-color'), account_manager: { name: v('nc-am'), slack: v('nc-slack') },
+    rules: { tone: v('nc-tone'), banned_phrases: banned, blog_words: range(v('nc-blog')), city_words: range(v('nc-city-w')), gbp_max_chars: Number(v('nc-gbp')) || undefined } };
+  document.getElementById('nc-out').textContent = JSON.stringify(profile, null, 2);
+  document.getElementById('nc-path').textContent = `clients/${slug}/profile.json`;
+  document.getElementById('nc-briefs').textContent = `clients/${slug}/briefs/`;
+  document.getElementById('nc-run').textContent = `npm run draft -- --client ${slug} && node pipeline/run.js --client ${slug}`;
+}
+
+// ---------- View switching ----------
+function openReport(slug) { document.getElementById('repsel').value = slug; show('report'); }
+function openAsset(slug, id) {
+  document.getElementById('client').value = slug; show('pipeline');
+  load(slug).then(() => {
+    const i = ALL[slug].runs.findIndex(r => r.item_id === id);
+    const card = document.querySelectorAll('#runs .card')[i];
+    if (card) { if (!card.classList.contains('open')) toggleCard(card); card.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+  });
+}
+const RENDER = { am: renderAM, pm: renderPM, ops: renderOps, report: renderReport, new: renderNew };
+function show(v) {
+  document.querySelectorAll('nav.views button').forEach(b => b.classList.toggle('on', b.dataset.v === v));
+  document.querySelectorAll('.view').forEach(s => s.classList.toggle('on', s.id === 'v-' + v));
+  if (RENDER[v]) RENDER[v]();
+  try { history.replaceState(null, '', '#' + v); } catch { /* sandboxed */ }
+  window.scrollTo(0, 0);
+}
+document.querySelectorAll('nav.views button').forEach(b => b.onclick = () => show(b.dataset.v));
+
 (async () => {
   try {
-    const { clients } = await getJSON('data/index.json');
+    CLIENTS = (await getJSON('data/index.json')).clients;
+    for (const c of CLIENTS) ALL[c.slug] = await getJSON(`data/${c.slug}.json`);
     const sel = document.getElementById('client');
-    sel.innerHTML = clients.map(c => `<option value="${esc(c.slug)}">${esc(c.name)}</option>`).join('');
+    sel.innerHTML = CLIENTS.map(c => `<option value="${esc(c.slug)}">${esc(c.name)}</option>`).join('');
     sel.onchange = () => load(sel.value);
-    await load(clients[0].slug);
+    await load(CLIENTS[0].slug);
+    const start = (location.hash || '').slice(1);
+    if (RENDER[start]) show(start);
   } catch (e) {
     document.getElementById('runs').innerHTML =
       `<div class="card empty">No run data found. Run <code>npm run demo</code>, then <code>npm run serve</code>. (${esc(e.message)})</div>`;

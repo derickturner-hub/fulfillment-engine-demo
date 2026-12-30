@@ -21,6 +21,8 @@ export function buildPrompt(item, failures, context) {
     'Do not rewrite anything that is not needed to clear these checks. Keep everything else identical.',
     '',
     `Client: ${context.profile?.name} (${context.profile?.city})`,
+    context.profile?.rules?.tone ? `Client tone: ${context.profile.rules.tone}` : '',
+    context.profile?.rules?.banned_phrases ? `Client banned phrases: ${JSON.stringify(context.profile.rules.banned_phrases)}` : '',
     '',
     'Failing checks:',
     ...failures.map(f => `- ${f.id}: ${f.detail}`),
