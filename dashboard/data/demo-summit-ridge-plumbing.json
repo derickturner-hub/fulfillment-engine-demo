@@ -1,0 +1,658 @@
+{
+  "client": {
+    "slug": "demo-summit-ridge-plumbing",
+    "name": "Summit Ridge Plumbing",
+    "city": "Ogden, UT",
+    "account_manager": "Jordan"
+  },
+  "reviser": "mechanical",
+  "max_revisions": 3,
+  "generated_at": "2026-12-30T18:03:52.010Z",
+  "summary": {
+    "total": 4,
+    "passed": 1,
+    "corrected": 2,
+    "escalated": 1,
+    "revisions": 7,
+    "fixes": 8
+  },
+  "runs": [
+    {
+      "item_id": "gbp-winter-pipes",
+      "title": "GBP post: Winter pipe protection",
+      "type": "gbp_post",
+      "outcome": "passed",
+      "revisions": 0,
+      "checks": [
+        {
+          "pass": 0,
+          "status": "pass",
+          "counts": {
+            "pass": 8,
+            "warn": 0,
+            "fail": 0
+          },
+          "failing": [],
+          "fixed": []
+        }
+      ],
+      "final_rules": [
+        {
+          "id": "no_emojis",
+          "name": "No emojis",
+          "category": "brand",
+          "status": "pass",
+          "detail": "Clean"
+        },
+        {
+          "id": "no_em_dashes",
+          "name": "No em dashes",
+          "category": "brand",
+          "status": "pass",
+          "detail": "Clean"
+        },
+        {
+          "id": "no_internal_jargon",
+          "name": "No internal jargon",
+          "category": "brand",
+          "status": "pass",
+          "detail": "Clean"
+        },
+        {
+          "id": "no_hardcoded_reviews",
+          "name": "Review counts only at 100+ and from a live source",
+          "category": "brand",
+          "status": "pass",
+          "detail": "Clean"
+        },
+        {
+          "id": "no_nap_in_body",
+          "name": "No phone numbers or URLs in post body",
+          "category": "channel",
+          "status": "pass",
+          "detail": "Clean"
+        },
+        {
+          "id": "has_cta_url",
+          "name": "CTA button URL set",
+          "category": "channel",
+          "status": "pass",
+          "detail": "https://example.com/summit-ridge-plumbing/book"
+        },
+        {
+          "id": "has_image_flag",
+          "name": "Image attached or flagged",
+          "category": "channel",
+          "status": "pass",
+          "detail": "Set."
+        },
+        {
+          "id": "gbp_length",
+          "name": "Post under 1,500 characters",
+          "category": "channel",
+          "status": "pass",
+          "detail": "394 characters."
+        }
+      ],
+      "escalation": null
+    },
+    {
+      "item_id": "gbp-drain-cleaning",
+      "title": "GBP post: Slow drains",
+      "type": "gbp_post",
+      "outcome": "corrected",
+      "revisions": 1,
+      "checks": [
+        {
+          "pass": 0,
+          "status": "fail",
+          "counts": {
+            "pass": 5,
+            "warn": 0,
+            "fail": 3
+          },
+          "failing": [
+            {
+              "id": "no_em_dashes",
+              "detail": "1 em/en dash(es) found. Rewrite with commas, colons or periods."
+            },
+            {
+              "id": "no_nap_in_body",
+              "detail": "Found in body: (801) 555-0142, https://. Move to the CTA button."
+            },
+            {
+              "id": "has_cta_url",
+              "detail": "No CTA URL."
+            }
+          ],
+          "fixed": []
+        },
+        {
+          "pass": 1,
+          "status": "pass",
+          "counts": {
+            "pass": 8,
+            "warn": 0,
+            "fail": 0
+          },
+          "failing": [],
+          "fixed": [
+            "no_em_dashes",
+            "no_nap_in_body"
+          ]
+        }
+      ],
+      "final_rules": [
+        {
+          "id": "no_emojis",
+          "name": "No emojis",
+          "category": "brand",
+          "status": "pass",
+          "detail": "Clean"
+        },
+        {
+          "id": "no_em_dashes",
+          "name": "No em dashes",
+          "category": "brand",
+          "status": "pass",
+          "detail": "Clean"
+        },
+        {
+          "id": "no_internal_jargon",
+          "name": "No internal jargon",
+          "category": "brand",
+          "status": "pass",
+          "detail": "Clean"
+        },
+        {
+          "id": "no_hardcoded_reviews",
+          "name": "Review counts only at 100+ and from a live source",
+          "category": "brand",
+          "status": "pass",
+          "detail": "Clean"
+        },
+        {
+          "id": "no_nap_in_body",
+          "name": "No phone numbers or URLs in post body",
+          "category": "channel",
+          "status": "pass",
+          "detail": "Clean"
+        },
+        {
+          "id": "has_cta_url",
+          "name": "CTA button URL set",
+          "category": "channel",
+          "status": "pass",
+          "detail": "https://example.com/summit-ridge-plumbing/book"
+        },
+        {
+          "id": "has_image_flag",
+          "name": "Image attached or flagged",
+          "category": "channel",
+          "status": "pass",
+          "detail": "Set."
+        },
+        {
+          "id": "gbp_length",
+          "name": "Post under 1,500 characters",
+          "category": "channel",
+          "status": "pass",
+          "detail": "204 characters."
+        }
+      ],
+      "escalation": null
+    },
+    {
+      "item_id": "blog-water-heater",
+      "title": "Should You Repair or Replace Your Water Heater?",
+      "type": "blog",
+      "outcome": "corrected",
+      "revisions": 3,
+      "checks": [
+        {
+          "pass": 0,
+          "status": "fail",
+          "counts": {
+            "pass": 12,
+            "warn": 0,
+            "fail": 5
+          },
+          "failing": [
+            {
+              "id": "no_emojis",
+              "detail": "Emoji found: \"🔥\". Remove all emojis."
+            },
+            {
+              "id": "no_em_dashes",
+              "detail": "1 em/en dash(es) found. Rewrite with commas, colons or periods."
+            },
+            {
+              "id": "no_internal_jargon",
+              "detail": "Internal terms in client copy: search volume, HQ priority. Remove them."
+            },
+            {
+              "id": "title_vs_h1",
+              "detail": "Meta title \"Should You Repair or Replace Your Water Heater?\" is the same as, or contains, the H1 \"Should You Repair or Replace Your Water Heater?\". Rewrite the title so it differs meaningfully."
+            },
+            {
+              "id": "faq_real_headings",
+              "detail": "3 FAQ question(s) styled as bold paragraphs. Convert to <h3>."
+            }
+          ],
+          "fixed": []
+        },
+        {
+          "pass": 1,
+          "status": "fail",
+          "counts": {
+            "pass": 14,
+            "warn": 0,
+            "fail": 3
+          },
+          "failing": [
+            {
+              "id": "no_internal_jargon",
+              "detail": "Internal terms in client copy: search volume, HQ priority. Remove them."
+            },
+            {
+              "id": "title_vs_h1",
+              "detail": "Meta title \"Should You Repair or Replace Your Water Heater?\" is the same as, or contains, the H1 \"Should You Repair or Replace Your Water Heater?\". Rewrite the title so it differs meaningfully."
+            },
+            {
+              "id": "faq_real_headings",
+              "detail": "3 FAQ question(s) styled as bold paragraphs. Convert to <h3>."
+            }
+          ],
+          "fixed": [
+            "no_emojis",
+            "no_em_dashes"
+          ]
+        },
+        {
+          "pass": 2,
+          "status": "fail",
+          "counts": {
+            "pass": 16,
+            "warn": 0,
+            "fail": 1
+          },
+          "failing": [
+            {
+              "id": "faq_real_headings",
+              "detail": "3 FAQ question(s) styled as bold paragraphs. Convert to <h3>."
+            }
+          ],
+          "fixed": [
+            "no_internal_jargon",
+            "title_vs_h1"
+          ]
+        },
+        {
+          "pass": 3,
+          "status": "pass",
+          "counts": {
+            "pass": 17,
+            "warn": 0,
+            "fail": 0
+          },
+          "failing": [],
+          "fixed": [
+            "faq_real_headings"
+          ]
+        }
+      ],
+      "final_rules": [
+        {
+          "id": "no_emojis",
+          "name": "No emojis",
+          "category": "brand",
+          "status": "pass",
+          "detail": "Clean"
+        },
+        {
+          "id": "no_em_dashes",
+          "name": "No em dashes",
+          "category": "brand",
+          "status": "pass",
+          "detail": "Clean"
+        },
+        {
+          "id": "no_internal_jargon",
+          "name": "No internal jargon",
+          "category": "brand",
+          "status": "pass",
+          "detail": "Clean"
+        },
+        {
+          "id": "no_hardcoded_reviews",
+          "name": "Review counts only at 100+ and from a live source",
+          "category": "brand",
+          "status": "pass",
+          "detail": "Clean"
+        },
+        {
+          "id": "no_hardcoded_phone",
+          "name": "No hardcoded phone numbers in body copy",
+          "category": "brand",
+          "status": "pass",
+          "detail": "Clean"
+        },
+        {
+          "id": "title_vs_h1",
+          "name": "Meta title differs from H1",
+          "category": "structure",
+          "status": "pass",
+          "detail": "Title and H1 differ"
+        },
+        {
+          "id": "meta_description_quality",
+          "name": "Meta description present, 120 to 160 characters",
+          "category": "structure",
+          "status": "pass",
+          "detail": "147 characters."
+        },
+        {
+          "id": "primary_keyword",
+          "name": "Primary keyword in H1 or first 100 words",
+          "category": "structure",
+          "status": "pass",
+          "detail": "\"water heater replacement in Ogden\" found."
+        },
+        {
+          "id": "heading_hierarchy",
+          "name": "Clean H1 > H2 > H3 cascade",
+          "category": "structure",
+          "status": "pass",
+          "detail": "Clean"
+        },
+        {
+          "id": "has_faq_section",
+          "name": "Has an FAQ section",
+          "category": "structure",
+          "status": "pass",
+          "detail": "Found \"Frequently Asked Questions\"."
+        },
+        {
+          "id": "faq_real_headings",
+          "name": "FAQ questions are real <h3> headings",
+          "category": "structure",
+          "status": "pass",
+          "detail": "Clean"
+        },
+        {
+          "id": "key_takeaways",
+          "name": "Blog has a Key Takeaways section",
+          "category": "structure",
+          "status": "pass",
+          "detail": "Found."
+        },
+        {
+          "id": "real_intro",
+          "name": "Intro of 40+ words before the first H2",
+          "category": "prose",
+          "status": "pass",
+          "detail": "71 words."
+        },
+        {
+          "id": "structured_lists",
+          "name": "Uses at least one list",
+          "category": "prose",
+          "status": "pass",
+          "detail": "Found."
+        },
+        {
+          "id": "closing_cta",
+          "name": "Ends with a call to action",
+          "category": "prose",
+          "status": "pass",
+          "detail": "Found."
+        },
+        {
+          "id": "schema_markup",
+          "name": "JSON-LD schema present",
+          "category": "depth",
+          "status": "pass",
+          "detail": "Found."
+        },
+        {
+          "id": "word_count_depth",
+          "name": "Word count 1500 to 2000",
+          "category": "depth",
+          "status": "pass",
+          "detail": "1550 words."
+        }
+      ],
+      "escalation": null
+    },
+    {
+      "item_id": "city-roy-ut",
+      "title": "Plumber in Roy, UT | Summit Ridge Plumbing",
+      "type": "city_page",
+      "outcome": "escalated",
+      "revisions": 3,
+      "checks": [
+        {
+          "pass": 0,
+          "status": "fail",
+          "counts": {
+            "pass": 13,
+            "warn": 1,
+            "fail": 3
+          },
+          "failing": [
+            {
+              "id": "no_hardcoded_phone",
+              "detail": "Phone number \"801-555-0142\" in body. Replace with a text CTA."
+            },
+            {
+              "id": "word_count_depth",
+              "detail": "454 words; needs 1800 to 2200."
+            },
+            {
+              "id": "h2_section_depth",
+              "detail": "5 <h2> sections; needs 7 to 11."
+            }
+          ],
+          "fixed": []
+        },
+        {
+          "pass": 1,
+          "status": "fail",
+          "counts": {
+            "pass": 14,
+            "warn": 1,
+            "fail": 2
+          },
+          "failing": [
+            {
+              "id": "word_count_depth",
+              "detail": "455 words; needs 1800 to 2200."
+            },
+            {
+              "id": "h2_section_depth",
+              "detail": "5 <h2> sections; needs 7 to 11."
+            }
+          ],
+          "fixed": [
+            "no_hardcoded_phone"
+          ]
+        },
+        {
+          "pass": 2,
+          "status": "fail",
+          "counts": {
+            "pass": 14,
+            "warn": 1,
+            "fail": 2
+          },
+          "failing": [
+            {
+              "id": "word_count_depth",
+              "detail": "455 words; needs 1800 to 2200."
+            },
+            {
+              "id": "h2_section_depth",
+              "detail": "5 <h2> sections; needs 7 to 11."
+            }
+          ],
+          "fixed": []
+        },
+        {
+          "pass": 3,
+          "status": "fail",
+          "counts": {
+            "pass": 14,
+            "warn": 1,
+            "fail": 2
+          },
+          "failing": [
+            {
+              "id": "word_count_depth",
+              "detail": "455 words; needs 1800 to 2200."
+            },
+            {
+              "id": "h2_section_depth",
+              "detail": "5 <h2> sections; needs 7 to 11."
+            }
+          ],
+          "fixed": []
+        }
+      ],
+      "final_rules": [
+        {
+          "id": "no_emojis",
+          "name": "No emojis",
+          "category": "brand",
+          "status": "pass",
+          "detail": "Clean"
+        },
+        {
+          "id": "no_em_dashes",
+          "name": "No em dashes",
+          "category": "brand",
+          "status": "pass",
+          "detail": "Clean"
+        },
+        {
+          "id": "no_internal_jargon",
+          "name": "No internal jargon",
+          "category": "brand",
+          "status": "pass",
+          "detail": "Clean"
+        },
+        {
+          "id": "no_hardcoded_reviews",
+          "name": "Review counts only at 100+ and from a live source",
+          "category": "brand",
+          "status": "warn",
+          "detail": "Hardcoded review count \"47 five-star reviews\" is under 100. Confirm a live source or remove."
+        },
+        {
+          "id": "no_hardcoded_phone",
+          "name": "No hardcoded phone numbers in body copy",
+          "category": "brand",
+          "status": "pass",
+          "detail": "Clean"
+        },
+        {
+          "id": "title_vs_h1",
+          "name": "Meta title differs from H1",
+          "category": "structure",
+          "status": "pass",
+          "detail": "Title and H1 differ"
+        },
+        {
+          "id": "meta_description_quality",
+          "name": "Meta description present, 120 to 160 characters",
+          "category": "structure",
+          "status": "pass",
+          "detail": "156 characters."
+        },
+        {
+          "id": "primary_keyword",
+          "name": "Primary keyword in H1 or first 100 words",
+          "category": "structure",
+          "status": "pass",
+          "detail": "\"plumber in Roy UT\" found."
+        },
+        {
+          "id": "heading_hierarchy",
+          "name": "Clean H1 > H2 > H3 cascade",
+          "category": "structure",
+          "status": "pass",
+          "detail": "Clean"
+        },
+        {
+          "id": "has_faq_section",
+          "name": "Has an FAQ section",
+          "category": "structure",
+          "status": "pass",
+          "detail": "Found \"Frequently Asked Questions\"."
+        },
+        {
+          "id": "faq_real_headings",
+          "name": "FAQ questions are real <h3> headings",
+          "category": "structure",
+          "status": "pass",
+          "detail": "Clean"
+        },
+        {
+          "id": "real_intro",
+          "name": "Intro of 40+ words before the first H2",
+          "category": "prose",
+          "status": "pass",
+          "detail": "60 words."
+        },
+        {
+          "id": "structured_lists",
+          "name": "Uses at least one list",
+          "category": "prose",
+          "status": "pass",
+          "detail": "Found."
+        },
+        {
+          "id": "closing_cta",
+          "name": "Ends with a call to action",
+          "category": "prose",
+          "status": "pass",
+          "detail": "Found."
+        },
+        {
+          "id": "schema_markup",
+          "name": "JSON-LD schema present",
+          "category": "depth",
+          "status": "pass",
+          "detail": "Found."
+        },
+        {
+          "id": "word_count_depth",
+          "name": "Word count 1800 to 2200",
+          "category": "depth",
+          "status": "fail",
+          "detail": "455 words; needs 1800 to 2200."
+        },
+        {
+          "id": "h2_section_depth",
+          "name": "City page has 7 to 11 H2 sections",
+          "category": "depth",
+          "status": "fail",
+          "detail": "5 <h2> sections; needs 7 to 11."
+        }
+      ],
+      "escalation": {
+        "channel": "outbox",
+        "to": "@jordan",
+        "message": "Hi Jordan, a city page for Summit Ridge Plumbing was published but still fails QA after 3 automatic fixes.\nAsset: Plumber in Roy, UT | Summit Ridge Plumbing\nStill failing:\n- word_count_depth: 455 words; needs 1800 to 2200.\n- h2_section_depth: 5 <h2> sections; needs 7 to 11.\nIt's on the Summit Ridge Plumbing dashboard as a high-priority todo."
+      }
+    }
+  ],
+  "todos": [
+    {
+      "id": "qa-flag-city-roy-ut",
+      "text": "Plumber in Roy, UT | Summit Ridge Plumbing (city_page) still fails QA after 3 self-correction attempts: word_count_depth, h2_section_depth",
+      "done": false,
+      "priority": "high",
+      "created_at": "2026-12-30T18:03:52.028Z"
+    }
+  ]
+}

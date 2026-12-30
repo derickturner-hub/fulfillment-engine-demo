@@ -1,0 +1,7 @@
+{
+  "name": "Summit Ridge Plumbing",
+  "city": "Ogden, UT",
+  "note": "Fictional demo client. Not a real business.",
+  "booking_url": "https://example.com/summit-ridge-plumbing/book",
+  "account_manager": { "name": "Jordan", "slack": "@jordan" }
+}

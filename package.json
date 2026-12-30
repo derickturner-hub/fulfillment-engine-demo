@@ -1,0 +1,16 @@
+{
+  "name": "fulfillment-engine-demo",
+  "version": "1.0.0",
+  "description": "File-backed multi-agent fulfillment engine with a deterministic QA gate, bounded self-correction and human escalation.",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "demo": "node pipeline/run.js --client demo-summit-ridge-plumbing",
+    "demo:claude": "node pipeline/run.js --client demo-summit-ridge-plumbing --reviser claude",
+    "qa": "node content-review/lib/qaChecklist.js",
+    "test": "node --test tests/*.test.js",
+    "serve": "node scripts/serve.js"
+  },
+  "engines": { "node": ">=18" },
+  "license": "UNLICENSED"
+}

@@ -1,0 +1,72 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { runQaChecklist } from '../content-review/lib/qaChecklist.js';
+
+const status = (report, id) => report.rules.find(r => r.id === id)?.status;
+
+const gbp = over => ({
+  id: 't', type: 'gbp_post',
+  body: 'Short helpful post about drains for local homeowners.',
+  cta_url: 'https://example.com/book', image_flag: 'x.jpg', ...over,
+});
+
+test('clean GBP post passes', () => {
+  assert.equal(runQaChecklist(gbp()).status, 'pass');
+});
+
+test('em dash, emoji and jargon fail', () => {
+  const r = runQaChecklist(gbp({ body: 'Great deal — act now 🔥 with high search volume.' }));
+  assert.equal(status(r, 'no_em_dashes'), 'fail');
+  assert.equal(status(r, 'no_emojis'), 'fail');
+  assert.equal(status(r, 'no_internal_jargon'), 'fail');
+});
+
+test('phone or URL in GBP body fails, missing CTA and image fail', () => {
+  const r = runQaChecklist(gbp({ body: 'Call 801-555-0142 or visit www.example.com', cta_url: '', image_flag: '' }));
+  assert.equal(status(r, 'no_nap_in_body'), 'fail');
+  assert.equal(status(r, 'has_cta_url'), 'fail');
+  assert.equal(status(r, 'has_image_flag'), 'fail');
+});
+
+const words = n => Array.from({ length: n }, () => 'word').join(' ');
+const page = over => ({
+  id: 'p', type: 'blog',
+  title: 'Water Heater Guide | Summit Ridge',
+  meta_description: 'x'.repeat(140),
+  primary_keyword: 'water heater',
+  body: `<h1>Is Your Water Heater Failing?</h1><p>${words(50)}</p><h2>Key Takeaways</h2><ul><li>a</li></ul><p>${words(1500)}</p><h2>Frequently Asked Questions</h2><h3>Q?</h3><p>Schedule a visit today.</p><script type="application/ld+json">{"@type":"FAQPage"}</script>`,
+  ...over,
+});
+
+test('well-formed blog passes', () => {
+  const r = runQaChecklist(page());
+  assert.equal(r.status, 'pass', JSON.stringify(r.rules.filter(x => x.status !== 'pass')));
+});
+
+test('title that matches the H1 fails', () => {
+  assert.equal(status(runQaChecklist(page({ title: 'Is Your Water Heater Failing?' })), 'title_vs_h1'), 'fail');
+});
+
+test('bold-paragraph FAQ questions fail', () => {
+  const r = runQaChecklist(page({ body: page().body.replace('<h3>Q?</h3>', '<p><strong>Q?</strong></p>') }));
+  assert.equal(status(r, 'faq_real_headings'), 'fail');
+});
+
+test('skipped heading level fails', () => {
+  const r = runQaChecklist(page({ body: page().body.replace('<h2>Key Takeaways</h2>', '<h4>Key Takeaways</h4><h2>Key Takeaways</h2>') }));
+  assert.equal(status(r, 'heading_hierarchy'), 'fail');
+});
+
+test('short blog fails word count', () => {
+  assert.equal(status(runQaChecklist(page({ body: page().body.replace(words(1500), words(100)) })), 'word_count_depth'), 'fail');
+});
+
+test('meta description out of range warns, missing fails', () => {
+  assert.equal(status(runQaChecklist(page({ meta_description: 'short' })), 'meta_description_quality'), 'warn');
+  assert.equal(status(runQaChecklist(page({ meta_description: '' })), 'meta_description_quality'), 'fail');
+});
+
+test('city page needs 7 to 11 H2 sections', () => {
+  const r = runQaChecklist(page({ type: 'city_page' }));
+  assert.equal(status(r, 'h2_section_depth'), 'fail');
+});
