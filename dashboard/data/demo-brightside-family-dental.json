@@ -1,0 +1,431 @@
+{
+  "client": {
+    "slug": "demo-brightside-family-dental",
+    "name": "Brightside Family Dental",
+    "city": "Mesa, AZ",
+    "account_manager": "Marcus"
+  },
+  "reviser": "mechanical",
+  "max_revisions": 3,
+  "generated_at": "2026-12-30T19:40:53.225Z",
+  "summary": {
+    "total": 3,
+    "passed": 1,
+    "corrected": 1,
+    "escalated": 1,
+    "revisions": 4,
+    "fixes": 5
+  },
+  "runs": [
+    {
+      "item_id": "gbp-new-patients",
+      "title": "GBP post: Now welcoming new patients",
+      "type": "gbp_post",
+      "outcome": "passed",
+      "revisions": 0,
+      "checks": [
+        {
+          "pass": 0,
+          "status": "pass",
+          "counts": {
+            "pass": 8,
+            "warn": 0,
+            "fail": 0
+          },
+          "failing": [],
+          "fixed": []
+        }
+      ],
+      "final_rules": [
+        {
+          "id": "no_emojis",
+          "name": "No emojis",
+          "category": "brand",
+          "status": "pass",
+          "detail": "Clean"
+        },
+        {
+          "id": "no_em_dashes",
+          "name": "No em dashes",
+          "category": "brand",
+          "status": "pass",
+          "detail": "Clean"
+        },
+        {
+          "id": "no_internal_jargon",
+          "name": "No internal jargon",
+          "category": "brand",
+          "status": "pass",
+          "detail": "Clean"
+        },
+        {
+          "id": "no_hardcoded_reviews",
+          "name": "Review counts only at 100+ and from a live source",
+          "category": "brand",
+          "status": "pass",
+          "detail": "Clean"
+        },
+        {
+          "id": "no_nap_in_body",
+          "name": "No phone numbers or URLs in post body",
+          "category": "channel",
+          "status": "pass",
+          "detail": "Clean"
+        },
+        {
+          "id": "has_cta_url",
+          "name": "CTA button URL set",
+          "category": "channel",
+          "status": "pass",
+          "detail": "https://example.com/brightside-family-dental/book"
+        },
+        {
+          "id": "has_image_flag",
+          "name": "Image attached or flagged",
+          "category": "channel",
+          "status": "pass",
+          "detail": "Set."
+        },
+        {
+          "id": "gbp_length",
+          "name": "Post under 1,500 characters",
+          "category": "channel",
+          "status": "pass",
+          "detail": "372 characters."
+        }
+      ],
+      "escalation": null
+    },
+    {
+      "item_id": "gbp-whitening",
+      "title": "GBP post: Whitening before the holidays",
+      "type": "gbp_post",
+      "outcome": "corrected",
+      "revisions": 1,
+      "checks": [
+        {
+          "pass": 0,
+          "status": "fail",
+          "counts": {
+            "pass": 6,
+            "warn": 0,
+            "fail": 2
+          },
+          "failing": [
+            {
+              "id": "no_nap_in_body",
+              "detail": "Found in body: (480) 555-0187, https://. Move to the CTA button."
+            },
+            {
+              "id": "has_cta_url",
+              "detail": "No CTA URL."
+            }
+          ],
+          "fixed": []
+        },
+        {
+          "pass": 1,
+          "status": "pass",
+          "counts": {
+            "pass": 8,
+            "warn": 0,
+            "fail": 0
+          },
+          "failing": [],
+          "fixed": [
+            "no_nap_in_body",
+            "has_cta_url"
+          ]
+        }
+      ],
+      "final_rules": [
+        {
+          "id": "no_emojis",
+          "name": "No emojis",
+          "category": "brand",
+          "status": "pass",
+          "detail": "Clean"
+        },
+        {
+          "id": "no_em_dashes",
+          "name": "No em dashes",
+          "category": "brand",
+          "status": "pass",
+          "detail": "Clean"
+        },
+        {
+          "id": "no_internal_jargon",
+          "name": "No internal jargon",
+          "category": "brand",
+          "status": "pass",
+          "detail": "Clean"
+        },
+        {
+          "id": "no_hardcoded_reviews",
+          "name": "Review counts only at 100+ and from a live source",
+          "category": "brand",
+          "status": "pass",
+          "detail": "Clean"
+        },
+        {
+          "id": "no_nap_in_body",
+          "name": "No phone numbers or URLs in post body",
+          "category": "channel",
+          "status": "pass",
+          "detail": "Clean"
+        },
+        {
+          "id": "has_cta_url",
+          "name": "CTA button URL set",
+          "category": "channel",
+          "status": "pass",
+          "detail": "https://example.com/brightside-family-dental/book"
+        },
+        {
+          "id": "has_image_flag",
+          "name": "Image attached or flagged",
+          "category": "channel",
+          "status": "pass",
+          "detail": "Set."
+        },
+        {
+          "id": "gbp_length",
+          "name": "Post under 1,500 characters",
+          "category": "channel",
+          "status": "pass",
+          "detail": "226 characters."
+        }
+      ],
+      "escalation": null
+    },
+    {
+      "item_id": "blog-first-visit",
+      "title": "What to Expect at Your Child's First Dental Visit",
+      "type": "blog",
+      "outcome": "escalated",
+      "revisions": 3,
+      "checks": [
+        {
+          "pass": 0,
+          "status": "fail",
+          "counts": {
+            "pass": 13,
+            "warn": 0,
+            "fail": 4
+          },
+          "failing": [
+            {
+              "id": "no_em_dashes",
+              "detail": "2 em/en dash(es) found. Rewrite with commas, colons or periods."
+            },
+            {
+              "id": "title_vs_h1",
+              "detail": "Meta title \"What to Expect at Your Child's First Dental Visit\" is the same as, or contains, the H1 \"What to Expect at Your Child's First Dental Visit\". Rewrite the title so it differs meaningfully."
+            },
+            {
+              "id": "faq_real_headings",
+              "detail": "3 FAQ question(s) styled as bold paragraphs. Convert to <h3>."
+            },
+            {
+              "id": "word_count_depth",
+              "detail": "450 words; needs 1500 to 2000."
+            }
+          ],
+          "fixed": []
+        },
+        {
+          "pass": 1,
+          "status": "fail",
+          "counts": {
+            "pass": 15,
+            "warn": 0,
+            "fail": 2
+          },
+          "failing": [
+            {
+              "id": "faq_real_headings",
+              "detail": "3 FAQ question(s) styled as bold paragraphs. Convert to <h3>."
+            },
+            {
+              "id": "word_count_depth",
+              "detail": "448 words; needs 1500 to 2000."
+            }
+          ],
+          "fixed": [
+            "no_em_dashes",
+            "title_vs_h1"
+          ]
+        },
+        {
+          "pass": 2,
+          "status": "fail",
+          "counts": {
+            "pass": 16,
+            "warn": 0,
+            "fail": 1
+          },
+          "failing": [
+            {
+              "id": "word_count_depth",
+              "detail": "448 words; needs 1500 to 2000."
+            }
+          ],
+          "fixed": [
+            "faq_real_headings"
+          ]
+        },
+        {
+          "pass": 3,
+          "status": "fail",
+          "counts": {
+            "pass": 16,
+            "warn": 0,
+            "fail": 1
+          },
+          "failing": [
+            {
+              "id": "word_count_depth",
+              "detail": "448 words; needs 1500 to 2000."
+            }
+          ],
+          "fixed": []
+        }
+      ],
+      "final_rules": [
+        {
+          "id": "no_emojis",
+          "name": "No emojis",
+          "category": "brand",
+          "status": "pass",
+          "detail": "Clean"
+        },
+        {
+          "id": "no_em_dashes",
+          "name": "No em dashes",
+          "category": "brand",
+          "status": "pass",
+          "detail": "Clean"
+        },
+        {
+          "id": "no_internal_jargon",
+          "name": "No internal jargon",
+          "category": "brand",
+          "status": "pass",
+          "detail": "Clean"
+        },
+        {
+          "id": "no_hardcoded_reviews",
+          "name": "Review counts only at 100+ and from a live source",
+          "category": "brand",
+          "status": "pass",
+          "detail": "Clean"
+        },
+        {
+          "id": "no_hardcoded_phone",
+          "name": "No hardcoded phone numbers in body copy",
+          "category": "brand",
+          "status": "pass",
+          "detail": "Clean"
+        },
+        {
+          "id": "title_vs_h1",
+          "name": "Meta title differs from H1",
+          "category": "structure",
+          "status": "pass",
+          "detail": "Title and H1 differ"
+        },
+        {
+          "id": "meta_description_quality",
+          "name": "Meta description present, 120 to 160 characters",
+          "category": "structure",
+          "status": "pass",
+          "detail": "152 characters."
+        },
+        {
+          "id": "primary_keyword",
+          "name": "Primary keyword in H1 or first 100 words",
+          "category": "structure",
+          "status": "pass",
+          "detail": "\"first dental visit in Mesa\" found."
+        },
+        {
+          "id": "heading_hierarchy",
+          "name": "Clean H1 > H2 > H3 cascade",
+          "category": "structure",
+          "status": "pass",
+          "detail": "Clean"
+        },
+        {
+          "id": "has_faq_section",
+          "name": "Has an FAQ section",
+          "category": "structure",
+          "status": "pass",
+          "detail": "Found \"Frequently Asked Questions\"."
+        },
+        {
+          "id": "faq_real_headings",
+          "name": "FAQ questions are real <h3> headings",
+          "category": "structure",
+          "status": "pass",
+          "detail": "Clean"
+        },
+        {
+          "id": "key_takeaways",
+          "name": "Blog has a Key Takeaways section",
+          "category": "structure",
+          "status": "pass",
+          "detail": "Found."
+        },
+        {
+          "id": "real_intro",
+          "name": "Intro of 40+ words before the first H2",
+          "category": "prose",
+          "status": "pass",
+          "detail": "56 words."
+        },
+        {
+          "id": "structured_lists",
+          "name": "Uses at least one list",
+          "category": "prose",
+          "status": "pass",
+          "detail": "Found."
+        },
+        {
+          "id": "closing_cta",
+          "name": "Ends with a call to action",
+          "category": "prose",
+          "status": "pass",
+          "detail": "Found."
+        },
+        {
+          "id": "schema_markup",
+          "name": "JSON-LD schema present",
+          "category": "depth",
+          "status": "pass",
+          "detail": "Found."
+        },
+        {
+          "id": "word_count_depth",
+          "name": "Word count 1500 to 2000",
+          "category": "depth",
+          "status": "fail",
+          "detail": "448 words; needs 1500 to 2000."
+        }
+      ],
+      "escalation": {
+        "channel": "outbox",
+        "to": "@marcus",
+        "message": "Hi Marcus, a blog post for Brightside Family Dental was published but still fails QA after 3 automatic fixes.\nAsset: First dental visit in Mesa | Brightside Family Dental\nStill failing:\n- word_count_depth: 448 words; needs 1500 to 2000.\nIt's on the Brightside Family Dental dashboard as a high-priority todo."
+      }
+    }
+  ],
+  "todos": [
+    {
+      "id": "qa-flag-blog-first-visit",
+      "text": "First dental visit in Mesa | Brightside Family Dental (blog) still fails QA after 3 self-correction attempts: word_count_depth",
+      "done": false,
+      "priority": "high",
+      "created_at": "2026-12-30T19:40:53.227Z"
+    }
+  ]
+}

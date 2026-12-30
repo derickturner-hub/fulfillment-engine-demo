@@ -53,8 +53,12 @@ export async function runClient(slug, { reviserName = 'mechanical', root = ROOT,
     : mechanicalReviser;
 
   // Fresh run: clear previous outputs for this client.
-  for (const p of [join(clientDir, 'published'), join(root, 'outbox', 'slack')]) {
-    if (existsSync(p)) rmSync(p, { recursive: true, force: true });
+  // Clear this client's last run only, so other clients' outputs stay put.
+  const pubDir = join(clientDir, 'published');
+  if (existsSync(pubDir)) rmSync(pubDir, { recursive: true, force: true });
+  const slackDir = join(root, 'outbox', 'slack');
+  if (existsSync(slackDir)) {
+    for (const f of readdirSync(slackDir)) if (f.startsWith(`${slug}-`)) rmSync(join(slackDir, f), { force: true });
   }
 
   const dashboard = {
@@ -119,8 +123,19 @@ export async function runClient(slug, { reviserName = 'mechanical', root = ROOT,
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  const slug = arg('client', 'demo-summit-ridge-plumbing');
-  runClient(slug, { reviserName: arg('reviser', 'mechanical') }).catch(err => {
+  const slug = arg('client', 'all');
+  const reviserName = arg('reviser', 'mechanical');
+  (async () => {
+    if (slug === 'all') {
+      // Fresh log for a full demo run, then every client in clients/.
+      writeFileSync(join(ROOT, 'issues', 'issues-log.md'), '# Issues Log\n\nQA escalations written by the pipeline.\n');
+      const slugs = readdirSync(join(ROOT, 'clients')).filter(d => existsSync(join(ROOT, 'clients', d, 'profile.json'))).sort()
+        .sort((a, b) => (b === 'demo-summit-ridge-plumbing') - (a === 'demo-summit-ridge-plumbing'));
+      for (const s of slugs) await runClient(s, { reviserName });
+    } else {
+      await runClient(slug, { reviserName });
+    }
+  })().catch(err => {
     console.error(err.message);
     process.exit(1);
   });

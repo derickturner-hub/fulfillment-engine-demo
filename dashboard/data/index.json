@@ -3,6 +3,14 @@
     {
       "slug": "demo-summit-ridge-plumbing",
       "name": "Summit Ridge Plumbing"
+    },
+    {
+      "slug": "demo-brightside-family-dental",
+      "name": "Brightside Family Dental"
+    },
+    {
+      "slug": "demo-peak-line-roofing",
+      "name": "Peak Line Roofing"
     }
   ]
 }

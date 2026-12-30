@@ -70,3 +70,18 @@ test('city page needs 7 to 11 H2 sections', () => {
   const r = runQaChecklist(page({ type: 'city_page' }));
   assert.equal(status(r, 'h2_section_depth'), 'fail');
 });
+
+test('mechanical fixers keep sentences readable', async () => {
+  const { mechanicalReviser } = await import('../pipeline/revisers/mechanical.js');
+  const { failingRules } = await import('../content-review/lib/qaChecklist.js');
+  const base = { id: 'x', type: 'gbp_post', cta_url: 'https://example.com', image_flag: 'a.jpg' };
+  const run = async body => {
+    const item = { ...base, body };
+    const { item: out } = await mechanicalReviser.revise(item, failingRules(runQaChecklist(item)), {});
+    return out.body;
+  };
+  assert.equal(await run('Gutters clog with leaves and cause ice dams 🍂 Our guards help.'), 'Gutters clog with leaves and cause ice dams. Our guards help.');
+  assert.equal(await run('Our guards keep leaves out — so water drains well.'), 'Our guards keep leaves out, so water drains well.');
+  assert.equal(await run('Slow drains rarely fix themselves — they usually mean buildup.'), 'Slow drains rarely fix themselves. They usually mean buildup.');
+  assert.equal(await run('This is an HQ priority service.'), 'This is a priority service.');
+});

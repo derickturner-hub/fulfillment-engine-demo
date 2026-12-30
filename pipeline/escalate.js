@@ -41,7 +41,7 @@ export async function escalate({ root, dashboard, item, failing, profile, revisi
 
   const am = profile.account_manager || {};
   const message = [
-    `Hi ${am.name || 'team'}, a ${item.type.replace('_', ' ')} for ${profile.name} was published but still fails QA after ${revisions} automatic fixes.`,
+    `Hi ${am.name || 'team'}, ${({ gbp_post: 'a Google Business post', blog: 'a blog post', city_page: 'a city page' })[item.type] || `a ${item.type.replace('_', ' ')}`} for ${profile.name} was published but still fails QA after ${revisions} automatic fixes.`,
     `Asset: ${item.title || item.id}`,
     `Still failing:`,
     ...failing.map(f => `- ${f.id}: ${f.detail}`),

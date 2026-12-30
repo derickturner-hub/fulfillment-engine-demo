@@ -1,0 +1,378 @@
+{
+  "client": {
+    "slug": "demo-peak-line-roofing",
+    "name": "Peak Line Roofing",
+    "city": "Boise, ID",
+    "account_manager": "Priya"
+  },
+  "reviser": "mechanical",
+  "max_revisions": 3,
+  "generated_at": "2026-12-30T19:40:53.229Z",
+  "summary": {
+    "total": 3,
+    "passed": 1,
+    "corrected": 1,
+    "escalated": 1,
+    "revisions": 5,
+    "fixes": 4
+  },
+  "runs": [
+    {
+      "item_id": "gbp-storm-check",
+      "title": "GBP post: After the windstorm",
+      "type": "gbp_post",
+      "outcome": "passed",
+      "revisions": 0,
+      "checks": [
+        {
+          "pass": 0,
+          "status": "pass",
+          "counts": {
+            "pass": 8,
+            "warn": 0,
+            "fail": 0
+          },
+          "failing": [],
+          "fixed": []
+        }
+      ],
+      "final_rules": [
+        {
+          "id": "no_emojis",
+          "name": "No emojis",
+          "category": "brand",
+          "status": "pass",
+          "detail": "Clean"
+        },
+        {
+          "id": "no_em_dashes",
+          "name": "No em dashes",
+          "category": "brand",
+          "status": "pass",
+          "detail": "Clean"
+        },
+        {
+          "id": "no_internal_jargon",
+          "name": "No internal jargon",
+          "category": "brand",
+          "status": "pass",
+          "detail": "Clean"
+        },
+        {
+          "id": "no_hardcoded_reviews",
+          "name": "Review counts only at 100+ and from a live source",
+          "category": "brand",
+          "status": "pass",
+          "detail": "Clean"
+        },
+        {
+          "id": "no_nap_in_body",
+          "name": "No phone numbers or URLs in post body",
+          "category": "channel",
+          "status": "pass",
+          "detail": "Clean"
+        },
+        {
+          "id": "has_cta_url",
+          "name": "CTA button URL set",
+          "category": "channel",
+          "status": "pass",
+          "detail": "https://example.com/peak-line-roofing/book"
+        },
+        {
+          "id": "has_image_flag",
+          "name": "Image attached or flagged",
+          "category": "channel",
+          "status": "pass",
+          "detail": "Set."
+        },
+        {
+          "id": "gbp_length",
+          "name": "Post under 1,500 characters",
+          "category": "channel",
+          "status": "pass",
+          "detail": "382 characters."
+        }
+      ],
+      "escalation": null
+    },
+    {
+      "item_id": "gbp-gutter-guards",
+      "title": "GBP post: Gutter guards",
+      "type": "gbp_post",
+      "outcome": "corrected",
+      "revisions": 2,
+      "checks": [
+        {
+          "pass": 0,
+          "status": "fail",
+          "counts": {
+            "pass": 4,
+            "warn": 0,
+            "fail": 4
+          },
+          "failing": [
+            {
+              "id": "no_emojis",
+              "detail": "Emoji found: \"🍂\". Remove all emojis."
+            },
+            {
+              "id": "no_em_dashes",
+              "detail": "1 em/en dash(es) found. Rewrite with commas, colons or periods."
+            },
+            {
+              "id": "no_internal_jargon",
+              "detail": "Internal terms in client copy: HQ priority. Remove them."
+            },
+            {
+              "id": "has_image_flag",
+              "detail": "No image flag."
+            }
+          ],
+          "fixed": []
+        },
+        {
+          "pass": 1,
+          "status": "fail",
+          "counts": {
+            "pass": 6,
+            "warn": 0,
+            "fail": 2
+          },
+          "failing": [
+            {
+              "id": "no_internal_jargon",
+              "detail": "Internal terms in client copy: HQ priority. Remove them."
+            },
+            {
+              "id": "has_image_flag",
+              "detail": "No image flag."
+            }
+          ],
+          "fixed": [
+            "no_emojis",
+            "no_em_dashes"
+          ]
+        },
+        {
+          "pass": 2,
+          "status": "pass",
+          "counts": {
+            "pass": 8,
+            "warn": 0,
+            "fail": 0
+          },
+          "failing": [],
+          "fixed": [
+            "no_internal_jargon",
+            "has_image_flag"
+          ]
+        }
+      ],
+      "final_rules": [
+        {
+          "id": "no_emojis",
+          "name": "No emojis",
+          "category": "brand",
+          "status": "pass",
+          "detail": "Clean"
+        },
+        {
+          "id": "no_em_dashes",
+          "name": "No em dashes",
+          "category": "brand",
+          "status": "pass",
+          "detail": "Clean"
+        },
+        {
+          "id": "no_internal_jargon",
+          "name": "No internal jargon",
+          "category": "brand",
+          "status": "pass",
+          "detail": "Clean"
+        },
+        {
+          "id": "no_hardcoded_reviews",
+          "name": "Review counts only at 100+ and from a live source",
+          "category": "brand",
+          "status": "pass",
+          "detail": "Clean"
+        },
+        {
+          "id": "no_nap_in_body",
+          "name": "No phone numbers or URLs in post body",
+          "category": "channel",
+          "status": "pass",
+          "detail": "Clean"
+        },
+        {
+          "id": "has_cta_url",
+          "name": "CTA button URL set",
+          "category": "channel",
+          "status": "pass",
+          "detail": "https://example.com/peak-line-roofing/book"
+        },
+        {
+          "id": "has_image_flag",
+          "name": "Image attached or flagged",
+          "category": "channel",
+          "status": "pass",
+          "detail": "Set."
+        },
+        {
+          "id": "gbp_length",
+          "name": "Post under 1,500 characters",
+          "category": "channel",
+          "status": "pass",
+          "detail": "247 characters."
+        }
+      ],
+      "escalation": null
+    },
+    {
+      "item_id": "gbp-roof-replacement-guide",
+      "title": "GBP post: Roof replacement guide",
+      "type": "gbp_post",
+      "outcome": "escalated",
+      "revisions": 3,
+      "checks": [
+        {
+          "pass": 0,
+          "status": "fail",
+          "counts": {
+            "pass": 7,
+            "warn": 0,
+            "fail": 1
+          },
+          "failing": [
+            {
+              "id": "gbp_length",
+              "detail": "3835 characters."
+            }
+          ],
+          "fixed": []
+        },
+        {
+          "pass": 1,
+          "status": "fail",
+          "counts": {
+            "pass": 7,
+            "warn": 0,
+            "fail": 1
+          },
+          "failing": [
+            {
+              "id": "gbp_length",
+              "detail": "3835 characters."
+            }
+          ],
+          "fixed": []
+        },
+        {
+          "pass": 2,
+          "status": "fail",
+          "counts": {
+            "pass": 7,
+            "warn": 0,
+            "fail": 1
+          },
+          "failing": [
+            {
+              "id": "gbp_length",
+              "detail": "3835 characters."
+            }
+          ],
+          "fixed": []
+        },
+        {
+          "pass": 3,
+          "status": "fail",
+          "counts": {
+            "pass": 7,
+            "warn": 0,
+            "fail": 1
+          },
+          "failing": [
+            {
+              "id": "gbp_length",
+              "detail": "3835 characters."
+            }
+          ],
+          "fixed": []
+        }
+      ],
+      "final_rules": [
+        {
+          "id": "no_emojis",
+          "name": "No emojis",
+          "category": "brand",
+          "status": "pass",
+          "detail": "Clean"
+        },
+        {
+          "id": "no_em_dashes",
+          "name": "No em dashes",
+          "category": "brand",
+          "status": "pass",
+          "detail": "Clean"
+        },
+        {
+          "id": "no_internal_jargon",
+          "name": "No internal jargon",
+          "category": "brand",
+          "status": "pass",
+          "detail": "Clean"
+        },
+        {
+          "id": "no_hardcoded_reviews",
+          "name": "Review counts only at 100+ and from a live source",
+          "category": "brand",
+          "status": "pass",
+          "detail": "Clean"
+        },
+        {
+          "id": "no_nap_in_body",
+          "name": "No phone numbers or URLs in post body",
+          "category": "channel",
+          "status": "pass",
+          "detail": "Clean"
+        },
+        {
+          "id": "has_cta_url",
+          "name": "CTA button URL set",
+          "category": "channel",
+          "status": "pass",
+          "detail": "https://example.com/peak-line-roofing/book"
+        },
+        {
+          "id": "has_image_flag",
+          "name": "Image attached or flagged",
+          "category": "channel",
+          "status": "pass",
+          "detail": "Set."
+        },
+        {
+          "id": "gbp_length",
+          "name": "Post under 1,500 characters",
+          "category": "channel",
+          "status": "fail",
+          "detail": "3835 characters."
+        }
+      ],
+      "escalation": {
+        "channel": "outbox",
+        "to": "@priya",
+        "message": "Hi Priya, a Google Business post for Peak Line Roofing was published but still fails QA after 3 automatic fixes.\nAsset: GBP post: Roof replacement guide\nStill failing:\n- gbp_length: 3835 characters.\nIt's on the Peak Line Roofing dashboard as a high-priority todo."
+      }
+    }
+  ],
+  "todos": [
+    {
+      "id": "qa-flag-gbp-roof-replacement-guide",
+      "text": "GBP post: Roof replacement guide (gbp_post) still fails QA after 3 self-correction attempts: gbp_length",
+      "done": false,
+      "priority": "high",
+      "created_at": "2026-12-30T19:40:53.229Z"
+    }
+  ]
+}

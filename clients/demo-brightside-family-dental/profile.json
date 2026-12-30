@@ -1,0 +1,7 @@
+{
+  "name": "Brightside Family Dental",
+  "city": "Mesa, AZ",
+  "note": "Fictional demo client. Not a real business.",
+  "booking_url": "https://example.com/brightside-family-dental/book",
+  "account_manager": { "name": "Marcus", "slack": "@marcus" }
+}

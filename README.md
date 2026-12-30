@@ -9,9 +9,9 @@ Specialist agents draft the work. A deterministic QA gate checks every asset aga
 ```bash
 git clone https://github.com/derickturner-hub/fulfillment-engine-demo
 cd fulfillment-engine-demo
-npm run demo     # runs 4 sample assets through the pipeline
+npm run demo     # runs 10 sample assets for 3 fictional clients
 npm run serve    # open http://localhost:4321 to see the dashboard
-npm test         # 14 tests
+npm test         # 15 tests
 ```
 
 Requires Node 18 or newer. No dependencies, no API keys.
@@ -30,16 +30,34 @@ graph LR
     P --> E[If still failing: todo + issues log + Slack alert to the account manager]
 ```
 
-The demo client (Summit Ridge Plumbing, a fictional company) has four drafted assets, each with realistic mistakes:
+The demo ships with three fictional clients in different industries, each with an account manager and drafted assets containing realistic mistakes. Pick a client from the dropdown on the dashboard.
+
+**Summit Ridge Plumbing** (Ogden, UT), account manager Jordan
 
 | Asset | What was wrong | Result |
 | :--- | :--- | :--- |
 | Google Business post: winter pipes | Nothing | Passed first check |
 | Google Business post: slow drains | Em dash, phone number and URL in the post body, no CTA button | Fixed in 1 pass |
 | Blog: repair or replace a water heater | Emoji, em dashes, internal jargon ("search volume"), meta title identical to the H1, FAQ questions styled as bold text instead of headings | Fixed in 3 passes |
-| City page: plumber in Roy, UT | Hardcoded phone number, 455 words when the rule is 1,800 to 2,200, only 5 sections | Phone fixed, then escalated to the account manager |
+| City page: plumber in Roy, UT | Hardcoded phone number, 455 words when the rule is 1,800 to 2,200, only 5 sections | Phone fixed, then escalated |
 
-The last one is the point: some problems need a writer, not a regex. The engine fixes what it safely can, ships on time, and tells a person exactly what is left.
+**Peak Line Roofing** (Boise, ID), account manager Priya
+
+| Asset | What was wrong | Result |
+| :--- | :--- | :--- |
+| Google Business post: after the windstorm | Nothing | Passed first check |
+| Google Business post: gutter guards | Emoji, em dash, internal jargon ("HQ priority"), no image | Fixed in 2 passes |
+| Google Business post: roof replacement guide | About 3,800 characters when Google Business posts allow 1,500 | Escalated: cutting it down is an editing call |
+
+**Brightside Family Dental** (Mesa, AZ), account manager Marcus
+
+| Asset | What was wrong | Result |
+| :--- | :--- | :--- |
+| Google Business post: new patients | Nothing | Passed first check |
+| Google Business post: whitening | Phone number and URL in the post body, no CTA button | Fixed in 1 pass |
+| Blog: your child's first dental visit | Em dashes, meta title identical to the H1, bold-text FAQs, and about 450 words when blogs need 1,500 | Formatting fixed, then escalated for depth |
+
+The escalations are the point: some problems need a writer, not a regex. The engine fixes what it safely can, ships on time, and tells a person exactly what is left.
 
 ---
 

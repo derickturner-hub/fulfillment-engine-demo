@@ -17,14 +17,23 @@ const PHONE = /\(?\b\d{3}\)?[\s.-]\d{3}[\s.-]\d{4}\b/g;
 const EMOJI = /\s?\p{Extended_Pictographic}\uFE0F?/gu;
 
 const FIXERS = {
-  // "line — they usually" becomes "line. They usually"
-  no_em_dashes: item => mapText(item, s => s.replace(/\s*[—–]\s*(\w)/g, (_, c) => `. ${c.toUpperCase()}`).replace(/[—–]/g, ',')),
+  // "out — so water" becomes "out, so water"; "itself — they usually" becomes "itself. They usually"
+  no_em_dashes: item => mapText(item, s => s
+    // A new subject after the dash starts a new sentence; anything else joins with a comma.
+    .replace(/\s*[—–]\s*(\w+)/g, (_, w) => (/^[A-Z]/.test(w) || /^(they|it|we|you|this|that|these|those|he|she|i|our|your|there)$/i.test(w)
+      ? `. ${w.charAt(0).toUpperCase()}${w.slice(1)}`
+      : `, ${w}`))
+    .replace(/[—–]/g, ',')),
 
-  no_emojis: item => mapText(item, s => s.replace(EMOJI, '')),
+  // An emoji used as a sentence end ("ice dams 🍂 Our") becomes a period.
+  no_emojis: item => mapText(item, s => s
+    .replace(/(\w)\s*(?:\p{Extended_Pictographic}\uFE0F?)+\s+(?=[A-Z])/gu, '$1. ')
+    .replace(EMOJI, '')),
 
   no_internal_jargon: item => mapText(item, s => s
     .replace(/\s*\([^)]*(search volume|\bKD\b|HQ priority)[^)]*\)/gi, '')
     .replace(/,?\s*(high|low)?\s*search volume/gi, '')
+    .replace(/\b(a|an)\s+HQ priority\b/gi, (_, a) => (a[0] === 'A' ? 'A' : 'a') + ' priority')
     .replace(/\bHQ priority\b/gi, 'priority')
     .replace(/\bKD\b/g, '')),
 

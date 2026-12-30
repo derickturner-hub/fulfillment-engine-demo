@@ -5,8 +5,8 @@
   "type": "module",
   "private": true,
   "scripts": {
-    "demo": "node pipeline/run.js --client demo-summit-ridge-plumbing",
-    "demo:claude": "node pipeline/run.js --client demo-summit-ridge-plumbing --reviser claude",
+    "demo": "node pipeline/run.js --client all",
+    "demo:claude": "node pipeline/run.js --client all --reviser claude",
     "qa": "node content-review/lib/qaChecklist.js",
     "test": "node --test tests/*.test.js",
     "serve": "node scripts/serve.js"

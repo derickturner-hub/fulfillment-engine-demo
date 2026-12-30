@@ -1,0 +1,8 @@
+{
+  "id": "gbp-storm-check",
+  "type": "gbp_post",
+  "title": "GBP post: After the windstorm",
+  "body": "Last week's wind gusts lifted shingles across the Treasure Valley. Damage is not always visible from the ground, and a small gap can let water into your attic for months before a stain shows on the ceiling. Our crew offers free post-storm roof inspections for Boise homeowners, with photos of anything we find so you can decide what to do next. Book a time that works for you below.",
+  "cta_url": "https://example.com/peak-line-roofing/book",
+  "image_flag": "lifted-shingles.jpg"
+}
