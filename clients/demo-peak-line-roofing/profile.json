@@ -7,7 +7,7 @@
     "name": "Priya",
     "slack": "@priya"
   },
-  "demo_note": "Brand rules in action. Watch emojis, em dashes and internal jargon get cleaned out of a post, and see what happens when a post is more than twice Google's length limit.",
+  "demo_note": "All three posts passed both layers and are ready to publish. This is what a clean batch looks like, and each review still lists small details for the account manager to confirm.",
   "brand_color": "#9a3412",
   "rules": {
     "tone": "Calm and trustworthy. Photos and facts, never storm-chaser urgency.",
@@ -16,5 +16,32 @@
       "limited time"
     ],
     "gbp_max_chars": 1500
+  },
+  "facts": {
+    "licensed": "Registered Idaho contractor, fully insured",
+    "founded": "Locally owned in Boise since 2014",
+    "services": [
+      "roof replacement (asphalt and metal)",
+      "roof repair",
+      "storm and wind damage inspections",
+      "gutters and gutter guards"
+    ],
+    "service_area": [
+      "Boise",
+      "Meridian",
+      "Nampa",
+      "Eagle",
+      "Kuna",
+      "Star"
+    ],
+    "inspections": "Free roof inspections with photos",
+    "crews": "Own crews, no subcontractors",
+    "warranty": "10-year workmanship warranty on replacements; manufacturer warranty on materials",
+    "do_not_claim": [
+      "insurance will pay for your roof",
+      "we handle your insurance claim",
+      "lifetime warranty",
+      "free roof"
+    ]
   }
 }

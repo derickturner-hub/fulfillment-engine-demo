@@ -1,0 +1,22 @@
+{
+  "asset_id": "gbp-roof-replacement-guide",
+  "reviewer": "claude (recorded review)",
+  "content_hash": "0830b88a6cb7ca70",
+  "scores": {
+    "accurate_claims": 5,
+    "safe_to_publish": 5,
+    "client_voice": 5,
+    "specific_not_generic": 4,
+    "serves_the_brief": 4
+  },
+  "findings": [
+    {
+      "criterion": "serves_the_brief",
+      "severity": "low",
+      "quote": "Book a free inspection to get started.",
+      "issue": "The topic is bigger than a post can hold.",
+      "fix": "Link to the full buyer's guide once the planned blog is live."
+    }
+  ],
+  "summary": "Condenses a big topic well, and warranty and crew claims match the facts. Ready to publish."
+}

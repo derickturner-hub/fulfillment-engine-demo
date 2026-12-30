@@ -7,7 +7,7 @@
     "name": "Jordan",
     "slack": "@jordan"
   },
-  "demo_note": "Start here. Four asset types in one run: a clean post, a post with contact details in the wrong place, a blog with five different problems fixed over three passes, and a thin city page that a rules engine can't fix, so it goes to a person.",
+  "demo_note": "Start here. Both Google posts passed the rules, but the AI editor caught a promise of a permanent fix in one. Both long pieces came in short, and the city page also invented company history.",
   "brand_color": "#1f5fa8",
   "rules": {
     "tone": "Plain-spoken and practical. Explain the problem and the price before the pitch. No scare tactics.",
@@ -18,6 +18,36 @@
       },
       "guaranteed",
       "best in town"
+    ]
+  },
+  "facts": {
+    "licensed": "Licensed and insured plumbing contractor in Utah",
+    "founded": "Family-owned, serving Weber and Davis counties since 2009",
+    "services": [
+      "drain cleaning and camera inspection",
+      "water heater repair and replacement (tank and tankless)",
+      "leak repair",
+      "repiping",
+      "fixture and garbage disposal installation",
+      "sewer line repair"
+    ],
+    "service_area": [
+      "Ogden",
+      "Roy",
+      "Layton",
+      "Riverdale",
+      "South Ogden",
+      "North Ogden",
+      "Clearfield"
+    ],
+    "hours": "Monday to Saturday, 7 a.m. to 6 p.m. After-hours emergency calls are taken evenings and Sundays for an added fee. Not 24/7.",
+    "pricing": "Upfront written quote before any work starts",
+    "warranty": "One-year warranty on labor; manufacturer warranty on parts and water heaters",
+    "do_not_claim": [
+      "24/7 service",
+      "same-day service guaranteed",
+      "lowest prices",
+      "specific review counts or star ratings"
     ]
   }
 }

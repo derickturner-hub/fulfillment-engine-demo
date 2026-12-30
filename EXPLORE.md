@@ -42,20 +42,32 @@ You'll see every rule with PASS, WARN or FAIL and the reason. Run it again on th
 
 ---
 
-## 3. Break a clean draft on purpose (5 minutes)
+## 3. Watch the automatic fixers (2 minutes)
+
+The demo drafts are an honest run, so most of them pass formatting on the first try. To see the fixers work, run the stress test, which uses drafts seeded with every kind of formatting mistake:
+
+```bash
+npm run demo:stress
+```
+
+It runs in a temporary copy and doesn't change the demo data.
+
+---
+
+## 4. Break a clean draft on purpose (5 minutes)
 
 Open `clients/demo-summit-ridge-plumbing/queue/01-gbp-winter-pipes.json`. This post passes as written.
 
-In the `"body"` line, change the first sentence from:
+In the `"body"` line, change the second sentence from:
 
 ```
-Cold snaps are hard on Ogden homes.
+A few minutes now can save you a big repair.
 ```
 
 to:
 
 ```
-Cold snaps are hard on Ogden homes ❄️ Call (801) 555-0100 today.
+A few minutes now can save you a big repair ❄️ Call (801) 555-0100 today.
 ```
 
 Save, then check it:
@@ -70,11 +82,13 @@ Two rules now fail: `no_emojis` and `no_nap_in_body` (Google Business posts shou
 node pipeline/run.js --client demo-summit-ridge-plumbing
 ```
 
-The post that used to pass now shows **CORRECTED in 1 revision**. Open `clients/demo-summit-ridge-plumbing/published/gbp-winter-pipes.json` to see the published version: the emoji is gone and the sentence with the phone number was removed. Open `gbp-winter-pipes.html` in the same folder in a browser to see it as a Google post. Your draft file is untouched.
+The rules check fixes it in one pass: open `clients/demo-summit-ridge-plumbing/published/gbp-winter-pipes.json` and the emoji is gone and the sentence with the phone number was removed.
+
+Notice the post still goes to a person, marked **ESCALATED by substance review**. Its saved substance review was for the old text. Because you changed the words, that review no longer counts, and the engine won't publish unreviewed copy as approved. In production, `--review live` would review the new text on the spot. Open `gbp-winter-pipes.html` in the same folder in a browser to see it as a Google post. Your draft file is untouched.
 
 ---
 
-## 4. Add your own rule (5 minutes)
+## 5. Add your own rule (5 minutes)
 
 Say a client's compliance team bans the word "guaranteed." Open `content-review/lib/qaChecklist.js` and find the `JARGON` list near the top:
 
@@ -106,13 +120,13 @@ const JARGON = [
 Now put the word in a draft. Open `clients/demo-peak-line-roofing/queue/01-gbp-storm-check.json` and change the last sentence of the body from:
 
 ```
-Book a time that works for you below.
+Book a free inspection below.
 ```
 
 to:
 
 ```
-Guaranteed same-week service. Book a time that works for you below.
+Guaranteed same-week service. Book a free inspection below.
 ```
 
 Run that client:
@@ -121,25 +135,25 @@ Run that client:
 node pipeline/run.js --client demo-peak-line-roofing
 ```
 
-The post now **escalates**. The checker catches the word every pass, but the automatic fixer doesn't know how to rewrite a promise safely, so it says "fixed nothing it can fix" three times and hands it to the account manager. Look in `outbox/slack/` for the alert and in `issues/issues-log.md` for the log entry.
+The post now **escalates**. The checker catches the word, but the automatic fixer doesn't know how to rewrite a promise safely, so after one pass that changes nothing it stops and hands it to the account manager. Look in `outbox/slack/` for the alert and in `issues/issues-log.md` for the log entry.
 
 That's the design: one line added a rule for every client, and anything the engine can't fix safely goes to a person instead of shipping a guess.
 
 ---
 
-## 5. Give one client its own rule (3 minutes)
+## 6. Give one client its own rule (3 minutes)
 
 Rules don't have to live in code. Open `clients/demo-peak-line-roofing/profile.json` and add a line to its `banned_phrases` list so it reads:
 
 ```json
-"banned_phrases": ["act now", "limited time", { "phrase": "fascia rot", "use": "rotting trim boards" }]
+"banned_phrases": ["act now", "limited time", { "phrase": "fascia boards", "use": "trim boards" }]
 ```
 
-Run `node pipeline/run.js --client demo-peak-line-roofing`. The gutter guards post now says "rotting trim boards" instead of the trade term "fascia rot," which this client thinks homeowners won't understand. It applies only to this client. A phrase without a `use` replacement can't be fixed safely, so it goes to the account manager instead.
+Run `node pipeline/run.js --client demo-peak-line-roofing`. The gutter guards post now says "trim boards" instead of the trade term "fascia boards," which this client thinks homeowners won't understand. It applies only to this client. (It also goes to a person, because the wording changed after its substance review was saved.) A phrase without a `use` replacement can't be fixed safely, so it goes to the account manager instead.
 
 ---
 
-## 6. Add your own client (5 minutes)
+## 7. Add your own client (5 minutes)
 
 Copy an existing client folder:
 
@@ -160,7 +174,13 @@ Your client now appears in the dashboard's dropdown.
 
 ---
 
-## 7. Optional: let Claude do the writing
+## 8. Read a substance review (3 minutes)
+
+Open `clients/demo-summit-ridge-plumbing/reviews/gbp-drain-cleaning.json`. Each review has a score per rubric item, findings that quote the exact words, and a suggested fix. The rubric itself is in `content-review/lib/substance.js`, and the client's approved facts are in `profile.json` under `facts`.
+
+---
+
+## 9. Optional: let Claude do the writing
 
 The demo replays a recorded agent run and uses a free, rule-based fixer, so results are repeatable. If you have Claude Code installed and signed in, you can run the agents live. This drafts every brief for a client (keyword research, outline, draft):
 
@@ -168,10 +188,16 @@ The demo replays a recorded agent run and uses a free, rule-based fixer, so resu
 npm run draft -- --client demo-summit-ridge-plumbing
 ```
 
-And this hands failing rules to Claude instead of the rule-based fixer, including ones it can't handle, like expanding a thin page:
+This hands failing rules to Claude instead of the rule-based fixer, including ones it can't handle, like expanding a thin page:
 
 ```bash
 npm run demo:claude
+```
+
+And this runs the substance review live on the current text instead of replaying saved reviews:
+
+```bash
+npm run demo:live-review
 ```
 
 Same three-pass limit, same escalation path. This mode is experimental and uses your own Claude plan.
@@ -183,6 +209,7 @@ Same three-pass limit, same escalation path. This mode is experimental and uses 
 | What | Where |
 | :--- | :--- |
 | The rules the checker enforces | `content-review/lib/qaChecklist.js` |
+| The substance rubric | `content-review/lib/substance.js` |
 | The rule-based fixer | `pipeline/revisers/mechanical.js` |
 | The 3-pass loop | `pipeline/selfCorrect.js` |
 | Escalation (to-do, issues log, Slack) | `pipeline/escalate.js` |

@@ -7,7 +7,7 @@
     "name": "Marcus",
     "slack": "@marcus"
   },
-  "demo_note": "Same engine, different industry. Formatting problems on a dental blog get fixed automatically, but the blog is a third of the required length, so it ships and the account manager is told exactly what's missing.",
+  "demo_note": "Regulated industry. The AI editor flags a cost promise, checks image consent on the whitening post, and asks the dentist to approve health guidance. The blog came in short of this client's 1,200-word target.",
   "brand_color": "#0f766e",
   "rules": {
     "tone": "Warm and reassuring, written for parents and nervous patients. No clinical claims.",
@@ -25,6 +25,27 @@
     "blog_words": [
       1200,
       1800
+    ]
+  },
+  "facts": {
+    "practice": "General family dentistry practice led by Dr. Alana Reyes, DDS (general dentist, not a pediatric specialist)",
+    "services": [
+      "cleanings and exams",
+      "fillings",
+      "crowns",
+      "in-office whitening",
+      "children's dentistry from age 1",
+      "fluoride and sealants",
+      "nitrous oxide for anxious patients"
+    ],
+    "hours": "Monday to Friday, 7 a.m. to 4 p.m.; Saturday, 8 a.m. to 1 p.m.",
+    "insurance": "In network with most major PPO plans; benefits checked before the first visit. Not in network with HMO plans.",
+    "location": "Mesa, Arizona",
+    "do_not_claim": [
+      "pain-free or painless treatment",
+      "cures or guaranteed results",
+      "pediatric specialist",
+      "specific prices"
     ]
   }
 }

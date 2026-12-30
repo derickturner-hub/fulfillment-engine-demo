@@ -1,0 +1,29 @@
+{
+  "asset_id": "gbp-gutter-guards",
+  "reviewer": "claude (recorded review)",
+  "content_hash": "1b70609d5d013337",
+  "scores": {
+    "accurate_claims": 4,
+    "safe_to_publish": 4,
+    "client_voice": 4,
+    "specific_not_generic": 4,
+    "serves_the_brief": 4
+  },
+  "findings": [
+    {
+      "criterion": "accurate_claims",
+      "severity": "low",
+      "quote": "without ladder trips every few weeks",
+      "issue": "Could read as no maintenance at all; guards still need occasional cleaning.",
+      "fix": "Add 'and far fewer cleanings.'"
+    },
+    {
+      "criterion": "accurate_claims",
+      "severity": "low",
+      "quote": "Most Boise-area installs take about half a day",
+      "issue": "Install time comes from the brief's research, not the approved facts.",
+      "fix": "Have the account manager confirm typical install time."
+    }
+  ],
+  "summary": "Clear and useful. Two small claims worth confirming, nothing blocking."
+}

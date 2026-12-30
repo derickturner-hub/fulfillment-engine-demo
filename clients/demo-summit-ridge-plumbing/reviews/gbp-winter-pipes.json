@@ -1,0 +1,22 @@
+{
+  "asset_id": "gbp-winter-pipes",
+  "reviewer": "claude (recorded review)",
+  "content_hash": "3751146b3c1cc158",
+  "scores": {
+    "accurate_claims": 5,
+    "safe_to_publish": 5,
+    "client_voice": 5,
+    "specific_not_generic": 4,
+    "serves_the_brief": 4
+  },
+  "findings": [
+    {
+      "criterion": "specific_not_generic",
+      "severity": "low",
+      "quote": "before the next cold snap",
+      "issue": "No local detail; the same post could run for any cold-climate plumber.",
+      "fix": "Mention Ogden or Weber County winters, or the crawl spaces common in older local homes."
+    }
+  ],
+  "summary": "Accurate, safe, practical advice with a clear offer. Ready to publish."
+}

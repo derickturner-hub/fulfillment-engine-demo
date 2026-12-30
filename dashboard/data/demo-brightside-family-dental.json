@@ -4,7 +4,7 @@
     "name": "Brightside Family Dental",
     "city": "Mesa, AZ",
     "account_manager": "Marcus",
-    "demo_note": "Same engine, different industry. Formatting problems on a dental blog get fixed automatically, but the blog is a third of the required length, so it ships and the account manager is told exactly what's missing.",
+    "demo_note": "Regulated industry. The AI editor flags a cost promise, checks image consent on the whitening post, and asks the dentist to approve health guidance. The blog came in short of this client's 1,200-word target.",
     "rules": {
       "tone": "Warm and reassuring, written for parents and nervous patients. No clinical claims.",
       "banned_phrases": [
@@ -27,19 +27,200 @@
   },
   "reviser": "mechanical",
   "max_revisions": 3,
-  "generated_at": "2026-12-30T21:55:35.529Z",
+  "generated_at": "2026-12-30T22:09:15.373Z",
   "summary": {
     "total": 3,
     "passed": 1,
-    "corrected": 1,
-    "escalated": 1,
-    "revisions": 4,
-    "fixes": 5
+    "corrected": 0,
+    "escalated": 2,
+    "revisions": 1,
+    "fixes": 0
   },
   "runs": [
     {
       "item_id": "gbp-new-patients",
       "title": "GBP post: Now welcoming new patients",
+      "type": "gbp_post",
+      "outcome": "escalated",
+      "revisions": 0,
+      "checks": [
+        {
+          "pass": 0,
+          "status": "pass",
+          "counts": {
+            "pass": 9,
+            "warn": 0,
+            "fail": 0
+          },
+          "failing": [],
+          "fixed": []
+        }
+      ],
+      "final_rules": [
+        {
+          "id": "no_emojis",
+          "name": "No emojis",
+          "category": "brand",
+          "status": "pass",
+          "detail": "Clean"
+        },
+        {
+          "id": "no_em_dashes",
+          "name": "No em dashes",
+          "category": "brand",
+          "status": "pass",
+          "detail": "Clean"
+        },
+        {
+          "id": "no_internal_jargon",
+          "name": "No internal jargon",
+          "category": "brand",
+          "status": "pass",
+          "detail": "Clean"
+        },
+        {
+          "id": "no_hardcoded_reviews",
+          "name": "Review counts only at 100+ and from a live source",
+          "category": "brand",
+          "status": "pass",
+          "detail": "Clean"
+        },
+        {
+          "id": "client_banned_phrases",
+          "name": "No phrases this client has banned",
+          "category": "client",
+          "status": "pass",
+          "detail": "Clean"
+        },
+        {
+          "id": "no_nap_in_body",
+          "name": "No phone numbers or URLs in post body",
+          "category": "channel",
+          "status": "pass",
+          "detail": "Clean"
+        },
+        {
+          "id": "has_cta_url",
+          "name": "CTA button URL set",
+          "category": "channel",
+          "status": "pass",
+          "detail": "https://example.com/brightside-family-dental/book"
+        },
+        {
+          "id": "has_image_flag",
+          "name": "Image attached or flagged",
+          "category": "channel",
+          "status": "pass",
+          "detail": "Set."
+        },
+        {
+          "id": "gbp_length",
+          "name": "Post within the character limit",
+          "category": "channel",
+          "status": "pass",
+          "detail": "454 characters (limit 1,500)."
+        }
+      ],
+      "chain": {
+        "brief": {
+          "id": "gbp-new-patients",
+          "type": "gbp_post",
+          "requested_by": "Marcus",
+          "due": "2026-12-29",
+          "topic": "Now welcoming new patients",
+          "primary_keyword": "family dentist Mesa",
+          "audience": "Mesa families looking for a dentist",
+          "goal": "New patient bookings"
+        },
+        "mode": "recorded",
+        "research": {
+          "intent": "Transactional, local",
+          "secondary": [
+            "dentist accepting new patients Mesa",
+            "Saturday dentist Mesa",
+            "kids dentist Mesa"
+          ],
+          "questions": [
+            "Is the dentist taking new patients?",
+            "Do you take my insurance?"
+          ],
+          "angle": "Early and Saturday hours, insurance checked before the first visit.",
+          "primary_keyword": "family dentist Mesa",
+          "note": "Illustrative research for a fictional client. The demo has no live keyword data; in production this agent pulls from your keyword tool."
+        },
+        "outline": {
+          "word_target": "120 to 250 words (Google post)",
+          "sections": [
+            "Welcome",
+            "Services",
+            "Hours",
+            "Insurance",
+            "Call to action"
+          ]
+        },
+        "drafter": "seo"
+      },
+      "substance": {
+        "asset_id": "gbp-new-patients",
+        "reviewer": "claude (recorded review)",
+        "content_hash": "474b007351561546",
+        "scores": {
+          "accurate_claims": 4,
+          "safe_to_publish": 3,
+          "client_voice": 5,
+          "specific_not_generic": 4,
+          "serves_the_brief": 5
+        },
+        "findings": [
+          {
+            "criterion": "safe_to_publish",
+            "severity": "high",
+            "quote": "so there are no surprises",
+            "issue": "Implies patients won't face unexpected costs. Checking benefits doesn't guarantee that, and dental billing surprises are a common complaint.",
+            "fix": "Say 'so you know what to expect.'"
+          },
+          {
+            "criterion": "accurate_claims",
+            "severity": "low",
+            "quote": "We're in network with most major PPO plans",
+            "issue": "Matches the facts, but HMO patients may assume they're covered.",
+            "fix": "Optional: add 'PPO' to the button text or the first line."
+          }
+        ],
+        "summary": "Warm and accurate overall, but one phrase reads as a cost promise. One-line edit needed.",
+        "status": "fail",
+        "misses": [
+          "safe_to_publish"
+        ]
+      },
+      "escalated_by": "substance",
+      "before": {
+        "title": "GBP post: Now welcoming new patients",
+        "text": "Brightside Family Dental is welcoming new patients of all ages in Mesa. Dr. Alana Reyes and our team offer cleanings, exams, fillings and crowns, plus gentle visits for kids starting at age one. Early morning and Saturday appointments make it easier to fit a visit around work and school. We're in network with most major PPO plans and will check your benefits before your first appointment, so there are no surprises. Choose a time below to get started.",
+        "cta_url": "https://example.com/brightside-family-dental/book",
+        "image_flag": "brightside-front-desk.jpg"
+      },
+      "after": {
+        "title": "GBP post: Now welcoming new patients",
+        "text": "Brightside Family Dental is welcoming new patients of all ages in Mesa. Dr. Alana Reyes and our team offer cleanings, exams, fillings and crowns, plus gentle visits for kids starting at age one. Early morning and Saturday appointments make it easier to fit a visit around work and school. We're in network with most major PPO plans and will check your benefits before your first appointment, so there are no surprises. Choose a time below to get started.",
+        "cta_url": "https://example.com/brightside-family-dental/book",
+        "image_flag": "brightside-front-desk.jpg"
+      },
+      "preview": {
+        "draft_html": "<!DOCTYPE html>\n<html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Brightside Family Dental on Google</title>\n<style>\n  * { box-sizing: border-box; }\n  body { margin: 0; font: 16px/1.65 Georgia, \"Times New Roman\", serif; color: #1f2933; background: #fff; }\n  .sans, header, footer, .btn, .demo, .crumbs, .meta, aside { font-family: -apple-system, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif; }\n  .demo { background: #fff8e1; color: #7a5b00; font-size: 12px; text-align: center; padding: 6px 10px; border-bottom: 1px solid #f1e2b3; }\n  header { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 32px; border-bottom: 1px solid #e6e9ee; flex-wrap: wrap; }\n  .logo { font-weight: 700; font-size: 19px; color: #1a73e8; letter-spacing: -.01em; }\n  nav { display: flex; gap: 20px; font-size: 14px; color: #52606d; align-items: center; flex-wrap: wrap; }\n  .btn { display: inline-block; background: #1a73e8; color: #fff; text-decoration: none; padding: 9px 16px; border-radius: 6px; font-size: 14px; font-weight: 600; }\n  .btn.ghost { background: #fff; color: #1a73e8; border: 1px solid #1a73e8; }\n  footer { margin-top: 48px; padding: 24px 32px; background: #f5f7fa; color: #616e7c; font-size: 13px; }\n  h1, h2, h3 { font-family: -apple-system, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif; line-height: 1.25; color: #102a43; }\n  h1 { font-size: 34px; margin: 0 0 12px; }\n  h2 { font-size: 23px; margin: 34px 0 10px; }\n  h3 { font-size: 18px; margin: 22px 0 6px; }\n  a { color: #1a73e8; }\n  \n</style></head>\n<body>\n<div class=\"demo\">Preview of a fictional business, generated by the fulfillment engine demo.</div>\n<div style=\"max-width:440px;margin:24px auto;padding:0 12px\" class=\"sans\">\n  <div style=\"border:1px solid #dadce0;border-radius:12px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.08)\">\n    <div style=\"padding:16px 18px;border-bottom:1px solid #eceff1\">\n      <div style=\"font-size:20px;font-weight:500;color:#202124\">Brightside Family Dental</div>\n      <div style=\"font-size:13px;color:#5f6368\">Mesa, AZ · Business Profile on Google</div>\n      <div style=\"display:flex;gap:18px;margin-top:12px;font-size:13px;color:#5f6368\">\n        <span>Overview</span><span style=\"color:#1a73e8;border-bottom:2px solid #1a73e8;padding-bottom:4px\">Updates</span><span>Reviews</span><span>About</span>\n      </div>\n    </div>\n    <div style=\"padding:16px 18px\">\n      <div style=\"display:flex;align-items:center;gap:10px;margin-bottom:10px\">\n        <div style=\"width:32px;height:32px;border-radius:50%;background:#0f766e;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px\">B</div>\n        <div><div style=\"font-size:14px;color:#202124\">Brightside Family Dental</div><div style=\"font-size:12px;color:#5f6368\">Just now</div></div>\n      </div>\n      <div style=\"border-radius:8px;overflow:hidden;margin-bottom:12px\"><div class=\"sans\" style=\"height:180px;background:linear-gradient(135deg,#dfe6ee,#c9d3de);display:flex;align-items:center;justify-content:center;color:#52606d;font-size:13px\">Photo: brightside-front-desk.jpg</div></div>\n      <div style=\"font-family:Roboto,Arial,sans-serif;font-size:14px;line-height:1.55;color:#202124;white-space:pre-wrap\">Brightside Family Dental is welcoming new patients of all ages in Mesa. Dr. Alana Reyes and our team offer cleanings, exams, fillings and crowns, plus gentle visits for kids starting at age one. Early morning and Saturday appointments make it easier to fit a visit around work and school. We're in network with most major PPO plans and will check your benefits before your first appointment, so there are no surprises. Choose a time below to get started.</div>\n      <div style=\"margin-top:14px\"><a class=\"btn\" style=\"background:#1a73e8\" href=\"https://example.com/brightside-family-dental/book\">Book</a></div>\n      <div style=\"margin-top:10px;font-size:12px;color:#5f6368\">454 of 1,500 characters</div>\n    </div>\n  </div>\n</div>\n</body></html>",
+        "published_html": "<!DOCTYPE html>\n<html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Brightside Family Dental on Google</title>\n<style>\n  * { box-sizing: border-box; }\n  body { margin: 0; font: 16px/1.65 Georgia, \"Times New Roman\", serif; color: #1f2933; background: #fff; }\n  .sans, header, footer, .btn, .demo, .crumbs, .meta, aside { font-family: -apple-system, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif; }\n  .demo { background: #fff8e1; color: #7a5b00; font-size: 12px; text-align: center; padding: 6px 10px; border-bottom: 1px solid #f1e2b3; }\n  header { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 32px; border-bottom: 1px solid #e6e9ee; flex-wrap: wrap; }\n  .logo { font-weight: 700; font-size: 19px; color: #1a73e8; letter-spacing: -.01em; }\n  nav { display: flex; gap: 20px; font-size: 14px; color: #52606d; align-items: center; flex-wrap: wrap; }\n  .btn { display: inline-block; background: #1a73e8; color: #fff; text-decoration: none; padding: 9px 16px; border-radius: 6px; font-size: 14px; font-weight: 600; }\n  .btn.ghost { background: #fff; color: #1a73e8; border: 1px solid #1a73e8; }\n  footer { margin-top: 48px; padding: 24px 32px; background: #f5f7fa; color: #616e7c; font-size: 13px; }\n  h1, h2, h3 { font-family: -apple-system, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif; line-height: 1.25; color: #102a43; }\n  h1 { font-size: 34px; margin: 0 0 12px; }\n  h2 { font-size: 23px; margin: 34px 0 10px; }\n  h3 { font-size: 18px; margin: 22px 0 6px; }\n  a { color: #1a73e8; }\n  \n</style></head>\n<body>\n<div class=\"demo\">Preview of a fictional business, generated by the fulfillment engine demo.</div>\n<div style=\"max-width:440px;margin:24px auto;padding:0 12px\" class=\"sans\">\n  <div style=\"border:1px solid #dadce0;border-radius:12px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.08)\">\n    <div style=\"padding:16px 18px;border-bottom:1px solid #eceff1\">\n      <div style=\"font-size:20px;font-weight:500;color:#202124\">Brightside Family Dental</div>\n      <div style=\"font-size:13px;color:#5f6368\">Mesa, AZ · Business Profile on Google</div>\n      <div style=\"display:flex;gap:18px;margin-top:12px;font-size:13px;color:#5f6368\">\n        <span>Overview</span><span style=\"color:#1a73e8;border-bottom:2px solid #1a73e8;padding-bottom:4px\">Updates</span><span>Reviews</span><span>About</span>\n      </div>\n    </div>\n    <div style=\"padding:16px 18px\">\n      <div style=\"display:flex;align-items:center;gap:10px;margin-bottom:10px\">\n        <div style=\"width:32px;height:32px;border-radius:50%;background:#0f766e;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px\">B</div>\n        <div><div style=\"font-size:14px;color:#202124\">Brightside Family Dental</div><div style=\"font-size:12px;color:#5f6368\">Just now</div></div>\n      </div>\n      <div style=\"border-radius:8px;overflow:hidden;margin-bottom:12px\"><div class=\"sans\" style=\"height:180px;background:linear-gradient(135deg,#dfe6ee,#c9d3de);display:flex;align-items:center;justify-content:center;color:#52606d;font-size:13px\">Photo: brightside-front-desk.jpg</div></div>\n      <div style=\"font-family:Roboto,Arial,sans-serif;font-size:14px;line-height:1.55;color:#202124;white-space:pre-wrap\">Brightside Family Dental is welcoming new patients of all ages in Mesa. Dr. Alana Reyes and our team offer cleanings, exams, fillings and crowns, plus gentle visits for kids starting at age one. Early morning and Saturday appointments make it easier to fit a visit around work and school. We're in network with most major PPO plans and will check your benefits before your first appointment, so there are no surprises. Choose a time below to get started.</div>\n      <div style=\"margin-top:14px\"><a class=\"btn\" style=\"background:#1a73e8\" href=\"https://example.com/brightside-family-dental/book\">Book</a></div>\n      <div style=\"margin-top:10px;font-size:12px;color:#5f6368\">454 of 1,500 characters</div>\n    </div>\n  </div>\n</div>\n</body></html>",
+        "draft_search": null,
+        "published_search": null
+      },
+      "escalation": {
+        "channel": "outbox",
+        "to": "@marcus",
+        "message": "Hi Marcus, a Google Business post for Brightside Family Dental was published but still fails QA after 0 automatic fixes.\nAsset: GBP post: Now welcoming new patients\nStill failing:\n- substance:safe_to_publish: Nothing risky or regulated scored 3/5. \"so there are no surprises\": Implies patients won't face unexpected costs. Checking benefits doesn't guarantee that, and dental billing surprises are a common complaint.\nIt's on the Brightside Family Dental dashboard as a high-priority todo."
+      }
+    },
+    {
+      "item_id": "gbp-whitening",
+      "title": "GBP post: Whitening before the holidays",
       "type": "gbp_post",
       "outcome": "passed",
       "revisions": 0,
@@ -118,177 +299,7 @@
           "name": "Post within the character limit",
           "category": "channel",
           "status": "pass",
-          "detail": "372 characters (limit 1,500)."
-        }
-      ],
-      "chain": {
-        "brief": {
-          "id": "gbp-new-patients",
-          "type": "gbp_post",
-          "requested_by": "Marcus",
-          "due": "2026-12-29",
-          "topic": "Now welcoming new patients",
-          "primary_keyword": "family dentist Mesa",
-          "audience": "Mesa families looking for a dentist",
-          "goal": "New patient bookings"
-        },
-        "mode": "recorded",
-        "research": {
-          "intent": "Transactional, local",
-          "secondary": [
-            "dentist accepting new patients Mesa",
-            "Saturday dentist Mesa",
-            "kids dentist Mesa"
-          ],
-          "questions": [
-            "Is the dentist taking new patients?",
-            "Do you take my insurance?"
-          ],
-          "angle": "Early and Saturday hours, insurance checked before the first visit.",
-          "primary_keyword": "family dentist Mesa",
-          "note": "Illustrative research for a fictional client. The demo has no live keyword data; in production this agent pulls from your keyword tool."
-        },
-        "outline": {
-          "word_target": "120 to 250 words (Google post)",
-          "sections": [
-            "Welcome",
-            "Services",
-            "Hours",
-            "Insurance",
-            "Call to action"
-          ]
-        },
-        "drafter": "seo"
-      },
-      "before": {
-        "title": "GBP post: Now welcoming new patients",
-        "text": "Brightside Family Dental is welcoming new patients of all ages in Mesa. We offer cleanings, exams, fillings and gentle care for kids and nervous adults, with early morning and Saturday appointments so you do not have to miss work or school. Most major insurance plans are accepted, and we will check your benefits before your first visit. Pick a time below to get started.",
-        "cta_url": "https://example.com/brightside-family-dental/book",
-        "image_flag": "front-desk-team.jpg"
-      },
-      "after": {
-        "title": "GBP post: Now welcoming new patients",
-        "text": "Brightside Family Dental is welcoming new patients of all ages in Mesa. We offer cleanings, exams, fillings and gentle care for kids and nervous adults, with early morning and Saturday appointments so you do not have to miss work or school. Most major insurance plans are accepted, and we will check your benefits before your first visit. Pick a time below to get started.",
-        "cta_url": "https://example.com/brightside-family-dental/book",
-        "image_flag": "front-desk-team.jpg"
-      },
-      "preview": {
-        "draft_html": "<!DOCTYPE html>\n<html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Brightside Family Dental on Google</title>\n<style>\n  * { box-sizing: border-box; }\n  body { margin: 0; font: 16px/1.65 Georgia, \"Times New Roman\", serif; color: #1f2933; background: #fff; }\n  .sans, header, footer, .btn, .demo, .crumbs, .meta, aside { font-family: -apple-system, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif; }\n  .demo { background: #fff8e1; color: #7a5b00; font-size: 12px; text-align: center; padding: 6px 10px; border-bottom: 1px solid #f1e2b3; }\n  header { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 32px; border-bottom: 1px solid #e6e9ee; flex-wrap: wrap; }\n  .logo { font-weight: 700; font-size: 19px; color: #1a73e8; letter-spacing: -.01em; }\n  nav { display: flex; gap: 20px; font-size: 14px; color: #52606d; align-items: center; flex-wrap: wrap; }\n  .btn { display: inline-block; background: #1a73e8; color: #fff; text-decoration: none; padding: 9px 16px; border-radius: 6px; font-size: 14px; font-weight: 600; }\n  .btn.ghost { background: #fff; color: #1a73e8; border: 1px solid #1a73e8; }\n  footer { margin-top: 48px; padding: 24px 32px; background: #f5f7fa; color: #616e7c; font-size: 13px; }\n  h1, h2, h3 { font-family: -apple-system, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif; line-height: 1.25; color: #102a43; }\n  h1 { font-size: 34px; margin: 0 0 12px; }\n  h2 { font-size: 23px; margin: 34px 0 10px; }\n  h3 { font-size: 18px; margin: 22px 0 6px; }\n  a { color: #1a73e8; }\n  \n</style></head>\n<body>\n<div class=\"demo\">Preview of a fictional business, generated by the fulfillment engine demo.</div>\n<div style=\"max-width:440px;margin:24px auto;padding:0 12px\" class=\"sans\">\n  <div style=\"border:1px solid #dadce0;border-radius:12px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.08)\">\n    <div style=\"padding:16px 18px;border-bottom:1px solid #eceff1\">\n      <div style=\"font-size:20px;font-weight:500;color:#202124\">Brightside Family Dental</div>\n      <div style=\"font-size:13px;color:#5f6368\">Mesa, AZ · Business Profile on Google</div>\n      <div style=\"display:flex;gap:18px;margin-top:12px;font-size:13px;color:#5f6368\">\n        <span>Overview</span><span style=\"color:#1a73e8;border-bottom:2px solid #1a73e8;padding-bottom:4px\">Updates</span><span>Reviews</span><span>About</span>\n      </div>\n    </div>\n    <div style=\"padding:16px 18px\">\n      <div style=\"display:flex;align-items:center;gap:10px;margin-bottom:10px\">\n        <div style=\"width:32px;height:32px;border-radius:50%;background:#0f766e;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px\">B</div>\n        <div><div style=\"font-size:14px;color:#202124\">Brightside Family Dental</div><div style=\"font-size:12px;color:#5f6368\">Just now</div></div>\n      </div>\n      <div style=\"border-radius:8px;overflow:hidden;margin-bottom:12px\"><div class=\"sans\" style=\"height:180px;background:linear-gradient(135deg,#dfe6ee,#c9d3de);display:flex;align-items:center;justify-content:center;color:#52606d;font-size:13px\">Photo: front-desk-team.jpg</div></div>\n      <div style=\"font-family:Roboto,Arial,sans-serif;font-size:14px;line-height:1.55;color:#202124;white-space:pre-wrap\">Brightside Family Dental is welcoming new patients of all ages in Mesa. We offer cleanings, exams, fillings and gentle care for kids and nervous adults, with early morning and Saturday appointments so you do not have to miss work or school. Most major insurance plans are accepted, and we will check your benefits before your first visit. Pick a time below to get started.</div>\n      <div style=\"margin-top:14px\"><a class=\"btn\" style=\"background:#1a73e8\" href=\"https://example.com/brightside-family-dental/book\">Book</a></div>\n      <div style=\"margin-top:10px;font-size:12px;color:#5f6368\">372 of 1,500 characters</div>\n    </div>\n  </div>\n</div>\n</body></html>",
-        "published_html": "<!DOCTYPE html>\n<html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Brightside Family Dental on Google</title>\n<style>\n  * { box-sizing: border-box; }\n  body { margin: 0; font: 16px/1.65 Georgia, \"Times New Roman\", serif; color: #1f2933; background: #fff; }\n  .sans, header, footer, .btn, .demo, .crumbs, .meta, aside { font-family: -apple-system, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif; }\n  .demo { background: #fff8e1; color: #7a5b00; font-size: 12px; text-align: center; padding: 6px 10px; border-bottom: 1px solid #f1e2b3; }\n  header { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 32px; border-bottom: 1px solid #e6e9ee; flex-wrap: wrap; }\n  .logo { font-weight: 700; font-size: 19px; color: #1a73e8; letter-spacing: -.01em; }\n  nav { display: flex; gap: 20px; font-size: 14px; color: #52606d; align-items: center; flex-wrap: wrap; }\n  .btn { display: inline-block; background: #1a73e8; color: #fff; text-decoration: none; padding: 9px 16px; border-radius: 6px; font-size: 14px; font-weight: 600; }\n  .btn.ghost { background: #fff; color: #1a73e8; border: 1px solid #1a73e8; }\n  footer { margin-top: 48px; padding: 24px 32px; background: #f5f7fa; color: #616e7c; font-size: 13px; }\n  h1, h2, h3 { font-family: -apple-system, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif; line-height: 1.25; color: #102a43; }\n  h1 { font-size: 34px; margin: 0 0 12px; }\n  h2 { font-size: 23px; margin: 34px 0 10px; }\n  h3 { font-size: 18px; margin: 22px 0 6px; }\n  a { color: #1a73e8; }\n  \n</style></head>\n<body>\n<div class=\"demo\">Preview of a fictional business, generated by the fulfillment engine demo.</div>\n<div style=\"max-width:440px;margin:24px auto;padding:0 12px\" class=\"sans\">\n  <div style=\"border:1px solid #dadce0;border-radius:12px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.08)\">\n    <div style=\"padding:16px 18px;border-bottom:1px solid #eceff1\">\n      <div style=\"font-size:20px;font-weight:500;color:#202124\">Brightside Family Dental</div>\n      <div style=\"font-size:13px;color:#5f6368\">Mesa, AZ · Business Profile on Google</div>\n      <div style=\"display:flex;gap:18px;margin-top:12px;font-size:13px;color:#5f6368\">\n        <span>Overview</span><span style=\"color:#1a73e8;border-bottom:2px solid #1a73e8;padding-bottom:4px\">Updates</span><span>Reviews</span><span>About</span>\n      </div>\n    </div>\n    <div style=\"padding:16px 18px\">\n      <div style=\"display:flex;align-items:center;gap:10px;margin-bottom:10px\">\n        <div style=\"width:32px;height:32px;border-radius:50%;background:#0f766e;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px\">B</div>\n        <div><div style=\"font-size:14px;color:#202124\">Brightside Family Dental</div><div style=\"font-size:12px;color:#5f6368\">Just now</div></div>\n      </div>\n      <div style=\"border-radius:8px;overflow:hidden;margin-bottom:12px\"><div class=\"sans\" style=\"height:180px;background:linear-gradient(135deg,#dfe6ee,#c9d3de);display:flex;align-items:center;justify-content:center;color:#52606d;font-size:13px\">Photo: front-desk-team.jpg</div></div>\n      <div style=\"font-family:Roboto,Arial,sans-serif;font-size:14px;line-height:1.55;color:#202124;white-space:pre-wrap\">Brightside Family Dental is welcoming new patients of all ages in Mesa. We offer cleanings, exams, fillings and gentle care for kids and nervous adults, with early morning and Saturday appointments so you do not have to miss work or school. Most major insurance plans are accepted, and we will check your benefits before your first visit. Pick a time below to get started.</div>\n      <div style=\"margin-top:14px\"><a class=\"btn\" style=\"background:#1a73e8\" href=\"https://example.com/brightside-family-dental/book\">Book</a></div>\n      <div style=\"margin-top:10px;font-size:12px;color:#5f6368\">372 of 1,500 characters</div>\n    </div>\n  </div>\n</div>\n</body></html>",
-        "draft_search": null,
-        "published_search": null
-      },
-      "escalation": null
-    },
-    {
-      "item_id": "gbp-whitening",
-      "title": "GBP post: Whitening before the holidays",
-      "type": "gbp_post",
-      "outcome": "corrected",
-      "revisions": 1,
-      "checks": [
-        {
-          "pass": 0,
-          "status": "fail",
-          "counts": {
-            "pass": 6,
-            "warn": 0,
-            "fail": 3
-          },
-          "failing": [
-            {
-              "id": "client_banned_phrases",
-              "detail": "Banned for this client: pain-free. Needs a rewrite by a person or the AI reviser."
-            },
-            {
-              "id": "no_nap_in_body",
-              "detail": "Found in body: (480) 555-0187, https://. Move to the CTA button."
-            },
-            {
-              "id": "has_cta_url",
-              "detail": "No CTA URL."
-            }
-          ],
-          "fixed": []
-        },
-        {
-          "pass": 1,
-          "status": "pass",
-          "counts": {
-            "pass": 9,
-            "warn": 0,
-            "fail": 0
-          },
-          "failing": [],
-          "fixed": [
-            "client_banned_phrases",
-            "no_nap_in_body"
-          ]
-        }
-      ],
-      "final_rules": [
-        {
-          "id": "no_emojis",
-          "name": "No emojis",
-          "category": "brand",
-          "status": "pass",
-          "detail": "Clean"
-        },
-        {
-          "id": "no_em_dashes",
-          "name": "No em dashes",
-          "category": "brand",
-          "status": "pass",
-          "detail": "Clean"
-        },
-        {
-          "id": "no_internal_jargon",
-          "name": "No internal jargon",
-          "category": "brand",
-          "status": "pass",
-          "detail": "Clean"
-        },
-        {
-          "id": "no_hardcoded_reviews",
-          "name": "Review counts only at 100+ and from a live source",
-          "category": "brand",
-          "status": "pass",
-          "detail": "Clean"
-        },
-        {
-          "id": "client_banned_phrases",
-          "name": "No phrases this client has banned",
-          "category": "client",
-          "status": "pass",
-          "detail": "Clean"
-        },
-        {
-          "id": "no_nap_in_body",
-          "name": "No phone numbers or URLs in post body",
-          "category": "channel",
-          "status": "pass",
-          "detail": "Clean"
-        },
-        {
-          "id": "has_cta_url",
-          "name": "CTA button URL set",
-          "category": "channel",
-          "status": "pass",
-          "detail": "https://example.com/brightside-family-dental/book"
-        },
-        {
-          "id": "has_image_flag",
-          "name": "Image attached or flagged",
-          "category": "channel",
-          "status": "pass",
-          "detail": "Set."
-        },
-        {
-          "id": "gbp_length",
-          "name": "Post within the character limit",
-          "category": "channel",
-          "status": "pass",
-          "detail": "242 characters (limit 1,500)."
+          "detail": "366 characters (limit 1,500)."
         }
       ],
       "chain": {
@@ -329,21 +340,53 @@
         },
         "drafter": "seo"
       },
+      "substance": {
+        "asset_id": "gbp-whitening",
+        "reviewer": "claude (recorded review)",
+        "content_hash": "c8725c1581ed4817",
+        "scores": {
+          "accurate_claims": 5,
+          "safe_to_publish": 4,
+          "client_voice": 4,
+          "specific_not_generic": 4,
+          "serves_the_brief": 4
+        },
+        "findings": [
+          {
+            "criterion": "safe_to_publish",
+            "severity": "medium",
+            "quote": "whitening-before-after.jpg",
+            "issue": "Before-and-after photos in dental ads usually need patient consent and a typical-results note.",
+            "fix": "Use a consented photo with 'results vary,' or switch to a photo of the office."
+          },
+          {
+            "criterion": "safe_to_publish",
+            "severity": "low",
+            "quote": "Many patients notice a difference after a single visit",
+            "issue": "Outcome language, though hedged with 'results vary.'",
+            "fix": "Fine as written; keep the hedge."
+          }
+        ],
+        "summary": "Copy is careful and hedged. The planned image needs a consent check.",
+        "status": "pass",
+        "misses": []
+      },
+      "escalated_by": null,
       "before": {
         "title": "GBP post: Whitening before the holidays",
-        "text": "Want a brighter smile for photos this season? Our in-office whitening takes about an hour and is done by our hygienists, so it is pain-free and safe for your enamel and gums. Call (480) 555-0187 to book. Spots fill fast in December. You can also learn more at https://example.com/brightside-family-dental/whitening before your visit.",
-        "cta_url": "",
-        "image_flag": "smile-whitening.jpg"
+        "text": "Want a brighter smile for holiday photos? Our in-office whitening takes about an hour, and our team checks your teeth and gums first to make sure it's a good fit for you. Many patients notice a difference after a single visit, though results vary with the starting shade. December appointments fill quickly, so book soon if you'd like to be done before the holidays.",
+        "cta_url": "https://example.com/brightside-family-dental/book",
+        "image_flag": "whitening-before-after.jpg"
       },
       "after": {
         "title": "GBP post: Whitening before the holidays",
-        "text": "Want a brighter smile for photos this season? Our in-office whitening takes about an hour and is done by our hygienists, so it is comfortable and safe for your enamel and gums. Spots fill fast in December. Use the button below to book a time.",
+        "text": "Want a brighter smile for holiday photos? Our in-office whitening takes about an hour, and our team checks your teeth and gums first to make sure it's a good fit for you. Many patients notice a difference after a single visit, though results vary with the starting shade. December appointments fill quickly, so book soon if you'd like to be done before the holidays.",
         "cta_url": "https://example.com/brightside-family-dental/book",
-        "image_flag": "smile-whitening.jpg"
+        "image_flag": "whitening-before-after.jpg"
       },
       "preview": {
-        "draft_html": "<!DOCTYPE html>\n<html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Brightside Family Dental on Google</title>\n<style>\n  * { box-sizing: border-box; }\n  body { margin: 0; font: 16px/1.65 Georgia, \"Times New Roman\", serif; color: #1f2933; background: #fff; }\n  .sans, header, footer, .btn, .demo, .crumbs, .meta, aside { font-family: -apple-system, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif; }\n  .demo { background: #fff8e1; color: #7a5b00; font-size: 12px; text-align: center; padding: 6px 10px; border-bottom: 1px solid #f1e2b3; }\n  header { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 32px; border-bottom: 1px solid #e6e9ee; flex-wrap: wrap; }\n  .logo { font-weight: 700; font-size: 19px; color: #1a73e8; letter-spacing: -.01em; }\n  nav { display: flex; gap: 20px; font-size: 14px; color: #52606d; align-items: center; flex-wrap: wrap; }\n  .btn { display: inline-block; background: #1a73e8; color: #fff; text-decoration: none; padding: 9px 16px; border-radius: 6px; font-size: 14px; font-weight: 600; }\n  .btn.ghost { background: #fff; color: #1a73e8; border: 1px solid #1a73e8; }\n  footer { margin-top: 48px; padding: 24px 32px; background: #f5f7fa; color: #616e7c; font-size: 13px; }\n  h1, h2, h3 { font-family: -apple-system, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif; line-height: 1.25; color: #102a43; }\n  h1 { font-size: 34px; margin: 0 0 12px; }\n  h2 { font-size: 23px; margin: 34px 0 10px; }\n  h3 { font-size: 18px; margin: 22px 0 6px; }\n  a { color: #1a73e8; }\n  \n</style></head>\n<body>\n<div class=\"demo\">Preview of a fictional business, generated by the fulfillment engine demo.</div>\n<div style=\"max-width:440px;margin:24px auto;padding:0 12px\" class=\"sans\">\n  <div style=\"border:1px solid #dadce0;border-radius:12px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.08)\">\n    <div style=\"padding:16px 18px;border-bottom:1px solid #eceff1\">\n      <div style=\"font-size:20px;font-weight:500;color:#202124\">Brightside Family Dental</div>\n      <div style=\"font-size:13px;color:#5f6368\">Mesa, AZ · Business Profile on Google</div>\n      <div style=\"display:flex;gap:18px;margin-top:12px;font-size:13px;color:#5f6368\">\n        <span>Overview</span><span style=\"color:#1a73e8;border-bottom:2px solid #1a73e8;padding-bottom:4px\">Updates</span><span>Reviews</span><span>About</span>\n      </div>\n    </div>\n    <div style=\"padding:16px 18px\">\n      <div style=\"display:flex;align-items:center;gap:10px;margin-bottom:10px\">\n        <div style=\"width:32px;height:32px;border-radius:50%;background:#0f766e;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px\">B</div>\n        <div><div style=\"font-size:14px;color:#202124\">Brightside Family Dental</div><div style=\"font-size:12px;color:#5f6368\">Just now</div></div>\n      </div>\n      <div style=\"border-radius:8px;overflow:hidden;margin-bottom:12px\"><div class=\"sans\" style=\"height:180px;background:linear-gradient(135deg,#dfe6ee,#c9d3de);display:flex;align-items:center;justify-content:center;color:#52606d;font-size:13px\">Photo: smile-whitening.jpg</div></div>\n      <div style=\"font-family:Roboto,Arial,sans-serif;font-size:14px;line-height:1.55;color:#202124;white-space:pre-wrap\">Want a brighter smile for photos this season? Our in-office whitening takes about an hour and is done by our hygienists, so it is pain-free and safe for your enamel and gums. Call (480) 555-0187 to book. Spots fill fast in December. You can also learn more at https://example.com/brightside-family-dental/whitening before your visit.</div>\n      <div style=\"margin-top:14px\"><span class=\"sans\" style=\"font-size:13px;color:#a33\">No button: customers have no way to act on this post</span></div>\n      <div style=\"margin-top:10px;font-size:12px;color:#5f6368\">333 of 1,500 characters</div>\n    </div>\n  </div>\n</div>\n</body></html>",
-        "published_html": "<!DOCTYPE html>\n<html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Brightside Family Dental on Google</title>\n<style>\n  * { box-sizing: border-box; }\n  body { margin: 0; font: 16px/1.65 Georgia, \"Times New Roman\", serif; color: #1f2933; background: #fff; }\n  .sans, header, footer, .btn, .demo, .crumbs, .meta, aside { font-family: -apple-system, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif; }\n  .demo { background: #fff8e1; color: #7a5b00; font-size: 12px; text-align: center; padding: 6px 10px; border-bottom: 1px solid #f1e2b3; }\n  header { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 32px; border-bottom: 1px solid #e6e9ee; flex-wrap: wrap; }\n  .logo { font-weight: 700; font-size: 19px; color: #1a73e8; letter-spacing: -.01em; }\n  nav { display: flex; gap: 20px; font-size: 14px; color: #52606d; align-items: center; flex-wrap: wrap; }\n  .btn { display: inline-block; background: #1a73e8; color: #fff; text-decoration: none; padding: 9px 16px; border-radius: 6px; font-size: 14px; font-weight: 600; }\n  .btn.ghost { background: #fff; color: #1a73e8; border: 1px solid #1a73e8; }\n  footer { margin-top: 48px; padding: 24px 32px; background: #f5f7fa; color: #616e7c; font-size: 13px; }\n  h1, h2, h3 { font-family: -apple-system, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif; line-height: 1.25; color: #102a43; }\n  h1 { font-size: 34px; margin: 0 0 12px; }\n  h2 { font-size: 23px; margin: 34px 0 10px; }\n  h3 { font-size: 18px; margin: 22px 0 6px; }\n  a { color: #1a73e8; }\n  \n</style></head>\n<body>\n<div class=\"demo\">Preview of a fictional business, generated by the fulfillment engine demo.</div>\n<div style=\"max-width:440px;margin:24px auto;padding:0 12px\" class=\"sans\">\n  <div style=\"border:1px solid #dadce0;border-radius:12px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.08)\">\n    <div style=\"padding:16px 18px;border-bottom:1px solid #eceff1\">\n      <div style=\"font-size:20px;font-weight:500;color:#202124\">Brightside Family Dental</div>\n      <div style=\"font-size:13px;color:#5f6368\">Mesa, AZ · Business Profile on Google</div>\n      <div style=\"display:flex;gap:18px;margin-top:12px;font-size:13px;color:#5f6368\">\n        <span>Overview</span><span style=\"color:#1a73e8;border-bottom:2px solid #1a73e8;padding-bottom:4px\">Updates</span><span>Reviews</span><span>About</span>\n      </div>\n    </div>\n    <div style=\"padding:16px 18px\">\n      <div style=\"display:flex;align-items:center;gap:10px;margin-bottom:10px\">\n        <div style=\"width:32px;height:32px;border-radius:50%;background:#0f766e;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px\">B</div>\n        <div><div style=\"font-size:14px;color:#202124\">Brightside Family Dental</div><div style=\"font-size:12px;color:#5f6368\">Just now</div></div>\n      </div>\n      <div style=\"border-radius:8px;overflow:hidden;margin-bottom:12px\"><div class=\"sans\" style=\"height:180px;background:linear-gradient(135deg,#dfe6ee,#c9d3de);display:flex;align-items:center;justify-content:center;color:#52606d;font-size:13px\">Photo: smile-whitening.jpg</div></div>\n      <div style=\"font-family:Roboto,Arial,sans-serif;font-size:14px;line-height:1.55;color:#202124;white-space:pre-wrap\">Want a brighter smile for photos this season? Our in-office whitening takes about an hour and is done by our hygienists, so it is comfortable and safe for your enamel and gums. Spots fill fast in December. Use the button below to book a time.</div>\n      <div style=\"margin-top:14px\"><a class=\"btn\" style=\"background:#1a73e8\" href=\"https://example.com/brightside-family-dental/book\">Book</a></div>\n      <div style=\"margin-top:10px;font-size:12px;color:#5f6368\">242 of 1,500 characters</div>\n    </div>\n  </div>\n</div>\n</body></html>",
+        "draft_html": "<!DOCTYPE html>\n<html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Brightside Family Dental on Google</title>\n<style>\n  * { box-sizing: border-box; }\n  body { margin: 0; font: 16px/1.65 Georgia, \"Times New Roman\", serif; color: #1f2933; background: #fff; }\n  .sans, header, footer, .btn, .demo, .crumbs, .meta, aside { font-family: -apple-system, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif; }\n  .demo { background: #fff8e1; color: #7a5b00; font-size: 12px; text-align: center; padding: 6px 10px; border-bottom: 1px solid #f1e2b3; }\n  header { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 32px; border-bottom: 1px solid #e6e9ee; flex-wrap: wrap; }\n  .logo { font-weight: 700; font-size: 19px; color: #1a73e8; letter-spacing: -.01em; }\n  nav { display: flex; gap: 20px; font-size: 14px; color: #52606d; align-items: center; flex-wrap: wrap; }\n  .btn { display: inline-block; background: #1a73e8; color: #fff; text-decoration: none; padding: 9px 16px; border-radius: 6px; font-size: 14px; font-weight: 600; }\n  .btn.ghost { background: #fff; color: #1a73e8; border: 1px solid #1a73e8; }\n  footer { margin-top: 48px; padding: 24px 32px; background: #f5f7fa; color: #616e7c; font-size: 13px; }\n  h1, h2, h3 { font-family: -apple-system, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif; line-height: 1.25; color: #102a43; }\n  h1 { font-size: 34px; margin: 0 0 12px; }\n  h2 { font-size: 23px; margin: 34px 0 10px; }\n  h3 { font-size: 18px; margin: 22px 0 6px; }\n  a { color: #1a73e8; }\n  \n</style></head>\n<body>\n<div class=\"demo\">Preview of a fictional business, generated by the fulfillment engine demo.</div>\n<div style=\"max-width:440px;margin:24px auto;padding:0 12px\" class=\"sans\">\n  <div style=\"border:1px solid #dadce0;border-radius:12px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.08)\">\n    <div style=\"padding:16px 18px;border-bottom:1px solid #eceff1\">\n      <div style=\"font-size:20px;font-weight:500;color:#202124\">Brightside Family Dental</div>\n      <div style=\"font-size:13px;color:#5f6368\">Mesa, AZ · Business Profile on Google</div>\n      <div style=\"display:flex;gap:18px;margin-top:12px;font-size:13px;color:#5f6368\">\n        <span>Overview</span><span style=\"color:#1a73e8;border-bottom:2px solid #1a73e8;padding-bottom:4px\">Updates</span><span>Reviews</span><span>About</span>\n      </div>\n    </div>\n    <div style=\"padding:16px 18px\">\n      <div style=\"display:flex;align-items:center;gap:10px;margin-bottom:10px\">\n        <div style=\"width:32px;height:32px;border-radius:50%;background:#0f766e;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px\">B</div>\n        <div><div style=\"font-size:14px;color:#202124\">Brightside Family Dental</div><div style=\"font-size:12px;color:#5f6368\">Just now</div></div>\n      </div>\n      <div style=\"border-radius:8px;overflow:hidden;margin-bottom:12px\"><div class=\"sans\" style=\"height:180px;background:linear-gradient(135deg,#dfe6ee,#c9d3de);display:flex;align-items:center;justify-content:center;color:#52606d;font-size:13px\">Photo: whitening-before-after.jpg</div></div>\n      <div style=\"font-family:Roboto,Arial,sans-serif;font-size:14px;line-height:1.55;color:#202124;white-space:pre-wrap\">Want a brighter smile for holiday photos? Our in-office whitening takes about an hour, and our team checks your teeth and gums first to make sure it's a good fit for you. Many patients notice a difference after a single visit, though results vary with the starting shade. December appointments fill quickly, so book soon if you'd like to be done before the holidays.</div>\n      <div style=\"margin-top:14px\"><a class=\"btn\" style=\"background:#1a73e8\" href=\"https://example.com/brightside-family-dental/book\">Book</a></div>\n      <div style=\"margin-top:10px;font-size:12px;color:#5f6368\">366 of 1,500 characters</div>\n    </div>\n  </div>\n</div>\n</body></html>",
+        "published_html": "<!DOCTYPE html>\n<html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Brightside Family Dental on Google</title>\n<style>\n  * { box-sizing: border-box; }\n  body { margin: 0; font: 16px/1.65 Georgia, \"Times New Roman\", serif; color: #1f2933; background: #fff; }\n  .sans, header, footer, .btn, .demo, .crumbs, .meta, aside { font-family: -apple-system, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif; }\n  .demo { background: #fff8e1; color: #7a5b00; font-size: 12px; text-align: center; padding: 6px 10px; border-bottom: 1px solid #f1e2b3; }\n  header { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 32px; border-bottom: 1px solid #e6e9ee; flex-wrap: wrap; }\n  .logo { font-weight: 700; font-size: 19px; color: #1a73e8; letter-spacing: -.01em; }\n  nav { display: flex; gap: 20px; font-size: 14px; color: #52606d; align-items: center; flex-wrap: wrap; }\n  .btn { display: inline-block; background: #1a73e8; color: #fff; text-decoration: none; padding: 9px 16px; border-radius: 6px; font-size: 14px; font-weight: 600; }\n  .btn.ghost { background: #fff; color: #1a73e8; border: 1px solid #1a73e8; }\n  footer { margin-top: 48px; padding: 24px 32px; background: #f5f7fa; color: #616e7c; font-size: 13px; }\n  h1, h2, h3 { font-family: -apple-system, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif; line-height: 1.25; color: #102a43; }\n  h1 { font-size: 34px; margin: 0 0 12px; }\n  h2 { font-size: 23px; margin: 34px 0 10px; }\n  h3 { font-size: 18px; margin: 22px 0 6px; }\n  a { color: #1a73e8; }\n  \n</style></head>\n<body>\n<div class=\"demo\">Preview of a fictional business, generated by the fulfillment engine demo.</div>\n<div style=\"max-width:440px;margin:24px auto;padding:0 12px\" class=\"sans\">\n  <div style=\"border:1px solid #dadce0;border-radius:12px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.08)\">\n    <div style=\"padding:16px 18px;border-bottom:1px solid #eceff1\">\n      <div style=\"font-size:20px;font-weight:500;color:#202124\">Brightside Family Dental</div>\n      <div style=\"font-size:13px;color:#5f6368\">Mesa, AZ · Business Profile on Google</div>\n      <div style=\"display:flex;gap:18px;margin-top:12px;font-size:13px;color:#5f6368\">\n        <span>Overview</span><span style=\"color:#1a73e8;border-bottom:2px solid #1a73e8;padding-bottom:4px\">Updates</span><span>Reviews</span><span>About</span>\n      </div>\n    </div>\n    <div style=\"padding:16px 18px\">\n      <div style=\"display:flex;align-items:center;gap:10px;margin-bottom:10px\">\n        <div style=\"width:32px;height:32px;border-radius:50%;background:#0f766e;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px\">B</div>\n        <div><div style=\"font-size:14px;color:#202124\">Brightside Family Dental</div><div style=\"font-size:12px;color:#5f6368\">Just now</div></div>\n      </div>\n      <div style=\"border-radius:8px;overflow:hidden;margin-bottom:12px\"><div class=\"sans\" style=\"height:180px;background:linear-gradient(135deg,#dfe6ee,#c9d3de);display:flex;align-items:center;justify-content:center;color:#52606d;font-size:13px\">Photo: whitening-before-after.jpg</div></div>\n      <div style=\"font-family:Roboto,Arial,sans-serif;font-size:14px;line-height:1.55;color:#202124;white-space:pre-wrap\">Want a brighter smile for holiday photos? Our in-office whitening takes about an hour, and our team checks your teeth and gums first to make sure it's a good fit for you. Many patients notice a difference after a single visit, though results vary with the starting shade. December appointments fill quickly, so book soon if you'd like to be done before the holidays.</div>\n      <div style=\"margin-top:14px\"><a class=\"btn\" style=\"background:#1a73e8\" href=\"https://example.com/brightside-family-dental/book\">Book</a></div>\n      <div style=\"margin-top:10px;font-size:12px;color:#5f6368\">366 of 1,500 characters</div>\n    </div>\n  </div>\n</div>\n</body></html>",
         "draft_search": null,
         "published_search": null
       },
@@ -351,35 +394,23 @@
     },
     {
       "item_id": "blog-first-visit",
-      "title": "What to Expect at Your Child's First Dental Visit",
+      "title": "Child's First Dentist Visit Guide for Mesa Parents | Brightside Family Dental",
       "type": "blog",
       "outcome": "escalated",
-      "revisions": 3,
+      "revisions": 1,
       "checks": [
         {
           "pass": 0,
           "status": "fail",
           "counts": {
-            "pass": 14,
+            "pass": 17,
             "warn": 0,
-            "fail": 4
+            "fail": 1
           },
           "failing": [
             {
-              "id": "no_em_dashes",
-              "detail": "2 em/en dash(es) found. Rewrite with commas, colons or periods."
-            },
-            {
-              "id": "title_vs_h1",
-              "detail": "Meta title \"What to Expect at Your Child's First Dental Visit\" is the same as, or contains, the H1 \"What to Expect at Your Child's First Dental Visit\". Rewrite the title so it differs meaningfully."
-            },
-            {
-              "id": "faq_real_headings",
-              "detail": "3 FAQ question(s) styled as bold paragraphs. Convert to <h3>."
-            },
-            {
               "id": "word_count_depth",
-              "detail": "450 words; needs 1200 to 1800."
+              "detail": "899 words; needs 1200 to 1800."
             }
           ],
           "fixed": []
@@ -388,29 +419,6 @@
           "pass": 1,
           "status": "fail",
           "counts": {
-            "pass": 16,
-            "warn": 0,
-            "fail": 2
-          },
-          "failing": [
-            {
-              "id": "faq_real_headings",
-              "detail": "3 FAQ question(s) styled as bold paragraphs. Convert to <h3>."
-            },
-            {
-              "id": "word_count_depth",
-              "detail": "448 words; needs 1200 to 1800."
-            }
-          ],
-          "fixed": [
-            "no_em_dashes",
-            "title_vs_h1"
-          ]
-        },
-        {
-          "pass": 2,
-          "status": "fail",
-          "counts": {
             "pass": 17,
             "warn": 0,
             "fail": 1
@@ -418,25 +426,7 @@
           "failing": [
             {
               "id": "word_count_depth",
-              "detail": "448 words; needs 1200 to 1800."
-            }
-          ],
-          "fixed": [
-            "faq_real_headings"
-          ]
-        },
-        {
-          "pass": 3,
-          "status": "fail",
-          "counts": {
-            "pass": 17,
-            "warn": 0,
-            "fail": 1
-          },
-          "failing": [
-            {
-              "id": "word_count_depth",
-              "detail": "448 words; needs 1200 to 1800."
+              "detail": "899 words; needs 1200 to 1800."
             }
           ],
           "fixed": []
@@ -539,7 +529,7 @@
           "name": "Intro of 40+ words before the first H2",
           "category": "prose",
           "status": "pass",
-          "detail": "56 words."
+          "detail": "67 words."
         },
         {
           "id": "structured_lists",
@@ -567,7 +557,7 @@
           "name": "Word count 1200 to 1800",
           "category": "depth",
           "status": "fail",
-          "detail": "448 words; needs 1200 to 1800."
+          "detail": "899 words; needs 1200 to 1800."
         }
       ],
       "chain": {
@@ -616,28 +606,60 @@
         },
         "drafter": "content"
       },
+      "substance": {
+        "asset_id": "blog-first-visit",
+        "reviewer": "claude (recorded review)",
+        "content_hash": "be4cb850383a9853",
+        "scores": {
+          "accurate_claims": 5,
+          "safe_to_publish": 4,
+          "client_voice": 5,
+          "specific_not_generic": 3,
+          "serves_the_brief": 4
+        },
+        "findings": [
+          {
+            "criterion": "specific_not_generic",
+            "severity": "medium",
+            "quote": "Here's what happens during a first dental visit in Mesa",
+            "issue": "Apart from the city name, nothing is specific to Mesa or this practice. It could run for any family dentist.",
+            "fix": "Add how Brightside runs first visits (Saturday slots, who greets the child, what families bring home)."
+          },
+          {
+            "criterion": "safe_to_publish",
+            "severity": "low",
+            "quote": "use a smear of fluoride toothpaste about the size of a grain of rice",
+            "issue": "General health guidance. Matches common pediatric guidance, but should be confirmed by Dr. Reyes.",
+            "fix": "Have the dentist approve the toothpaste amounts before publishing."
+          }
+        ],
+        "summary": "Accurate, careful and warm. Generic in places, and the rules engine flags it for length.",
+        "status": "pass",
+        "misses": []
+      },
+      "escalated_by": "rules",
       "before": {
-        "title": "What to Expect at Your Child's First Dental Visit",
-        "text": "Your child's first dental visit should happen by their first birthday, or within six months of their first tooth coming in. That first appointment is short, gentle and mostly about getting comfortable. This guide covers what happens during the visit and how to prepare, so your family's first dental visit in Mesa feels easy for everyone.\nKey Takeaways\nSchedule the first visit by age one or within six months of the first tooth.\nThe appointment usually lasts 20 to 30 minutes ...",
+        "title": "Child's First Dentist Visit Guide for Mesa Parents | Brightside Family Dental",
+        "text": "Your child's first dental visit should happen by their first birthday, or within six months of their first tooth coming in. The appointment is short and gentle, and it's mostly about helping your child get comfortable while the dentist checks that teeth and gums are developing well. Here's what happens during a first dental visit in Mesa and how to help your little one feel at ease.\nKey Takeaways\nPlan the first visit by age one, or within six months of the first tooth.\nMost ...",
         "cta_url": "",
         "image_flag": ""
       },
       "after": {
-        "title": "First dental visit in Mesa | Brightside Family Dental",
-        "text": "Your child's first dental visit should happen by their first birthday, or within six months of their first tooth coming in. That first appointment is short, gentle and mostly about getting comfortable. This guide covers what happens during the visit and how to prepare, so your family's first dental visit in Mesa feels easy for everyone.\nKey Takeaways\nSchedule the first visit by age one or within six months of the first tooth.\nThe appointment usually lasts 20 to 30 minutes ...",
+        "title": "Child's First Dentist Visit Guide for Mesa Parents | Brightside Family Dental",
+        "text": "Your child's first dental visit should happen by their first birthday, or within six months of their first tooth coming in. The appointment is short and gentle, and it's mostly about helping your child get comfortable while the dentist checks that teeth and gums are developing well. Here's what happens during a first dental visit in Mesa and how to help your little one feel at ease.\nKey Takeaways\nPlan the first visit by age one, or within six months of the first tooth.\nMost ...",
         "cta_url": "",
         "image_flag": ""
       },
       "preview": {
-        "draft_html": "<!DOCTYPE html>\n<html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>What to Expect at Your Child's First Dental Visit</title>\n<style>\n  * { box-sizing: border-box; }\n  body { margin: 0; font: 16px/1.65 Georgia, \"Times New Roman\", serif; color: #1f2933; background: #fff; }\n  .sans, header, footer, .btn, .demo, .crumbs, .meta, aside { font-family: -apple-system, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif; }\n  .demo { background: #fff8e1; color: #7a5b00; font-size: 12px; text-align: center; padding: 6px 10px; border-bottom: 1px solid #f1e2b3; }\n  header { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 32px; border-bottom: 1px solid #e6e9ee; flex-wrap: wrap; }\n  .logo { font-weight: 700; font-size: 19px; color: #0f766e; letter-spacing: -.01em; }\n  nav { display: flex; gap: 20px; font-size: 14px; color: #52606d; align-items: center; flex-wrap: wrap; }\n  .btn { display: inline-block; background: #0f766e; color: #fff; text-decoration: none; padding: 9px 16px; border-radius: 6px; font-size: 14px; font-weight: 600; }\n  .btn.ghost { background: #fff; color: #0f766e; border: 1px solid #0f766e; }\n  footer { margin-top: 48px; padding: 24px 32px; background: #f5f7fa; color: #616e7c; font-size: 13px; }\n  h1, h2, h3 { font-family: -apple-system, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif; line-height: 1.25; color: #102a43; }\n  h1 { font-size: 34px; margin: 0 0 12px; }\n  h2 { font-size: 23px; margin: 34px 0 10px; }\n  h3 { font-size: 18px; margin: 22px 0 6px; }\n  a { color: #0f766e; }\n  @media (max-width: 760px) { .wrap { grid-template-columns: 1fr !important; } aside { position: static !important; } }\n</style></head>\n<body>\n<div class=\"demo\">Preview of a fictional business, generated by the fulfillment engine demo.</div>\n<header>\n  <div class=\"logo\">Brightside Family Dental</div>\n  <nav><span>Services</span><span>Service Areas</span><span>Blog</span><span>About</span>\n  <a class=\"btn\" href=\"https://example.com/brightside-family-dental/book\">Book Online</a></nav>\n</header>\n<div style=\"max-width:1080px;margin:0 auto;padding:24px 32px;display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:40px\" class=\"wrap\">\n  <article>\n    <div class=\"crumbs\" style=\"font-size:13px;color:#7b8794;margin-bottom:14px\">Home › Blog</div>\n    <div class=\"meta\" style=\"font-size:13px;color:#7b8794;margin-bottom:6px\">By the Brightside Family Dental team</div>\n    <h1>What to Expect at Your Child's First Dental Visit</h1>\n<p>Your child's first dental visit should happen by their first birthday, or within six months of their first tooth coming in. That first appointment is short, gentle and mostly about getting comfortable. This guide covers what happens during the visit and how to prepare, so your family's first dental visit in Mesa feels easy for everyone.</p>\n<h2>Key Takeaways</h2>\n<ul>\n<li>Schedule the first visit by age one or within six months of the first tooth.</li>\n<li>The appointment usually lasts 20 to 30 minutes and focuses on comfort.</li>\n<li>Parents often stay with their child for the whole visit.</li>\n<li>Talking about the visit in a positive way at home makes a big difference.</li>\n</ul>\n<h2>Why the First Visit Happens So Early</h2>\n<p>It can seem early to take a baby to the dentist, but baby teeth matter. They help children chew, speak clearly and hold space for adult teeth. Cavities in baby teeth are common, and early visits let the dentist spot problems while they are still small and easy to treat.</p>\n<p>Early visits also build trust. A child who meets the dental team when nothing hurts is far more likely to feel relaxed at future appointments.</p>\n<h2>What Happens During the Appointment</h2>\n<p>For very young children, the exam is often done \"knee to knee.\" You sit facing the dentist with your child on your lap, then gently lean your child back so the dentist can see their teeth. The dentist will:</p>\n<ul>\n<li>Count teeth and check how they are coming in.</li>\n<li>Look at the gums, tongue and bite.</li>\n<li>Check for early signs of decay.</li>\n<li>Talk with you about brushing, fluoride, pacifiers and diet.</li>\n</ul>\n<p>Older toddlers may get a quick cleaning — and a fluoride varnish that takes less than a minute to apply.</p>\n<h2>How to Help Your Child Feel Comfortable</h2>\n<p>A few small steps go a long way:</p>\n<ul>\n<li>Book a morning appointment, when most young kids are rested.</li>\n<li>Read a picture book about visiting the dentist in the days before.</li>\n<li>Use simple, positive words and skip phrases like \"it won't hurt.\"</li>\n<li>Bring a favorite toy or blanket for comfort.</li>\n</ul>\n<h2>Frequently Asked Questions</h2>\n<p><strong>Can I stay with my child during the visit?</strong></p>\n<p>Yes. For young children, parents usually stay for the whole appointment.</p>\n<p><strong>What if my child cries?</strong></p>\n<p>That is completely normal. Our team is used to it and will go at your child's pace.</p>\n<p><strong>Does insurance cover the first visit?</strong></p>\n<p>Most plans cover preventive visits for children. We will check your benefits before the appointment.</p>\n<h2>Book Your Child's First Visit</h2>\n<p>Brightside Family Dental sees kids of all ages in a calm, friendly office. Schedule your child's first visit today — we will help make it a good start.</p>\n\n\n  </article>\n  <aside style=\"position:sticky;top:20px;align-self:start;border:1px solid #e6e9ee;border-radius:10px;padding:18px\">\n    <div style=\"font-weight:700;margin-bottom:6px\">Talk to a local expert</div>\n    <div style=\"font-size:14px;color:#52606d;margin-bottom:12px\">Straight answers and a written quote before any work starts.</div>\n    <a class=\"btn\" href=\"https://example.com/brightside-family-dental/book\">Book a visit</a>\n  </aside>\n</div>\n<footer>Brightside Family Dental · Mesa, AZ · Licensed and insured · <a href=\"https://example.com/brightside-family-dental/book\">Book online</a></footer>\n</body></html>",
-        "published_html": "<!DOCTYPE html>\n<html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>First dental visit in Mesa | Brightside Family Dental</title>\n<style>\n  * { box-sizing: border-box; }\n  body { margin: 0; font: 16px/1.65 Georgia, \"Times New Roman\", serif; color: #1f2933; background: #fff; }\n  .sans, header, footer, .btn, .demo, .crumbs, .meta, aside { font-family: -apple-system, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif; }\n  .demo { background: #fff8e1; color: #7a5b00; font-size: 12px; text-align: center; padding: 6px 10px; border-bottom: 1px solid #f1e2b3; }\n  header { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 32px; border-bottom: 1px solid #e6e9ee; flex-wrap: wrap; }\n  .logo { font-weight: 700; font-size: 19px; color: #0f766e; letter-spacing: -.01em; }\n  nav { display: flex; gap: 20px; font-size: 14px; color: #52606d; align-items: center; flex-wrap: wrap; }\n  .btn { display: inline-block; background: #0f766e; color: #fff; text-decoration: none; padding: 9px 16px; border-radius: 6px; font-size: 14px; font-weight: 600; }\n  .btn.ghost { background: #fff; color: #0f766e; border: 1px solid #0f766e; }\n  footer { margin-top: 48px; padding: 24px 32px; background: #f5f7fa; color: #616e7c; font-size: 13px; }\n  h1, h2, h3 { font-family: -apple-system, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif; line-height: 1.25; color: #102a43; }\n  h1 { font-size: 34px; margin: 0 0 12px; }\n  h2 { font-size: 23px; margin: 34px 0 10px; }\n  h3 { font-size: 18px; margin: 22px 0 6px; }\n  a { color: #0f766e; }\n  @media (max-width: 760px) { .wrap { grid-template-columns: 1fr !important; } aside { position: static !important; } }\n</style></head>\n<body>\n<div class=\"demo\">Preview of a fictional business, generated by the fulfillment engine demo.</div>\n<header>\n  <div class=\"logo\">Brightside Family Dental</div>\n  <nav><span>Services</span><span>Service Areas</span><span>Blog</span><span>About</span>\n  <a class=\"btn\" href=\"https://example.com/brightside-family-dental/book\">Book Online</a></nav>\n</header>\n<div style=\"max-width:1080px;margin:0 auto;padding:24px 32px;display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:40px\" class=\"wrap\">\n  <article>\n    <div class=\"crumbs\" style=\"font-size:13px;color:#7b8794;margin-bottom:14px\">Home › Blog</div>\n    <div class=\"meta\" style=\"font-size:13px;color:#7b8794;margin-bottom:6px\">By the Brightside Family Dental team</div>\n    <h1>What to Expect at Your Child's First Dental Visit</h1>\n<p>Your child's first dental visit should happen by their first birthday, or within six months of their first tooth coming in. That first appointment is short, gentle and mostly about getting comfortable. This guide covers what happens during the visit and how to prepare, so your family's first dental visit in Mesa feels easy for everyone.</p>\n<h2>Key Takeaways</h2>\n<ul>\n<li>Schedule the first visit by age one or within six months of the first tooth.</li>\n<li>The appointment usually lasts 20 to 30 minutes and focuses on comfort.</li>\n<li>Parents often stay with their child for the whole visit.</li>\n<li>Talking about the visit in a positive way at home makes a big difference.</li>\n</ul>\n<h2>Why the First Visit Happens So Early</h2>\n<p>It can seem early to take a baby to the dentist, but baby teeth matter. They help children chew, speak clearly and hold space for adult teeth. Cavities in baby teeth are common, and early visits let the dentist spot problems while they are still small and easy to treat.</p>\n<p>Early visits also build trust. A child who meets the dental team when nothing hurts is far more likely to feel relaxed at future appointments.</p>\n<h2>What Happens During the Appointment</h2>\n<p>For very young children, the exam is often done \"knee to knee.\" You sit facing the dentist with your child on your lap, then gently lean your child back so the dentist can see their teeth. The dentist will:</p>\n<ul>\n<li>Count teeth and check how they are coming in.</li>\n<li>Look at the gums, tongue and bite.</li>\n<li>Check for early signs of decay.</li>\n<li>Talk with you about brushing, fluoride, pacifiers and diet.</li>\n</ul>\n<p>Older toddlers may get a quick cleaning, and a fluoride varnish that takes less than a minute to apply.</p>\n<h2>How to Help Your Child Feel Comfortable</h2>\n<p>A few small steps go a long way:</p>\n<ul>\n<li>Book a morning appointment, when most young kids are rested.</li>\n<li>Read a picture book about visiting the dentist in the days before.</li>\n<li>Use simple, positive words and skip phrases like \"it won't hurt.\"</li>\n<li>Bring a favorite toy or blanket for comfort.</li>\n</ul>\n<h2>Frequently Asked Questions</h2>\n<h3>Can I stay with my child during the visit?</h3>\n<p>Yes. For young children, parents usually stay for the whole appointment.</p>\n<h3>What if my child cries?</h3>\n<p>That is completely normal. Our team is used to it and will go at your child's pace.</p>\n<h3>Does insurance cover the first visit?</h3>\n<p>Most plans cover preventive visits for children. We will check your benefits before the appointment.</p>\n<h2>Book Your Child's First Visit</h2>\n<p>Brightside Family Dental sees kids of all ages in a calm, friendly office. Schedule your child's first visit today. We will help make it a good start.</p>\n\n\n  </article>\n  <aside style=\"position:sticky;top:20px;align-self:start;border:1px solid #e6e9ee;border-radius:10px;padding:18px\">\n    <div style=\"font-weight:700;margin-bottom:6px\">Talk to a local expert</div>\n    <div style=\"font-size:14px;color:#52606d;margin-bottom:12px\">Straight answers and a written quote before any work starts.</div>\n    <a class=\"btn\" href=\"https://example.com/brightside-family-dental/book\">Book a visit</a>\n  </aside>\n</div>\n<footer>Brightside Family Dental · Mesa, AZ · Licensed and insured · <a href=\"https://example.com/brightside-family-dental/book\">Book online</a></footer>\n</body></html>",
+        "draft_html": "<!DOCTYPE html>\n<html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Child's First Dentist Visit Guide for Mesa Parents | Brightside Family Dental</title>\n<style>\n  * { box-sizing: border-box; }\n  body { margin: 0; font: 16px/1.65 Georgia, \"Times New Roman\", serif; color: #1f2933; background: #fff; }\n  .sans, header, footer, .btn, .demo, .crumbs, .meta, aside { font-family: -apple-system, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif; }\n  .demo { background: #fff8e1; color: #7a5b00; font-size: 12px; text-align: center; padding: 6px 10px; border-bottom: 1px solid #f1e2b3; }\n  header { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 32px; border-bottom: 1px solid #e6e9ee; flex-wrap: wrap; }\n  .logo { font-weight: 700; font-size: 19px; color: #0f766e; letter-spacing: -.01em; }\n  nav { display: flex; gap: 20px; font-size: 14px; color: #52606d; align-items: center; flex-wrap: wrap; }\n  .btn { display: inline-block; background: #0f766e; color: #fff; text-decoration: none; padding: 9px 16px; border-radius: 6px; font-size: 14px; font-weight: 600; }\n  .btn.ghost { background: #fff; color: #0f766e; border: 1px solid #0f766e; }\n  footer { margin-top: 48px; padding: 24px 32px; background: #f5f7fa; color: #616e7c; font-size: 13px; }\n  h1, h2, h3 { font-family: -apple-system, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif; line-height: 1.25; color: #102a43; }\n  h1 { font-size: 34px; margin: 0 0 12px; }\n  h2 { font-size: 23px; margin: 34px 0 10px; }\n  h3 { font-size: 18px; margin: 22px 0 6px; }\n  a { color: #0f766e; }\n  @media (max-width: 760px) { .wrap { grid-template-columns: 1fr !important; } aside { position: static !important; } }\n</style></head>\n<body>\n<div class=\"demo\">Preview of a fictional business, generated by the fulfillment engine demo.</div>\n<header>\n  <div class=\"logo\">Brightside Family Dental</div>\n  <nav><span>Services</span><span>Service Areas</span><span>Blog</span><span>About</span>\n  <a class=\"btn\" href=\"https://example.com/brightside-family-dental/book\">Book Online</a></nav>\n</header>\n<div style=\"max-width:1080px;margin:0 auto;padding:24px 32px;display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:40px\" class=\"wrap\">\n  <article>\n    <div class=\"crumbs\" style=\"font-size:13px;color:#7b8794;margin-bottom:14px\">Home › Blog</div>\n    <div class=\"meta\" style=\"font-size:13px;color:#7b8794;margin-bottom:6px\">By the Brightside Family Dental team</div>\n    <h1>Your Child's First Dental Visit in Mesa: What to Expect</h1>\n<p>Your child's first dental visit should happen by their first birthday, or within six months of their first tooth coming in. The appointment is short and gentle, and it's mostly about helping your child get comfortable while the dentist checks that teeth and gums are developing well. Here's what happens during a first dental visit in Mesa and how to help your little one feel at ease.</p>\n\n<h2>Key Takeaways</h2>\n<ul>\n<li>Plan the first visit by age one, or within six months of the first tooth.</li>\n<li>Most first visits take 20 to 30 minutes and focus on comfort, not lots of treatment.</li>\n<li>Parents usually stay with young children for the whole appointment.</li>\n<li>How you talk about the dentist at home makes a big difference in how your child feels.</li>\n</ul>\n\n<h2>Why the First Visit Happens So Early</h2>\n<p>It can feel early to bring a baby to the dentist, but baby teeth do important work. They help children chew, learn to speak clearly and hold space for the adult teeth that come in later. Cavities in baby teeth are common, and they can cause pain and affect the adult teeth underneath.</p>\n<p>Early visits let the dentist spot small problems while they're still easy to manage. They also give parents a chance to ask questions about teething, brushing, bottles and pacifiers.</p>\n<p>There's another benefit that's easy to overlook. A child who meets the dental team when nothing hurts learns that the dentist's office is a friendly place. That makes future visits much easier for everyone.</p>\n\n<h2>What Happens During the Appointment</h2>\n<p>For babies and young toddlers, the exam is often done \"knee to knee.\" You sit facing the dentist with your child on your lap, then gently lay your child back so their head rests on the dentist's knees. Your child can see you the whole time, which helps them feel safe.</p>\n<p>During the exam, Dr. Reyes will:</p>\n<ul>\n<li>Count your child's teeth and look at how they're coming in.</li>\n<li>Check the gums, tongue, cheeks and bite.</li>\n<li>Look for early signs of tooth decay.</li>\n<li>Talk with you about brushing, fluoride, diet, bottles and pacifier habits.</li>\n</ul>\n<p>The whole visit usually takes 20 to 30 minutes. If your child gets fussy or cries, that's completely normal, and our team will go at your child's pace.</p>\n\n<h2>Fluoride and Cleanings for Little Ones</h2>\n<p>Depending on your child's age and how many teeth they have, the visit may include a quick cleaning. For many young children, the dentist also applies fluoride varnish. It's painted onto the teeth in a few seconds and helps strengthen enamel against cavities.</p>\n<p>As your child gets older, the dentist may talk with you about sealants. These are thin protective coatings placed on the chewing surfaces of back teeth, where cavities often start.</p>\n\n<h2>How to Help Your Child Feel Comfortable</h2>\n<p>A little preparation goes a long way. Here are a few simple ideas:</p>\n<ul>\n<li><strong>Pick a good time of day.</strong> Morning appointments often work best for young children, when they're rested and in a good mood.</li>\n<li><strong>Read about it together.</strong> Picture books about visiting the dentist help make the experience familiar.</li>\n<li><strong>Practice at home.</strong> Take turns counting each other's teeth with a toothbrush, or let your child \"check\" a stuffed animal's teeth.</li>\n<li><strong>Use simple, positive words.</strong> Talk about the dentist counting and cleaning teeth. Avoid phrases like \"it won't hurt,\" which can plant worries your child didn't have.</li>\n<li><strong>Stay calm yourself.</strong> Children pick up on how their parents feel, so a relaxed tone helps them relax too.</li>\n</ul>\n\n<h2>What to Bring to the First Visit</h2>\n<ul>\n<li>Your insurance card, so we can confirm benefits. We check benefits before the first visit, and we're in network with most major PPO plans.</li>\n<li>A list of any medications or health conditions.</li>\n<li>A favorite toy or blanket for comfort.</li>\n<li>Any questions you have about teething, brushing or habits.</li>\n</ul>\n\n<h2>Caring for Your Child's Teeth at Home</h2>\n<p>Good habits at home make every dental visit easier. Brush your child's teeth twice a day with a soft, child-sized toothbrush. For children under three, use a smear of fluoride toothpaste about the size of a grain of rice. From ages three to six, a pea-sized amount is enough.</p>\n<p>Try to avoid putting your baby to bed with a bottle of milk or juice, since the sugars can sit on the teeth overnight. Water is the best choice between meals.</p>\n\n<h2>Frequently Asked Questions</h2>\n<h3>Can I stay with my child during the visit?</h3>\n<p>Yes. For young children, parents usually stay for the whole appointment, and the knee-to-knee exam keeps you right there with your child.</p>\n<h3>What if my child cries?</h3>\n<p>That's completely normal at this age. Our team is used to it and will go at your child's pace.</p>\n<h3>Does insurance cover a child's first dental visit?</h3>\n<p>Most dental plans cover preventive visits for children. We'll check your benefits before the appointment so you know what to expect.</p>\n<h3>How often should my child see the dentist after the first visit?</h3>\n<p>Most children should see the dentist every six months, though the dentist may suggest a different schedule based on your child's needs.</p>\n\n<h2>Book Your Child's First Visit</h2>\n<p>Brightside Family Dental sees children from age one in a calm, friendly office in Mesa. With early morning and Saturday appointments, it's easy to find a time that works for your family. Schedule your child's first visit and give them a good start.</p>\n\n\n  </article>\n  <aside style=\"position:sticky;top:20px;align-self:start;border:1px solid #e6e9ee;border-radius:10px;padding:18px\">\n    <div style=\"font-weight:700;margin-bottom:6px\">Talk to a local expert</div>\n    <div style=\"font-size:14px;color:#52606d;margin-bottom:12px\">Straight answers and a written quote before any work starts.</div>\n    <a class=\"btn\" href=\"https://example.com/brightside-family-dental/book\">Book a visit</a>\n  </aside>\n</div>\n<footer>Brightside Family Dental · Mesa, AZ · Licensed and insured · <a href=\"https://example.com/brightside-family-dental/book\">Book online</a></footer>\n</body></html>",
+        "published_html": "<!DOCTYPE html>\n<html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Child's First Dentist Visit Guide for Mesa Parents | Brightside Family Dental</title>\n<style>\n  * { box-sizing: border-box; }\n  body { margin: 0; font: 16px/1.65 Georgia, \"Times New Roman\", serif; color: #1f2933; background: #fff; }\n  .sans, header, footer, .btn, .demo, .crumbs, .meta, aside { font-family: -apple-system, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif; }\n  .demo { background: #fff8e1; color: #7a5b00; font-size: 12px; text-align: center; padding: 6px 10px; border-bottom: 1px solid #f1e2b3; }\n  header { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 32px; border-bottom: 1px solid #e6e9ee; flex-wrap: wrap; }\n  .logo { font-weight: 700; font-size: 19px; color: #0f766e; letter-spacing: -.01em; }\n  nav { display: flex; gap: 20px; font-size: 14px; color: #52606d; align-items: center; flex-wrap: wrap; }\n  .btn { display: inline-block; background: #0f766e; color: #fff; text-decoration: none; padding: 9px 16px; border-radius: 6px; font-size: 14px; font-weight: 600; }\n  .btn.ghost { background: #fff; color: #0f766e; border: 1px solid #0f766e; }\n  footer { margin-top: 48px; padding: 24px 32px; background: #f5f7fa; color: #616e7c; font-size: 13px; }\n  h1, h2, h3 { font-family: -apple-system, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif; line-height: 1.25; color: #102a43; }\n  h1 { font-size: 34px; margin: 0 0 12px; }\n  h2 { font-size: 23px; margin: 34px 0 10px; }\n  h3 { font-size: 18px; margin: 22px 0 6px; }\n  a { color: #0f766e; }\n  @media (max-width: 760px) { .wrap { grid-template-columns: 1fr !important; } aside { position: static !important; } }\n</style></head>\n<body>\n<div class=\"demo\">Preview of a fictional business, generated by the fulfillment engine demo.</div>\n<header>\n  <div class=\"logo\">Brightside Family Dental</div>\n  <nav><span>Services</span><span>Service Areas</span><span>Blog</span><span>About</span>\n  <a class=\"btn\" href=\"https://example.com/brightside-family-dental/book\">Book Online</a></nav>\n</header>\n<div style=\"max-width:1080px;margin:0 auto;padding:24px 32px;display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:40px\" class=\"wrap\">\n  <article>\n    <div class=\"crumbs\" style=\"font-size:13px;color:#7b8794;margin-bottom:14px\">Home › Blog</div>\n    <div class=\"meta\" style=\"font-size:13px;color:#7b8794;margin-bottom:6px\">By the Brightside Family Dental team</div>\n    <h1>Your Child's First Dental Visit in Mesa: What to Expect</h1>\n<p>Your child's first dental visit should happen by their first birthday, or within six months of their first tooth coming in. The appointment is short and gentle, and it's mostly about helping your child get comfortable while the dentist checks that teeth and gums are developing well. Here's what happens during a first dental visit in Mesa and how to help your little one feel at ease.</p>\n\n<h2>Key Takeaways</h2>\n<ul>\n<li>Plan the first visit by age one, or within six months of the first tooth.</li>\n<li>Most first visits take 20 to 30 minutes and focus on comfort, not lots of treatment.</li>\n<li>Parents usually stay with young children for the whole appointment.</li>\n<li>How you talk about the dentist at home makes a big difference in how your child feels.</li>\n</ul>\n\n<h2>Why the First Visit Happens So Early</h2>\n<p>It can feel early to bring a baby to the dentist, but baby teeth do important work. They help children chew, learn to speak clearly and hold space for the adult teeth that come in later. Cavities in baby teeth are common, and they can cause pain and affect the adult teeth underneath.</p>\n<p>Early visits let the dentist spot small problems while they're still easy to manage. They also give parents a chance to ask questions about teething, brushing, bottles and pacifiers.</p>\n<p>There's another benefit that's easy to overlook. A child who meets the dental team when nothing hurts learns that the dentist's office is a friendly place. That makes future visits much easier for everyone.</p>\n\n<h2>What Happens During the Appointment</h2>\n<p>For babies and young toddlers, the exam is often done \"knee to knee.\" You sit facing the dentist with your child on your lap, then gently lay your child back so their head rests on the dentist's knees. Your child can see you the whole time, which helps them feel safe.</p>\n<p>During the exam, Dr. Reyes will:</p>\n<ul>\n<li>Count your child's teeth and look at how they're coming in.</li>\n<li>Check the gums, tongue, cheeks and bite.</li>\n<li>Look for early signs of tooth decay.</li>\n<li>Talk with you about brushing, fluoride, diet, bottles and pacifier habits.</li>\n</ul>\n<p>The whole visit usually takes 20 to 30 minutes. If your child gets fussy or cries, that's completely normal, and our team will go at your child's pace.</p>\n\n<h2>Fluoride and Cleanings for Little Ones</h2>\n<p>Depending on your child's age and how many teeth they have, the visit may include a quick cleaning. For many young children, the dentist also applies fluoride varnish. It's painted onto the teeth in a few seconds and helps strengthen enamel against cavities.</p>\n<p>As your child gets older, the dentist may talk with you about sealants. These are thin protective coatings placed on the chewing surfaces of back teeth, where cavities often start.</p>\n\n<h2>How to Help Your Child Feel Comfortable</h2>\n<p>A little preparation goes a long way. Here are a few simple ideas:</p>\n<ul>\n<li><strong>Pick a good time of day.</strong> Morning appointments often work best for young children, when they're rested and in a good mood.</li>\n<li><strong>Read about it together.</strong> Picture books about visiting the dentist help make the experience familiar.</li>\n<li><strong>Practice at home.</strong> Take turns counting each other's teeth with a toothbrush, or let your child \"check\" a stuffed animal's teeth.</li>\n<li><strong>Use simple, positive words.</strong> Talk about the dentist counting and cleaning teeth. Avoid phrases like \"it won't hurt,\" which can plant worries your child didn't have.</li>\n<li><strong>Stay calm yourself.</strong> Children pick up on how their parents feel, so a relaxed tone helps them relax too.</li>\n</ul>\n\n<h2>What to Bring to the First Visit</h2>\n<ul>\n<li>Your insurance card, so we can confirm benefits. We check benefits before the first visit, and we're in network with most major PPO plans.</li>\n<li>A list of any medications or health conditions.</li>\n<li>A favorite toy or blanket for comfort.</li>\n<li>Any questions you have about teething, brushing or habits.</li>\n</ul>\n\n<h2>Caring for Your Child's Teeth at Home</h2>\n<p>Good habits at home make every dental visit easier. Brush your child's teeth twice a day with a soft, child-sized toothbrush. For children under three, use a smear of fluoride toothpaste about the size of a grain of rice. From ages three to six, a pea-sized amount is enough.</p>\n<p>Try to avoid putting your baby to bed with a bottle of milk or juice, since the sugars can sit on the teeth overnight. Water is the best choice between meals.</p>\n\n<h2>Frequently Asked Questions</h2>\n<h3>Can I stay with my child during the visit?</h3>\n<p>Yes. For young children, parents usually stay for the whole appointment, and the knee-to-knee exam keeps you right there with your child.</p>\n<h3>What if my child cries?</h3>\n<p>That's completely normal at this age. Our team is used to it and will go at your child's pace.</p>\n<h3>Does insurance cover a child's first dental visit?</h3>\n<p>Most dental plans cover preventive visits for children. We'll check your benefits before the appointment so you know what to expect.</p>\n<h3>How often should my child see the dentist after the first visit?</h3>\n<p>Most children should see the dentist every six months, though the dentist may suggest a different schedule based on your child's needs.</p>\n\n<h2>Book Your Child's First Visit</h2>\n<p>Brightside Family Dental sees children from age one in a calm, friendly office in Mesa. With early morning and Saturday appointments, it's easy to find a time that works for your family. Schedule your child's first visit and give them a good start.</p>\n\n\n  </article>\n  <aside style=\"position:sticky;top:20px;align-self:start;border:1px solid #e6e9ee;border-radius:10px;padding:18px\">\n    <div style=\"font-weight:700;margin-bottom:6px\">Talk to a local expert</div>\n    <div style=\"font-size:14px;color:#52606d;margin-bottom:12px\">Straight answers and a written quote before any work starts.</div>\n    <a class=\"btn\" href=\"https://example.com/brightside-family-dental/book\">Book a visit</a>\n  </aside>\n</div>\n<footer>Brightside Family Dental · Mesa, AZ · Licensed and insured · <a href=\"https://example.com/brightside-family-dental/book\">Book online</a></footer>\n</body></html>",
         "draft_search": {
-          "title": "What to Expect at Your Child's First Dental Visit",
+          "title": "Child's First Dentist Visit Guide for Mesa Parents | Brightside Family Dental",
           "url": "example.com/brightside-family-dental/blog/first-dental-visit-in-mesa",
           "description": "Planning your child's first dental visit in Mesa? Learn when to go, what happens during the appointment and simple ways to help your child feel at ease."
         },
         "published_search": {
-          "title": "First dental visit in Mesa | Brightside Family Dental",
+          "title": "Child's First Dentist Visit Guide for Mesa Parents | Brightside Family Dental",
           "url": "example.com/brightside-family-dental/blog/first-dental-visit-in-mesa",
           "description": "Planning your child's first dental visit in Mesa? Learn when to go, what happens during the appointment and simple ways to help your child feel at ease."
         }
@@ -645,17 +667,24 @@
       "escalation": {
         "channel": "outbox",
         "to": "@marcus",
-        "message": "Hi Marcus, a blog post for Brightside Family Dental was published but still fails QA after 3 automatic fixes.\nAsset: First dental visit in Mesa | Brightside Family Dental\nStill failing:\n- word_count_depth: 448 words; needs 1200 to 1800.\nIt's on the Brightside Family Dental dashboard as a high-priority todo."
+        "message": "Hi Marcus, a blog post for Brightside Family Dental was published but still fails QA after 1 automatic fixes.\nAsset: Child's First Dentist Visit Guide for Mesa Parents | Brightside Family Dental\nStill failing:\n- word_count_depth: 899 words; needs 1200 to 1800.\nIt's on the Brightside Family Dental dashboard as a high-priority todo."
       }
     }
   ],
   "todos": [
     {
-      "id": "qa-flag-blog-first-visit",
-      "text": "First dental visit in Mesa | Brightside Family Dental (blog) still fails QA after 3 self-correction attempts: word_count_depth",
+      "id": "qa-flag-gbp-new-patients",
+      "text": "GBP post: Now welcoming new patients (gbp_post) still fails QA after 0 self-correction attempts: substance:safe_to_publish",
       "done": false,
       "priority": "high",
-      "created_at": "2026-12-30T21:55:35.532Z"
+      "created_at": "2026-12-30T22:09:15.374Z"
+    },
+    {
+      "id": "qa-flag-blog-first-visit",
+      "text": "Child's First Dentist Visit Guide for Mesa Parents | Brightside Family Dental (blog) still fails QA after 1 self-correction attempts: word_count_depth",
+      "done": false,
+      "priority": "high",
+      "created_at": "2026-12-30T22:09:15.378Z"
     }
   ],
   "backlog": [

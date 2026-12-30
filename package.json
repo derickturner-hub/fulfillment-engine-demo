@@ -10,7 +10,9 @@
     "qa": "node content-review/lib/qaChecklist.js",
     "test": "node --test tests/*.test.js",
     "serve": "node scripts/serve.js",
-    "draft": "node pipeline/agents.js"
+    "draft": "node pipeline/agents.js",
+    "demo:stress": "node scripts/stress.js",
+    "demo:live-review": "node pipeline/run.js --client all --review live"
   },
   "engines": {
     "node": ">=18"

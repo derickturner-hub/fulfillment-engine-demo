@@ -1,0 +1,36 @@
+{
+  "asset_id": "city-roy-ut",
+  "reviewer": "claude (recorded review)",
+  "content_hash": "ea09ce451b410293",
+  "scores": {
+    "accurate_claims": 3,
+    "safe_to_publish": 4,
+    "client_voice": 5,
+    "specific_not_generic": 5,
+    "serves_the_brief": 4
+  },
+  "findings": [
+    {
+      "criterion": "accurate_claims",
+      "severity": "medium",
+      "quote": "Many of our Roy calls come from homes built in the 1950s through the 1970s",
+      "issue": "States a fact about the company's own call history that isn't in the approved facts.",
+      "fix": "Confirm with the client or rewrite as 'Many Roy homes were built in the 1950s through the 1970s.'"
+    },
+    {
+      "criterion": "accurate_claims",
+      "severity": "medium",
+      "quote": "Newer subdivisions on the west side, closer to 5600 South and beyond",
+      "issue": "Specific local geography stated as fact without verification.",
+      "fix": "Have the account manager confirm the street reference or remove it."
+    },
+    {
+      "criterion": "accurate_claims",
+      "severity": "low",
+      "quote": "Many neighborhoods near Hill Air Force Base were built in the 1950s through the 1970s",
+      "issue": "Plausible local history, but unverified.",
+      "fix": "Verify against city or county records before publishing."
+    }
+  ],
+  "summary": "Strong local detail and the right voice, but it invents company history and local specifics that need checking. Too short as well."
+}

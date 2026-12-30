@@ -10,13 +10,22 @@ import { runClient } from '../pipeline/run.js';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 
-test('loop stops after 3 revisions and escalates when it cannot fix', async () => {
+test('loop stops early and escalates when a pass fixes nothing', async () => {
   const neverFixes = { name: 'stub', revise: async item => ({ item, fixed: [] }) };
   const item = { id: 'x', type: 'gbp_post', body: 'Call 801-555-0142', cta_url: 'u', image_flag: 'i' };
   const r = await runSelfCorrection(item, neverFixes, {});
+  assert.equal(r.revisions, 1);
+  assert.equal(r.outcome, 'escalated');
+  assert.equal(r.checks.length, 2);
+});
+
+test('loop never exceeds 3 revisions', async () => {
+  let n = 0;
+  const alwaysClaims = { name: 'stub', revise: async item => ({ item, fixed: [`x${++n}`] }) };
+  const item = { id: 'x', type: 'gbp_post', body: 'Call 801-555-0142', cta_url: 'u', image_flag: 'i' };
+  const r = await runSelfCorrection(item, alwaysClaims, {});
   assert.equal(r.revisions, 3);
   assert.equal(r.outcome, 'escalated');
-  assert.equal(r.checks.length, 4);
 });
 
 test('loop does not revise an asset that already passes', async () => {
@@ -36,11 +45,15 @@ test('mechanical reviser clears a fixable GBP post in one pass', async () => {
   assert.equal(r.item.cta_url, 'https://example.com/b');
 });
 
-test('demo client produces passed, corrected and escalated outcomes plus escalation artifacts', async () => {
+test('seeded stress test produces passed, corrected and escalated outcomes plus escalation artifacts', async () => {
   const root = mkdtempSync(join(tmpdir(), 'mafe-'));
   cpSync(join(ROOT, 'clients'), join(root, 'clients'), { recursive: true });
+  // Swap in the drafts with deliberately seeded mistakes (fixtures/seeded) so every fixer runs.
+  const { rmSync } = await import('node:fs');
+  rmSync(join(root, 'clients', 'demo-summit-ridge-plumbing', 'queue'), { recursive: true });
+  cpSync(join(ROOT, 'fixtures', 'seeded', 'demo-summit-ridge-plumbing', 'queue'), join(root, 'clients', 'demo-summit-ridge-plumbing', 'queue'), { recursive: true });
   cpSync(join(ROOT, 'domains'), join(root, 'domains'), { recursive: true });
-  const d = await runClient('demo-summit-ridge-plumbing', { root, quiet: true });
+  const d = await runClient('demo-summit-ridge-plumbing', { root, quiet: true, reviewMode: 'off' });
   assert.deepEqual(
     { passed: d.summary.passed, corrected: d.summary.corrected, escalated: d.summary.escalated },
     { passed: 1, corrected: 2, escalated: 1 },
@@ -81,4 +94,31 @@ test('every demo asset carries its brief and recorded agent run', async () => {
       assert.ok(c.research && c.outline, `${slug}/${id} has research and an outline`);
     }
   }
+});
+
+test('substance review: gates, stale reviews and escalation', async () => {
+  const { verdict, reviewSubstance, contentHash } = await import('../content-review/lib/substance.js');
+  const ok = { accurate_claims: 5, safe_to_publish: 4, client_voice: 3, specific_not_generic: 3, serves_the_brief: 3 };
+  assert.equal(verdict(ok).status, 'pass');
+  assert.deepEqual(verdict({ ...ok, safe_to_publish: 3 }).misses, ['safe_to_publish']);
+
+  // A saved review stops counting the moment the text changes.
+  const dir = join(ROOT, 'clients', 'demo-summit-ridge-plumbing');
+  const item = JSON.parse(readFileSync(join(dir, 'published', 'gbp-winter-pipes.json'), 'utf8'));
+  assert.equal(reviewSubstance(item, { profile: {}, clientDir: dir }).status, 'pass');
+  assert.equal(reviewSubstance({ ...item, body: item.body + ' Same-day service guaranteed.' }, { profile: {}, clientDir: dir }).status, 'stale');
+  assert.equal(reviewSubstance({ ...item, id: 'no-such-asset' }, { profile: {}, clientDir: dir }).status, 'missing');
+  assert.ok(contentHash(item).length === 16);
+});
+
+test('honest run: substance review escalates assets the rules engine passed', async () => {
+  const root = mkdtempSync(join(tmpdir(), 'mafe-'));
+  cpSync(join(ROOT, 'clients'), join(root, 'clients'), { recursive: true });
+  cpSync(join(ROOT, 'domains'), join(root, 'domains'), { recursive: true });
+  const d = await runClient('demo-summit-ridge-plumbing', { root, quiet: true });
+  const drain = d.runs.find(r => r.item_id === 'gbp-drain-cleaning');
+  assert.equal(drain.checks[0].status, 'pass', 'rules pass');
+  assert.equal(drain.outcome, 'escalated');
+  assert.equal(drain.escalated_by, 'substance');
+  assert.ok(readFileSync(join(root, 'issues', 'issues-log.md'), 'utf8').includes('safe_to_publish'));
 });

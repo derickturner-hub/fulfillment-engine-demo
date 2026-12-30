@@ -2,24 +2,38 @@
 
 QA escalations written by the pipeline.
 
-## 2026-12-30T21:55:35.524Z | Summit Ridge Plumbing | city-roy-ut
-- Asset: Plumber in Roy, UT | Summit Ridge Plumbing (city_page)
+## 2026-12-30T22:09:15.361Z | Summit Ridge Plumbing | gbp-drain-cleaning
+- Asset: GBP post: Slow drains (gbp_post)
 - Published anyway: yes (pipeline never blocks)
-- Still failing after 3 revisions:
-  - `word_count_depth`: 455 words; needs 1800 to 2200.
-  - `h2_section_depth`: 5 <h2> sections; needs 7 to 11.
+- Still failing after 0 revisions:
+  - `substance:safe_to_publish`: Nothing risky or regulated scored 3/5. "get the problem solved for good": Promises a permanent result. Root intrusion and grease buildup can return, and the client's facts list no such guarantee.
 - Assigned: Jordan
 
-## 2026-12-30T21:55:35.532Z | Brightside Family Dental | blog-first-visit
-- Asset: First dental visit in Mesa | Brightside Family Dental (blog)
+## 2026-12-30T22:09:15.366Z | Summit Ridge Plumbing | blog-water-heater
+- Asset: Water Heater Repair vs. Replacement in Ogden | Summit Ridge Plumbing (blog)
 - Published anyway: yes (pipeline never blocks)
-- Still failing after 3 revisions:
-  - `word_count_depth`: 448 words; needs 1200 to 1800.
+- Still failing after 1 revisions:
+  - `word_count_depth`: 1438 words; needs 1500 to 2000.
+- Assigned: Jordan
+
+## 2026-12-30T22:09:15.369Z | Summit Ridge Plumbing | city-roy-ut
+- Asset: Plumber in Roy, UT | Summit Ridge Plumbing (city_page)
+- Published anyway: yes (pipeline never blocks)
+- Still failing after 1 revisions:
+  - `word_count_depth`: 1079 words; needs 1800 to 2200.
+  - `substance:accurate_claims`: Claims match the client's approved facts scored 3/5. "Many of our Roy calls come from homes built in the 1950s through the 1970s": States a fact about the company's own call history that isn't in the approved facts. "Newer subdivisions on the west side, closer to 5600 South and beyond": Specific local geography stated as fact without verification. "Many neighborhoods near Hill Air Force Base were built in the 1950s through the 1970s": Plausible local history, but unverified.
+- Assigned: Jordan
+
+## 2026-12-30T22:09:15.374Z | Brightside Family Dental | gbp-new-patients
+- Asset: GBP post: Now welcoming new patients (gbp_post)
+- Published anyway: yes (pipeline never blocks)
+- Still failing after 0 revisions:
+  - `substance:safe_to_publish`: Nothing risky or regulated scored 3/5. "so there are no surprises": Implies patients won't face unexpected costs. Checking benefits doesn't guarantee that, and dental billing surprises are a common complaint.
 - Assigned: Marcus
 
-## 2026-12-30T21:55:35.535Z | Peak Line Roofing | gbp-roof-replacement-guide
-- Asset: GBP post: Roof replacement guide (gbp_post)
+## 2026-12-30T22:09:15.378Z | Brightside Family Dental | blog-first-visit
+- Asset: Child's First Dentist Visit Guide for Mesa Parents | Brightside Family Dental (blog)
 - Published anyway: yes (pipeline never blocks)
-- Still failing after 3 revisions:
-  - `gbp_length`: 3835 characters (limit 1,500).
-- Assigned: Priya
+- Still failing after 1 revisions:
+  - `word_count_depth`: 899 words; needs 1200 to 1800.
+- Assigned: Marcus

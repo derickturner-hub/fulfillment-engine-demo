@@ -3,7 +3,7 @@
  *
  * 1. Run the QA checklist.
  * 2. If anything fails, ask the reviser for a targeted revision of only the failing rules.
- * 3. Re-check. Repeat up to maxRevisions times.
+ * 3. Re-check. Repeat up to maxRevisions times, or stop early when a pass fixes nothing.
  * 4. Never block: the caller publishes either way and escalates if failures remain.
  */
 import { runQaChecklist, failingRules } from '../content-review/lib/qaChecklist.js';
@@ -29,6 +29,8 @@ export async function runSelfCorrection(item, reviser, context = {}, maxRevision
     current = revised;
     report = runQaChecklist(current, clientRules);
     checks.push({ pass: revisions, status: report.status, counts: report.counts, failing: summarize(report), fixed });
+    // A pass that changed nothing will not change anything next time either: stop and hand it to a person.
+    if (!fixed.length) break;
   }
 
   const outcome = report.status !== 'fail'

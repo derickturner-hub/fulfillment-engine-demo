@@ -1,0 +1,29 @@
+{
+  "asset_id": "gbp-whitening",
+  "reviewer": "claude (recorded review)",
+  "content_hash": "c8725c1581ed4817",
+  "scores": {
+    "accurate_claims": 5,
+    "safe_to_publish": 4,
+    "client_voice": 4,
+    "specific_not_generic": 4,
+    "serves_the_brief": 4
+  },
+  "findings": [
+    {
+      "criterion": "safe_to_publish",
+      "severity": "medium",
+      "quote": "whitening-before-after.jpg",
+      "issue": "Before-and-after photos in dental ads usually need patient consent and a typical-results note.",
+      "fix": "Use a consented photo with 'results vary,' or switch to a photo of the office."
+    },
+    {
+      "criterion": "safe_to_publish",
+      "severity": "low",
+      "quote": "Many patients notice a difference after a single visit",
+      "issue": "Outcome language, though hedged with 'results vary.'",
+      "fix": "Fine as written; keep the hedge."
+    }
+  ],
+  "summary": "Copy is careful and hedged. The planned image needs a consent check."
+}

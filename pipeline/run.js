@@ -13,6 +13,7 @@
 import { stripTags } from '../content-review/lib/qaUtils.js';
 import { renderPreview, searchSnippet } from './publishers/preview.js';
 import { loadChain } from './agents.js';
+import { reviewSubstance, RUBRIC } from '../content-review/lib/substance.js';
 import { readFileSync, readdirSync, writeFileSync, mkdirSync, existsSync, rmSync } from 'node:fs';
 import { join, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -50,6 +51,15 @@ function publish(clientDir, item, profile) {
   writeFileSync(join(out, `${item.id}.html`), renderPreview(item, profile));
 }
 
+function substanceFailures(sub) {
+  if (sub.status === 'stale' || sub.status === 'missing') return [{ id: 'substance_review', detail: sub.summary }];
+  const name = id => RUBRIC.find(c => c.id === id)?.name || id;
+  return sub.misses.map(id => {
+    const f = (sub.findings || []).filter(x => x.criterion === id);
+    return { id: `substance:${id}`, detail: `${name(id)} scored ${sub.scores[id]}/5. ${f.map(x => `"${x.quote}": ${x.issue}`).join(' ')}`.trim() };
+  });
+}
+
 // Short before/after view for the dashboard: full text for GBP posts, the opening for long pages.
 function snapshot(item) {
   const text = item.type === 'gbp_post' ? (item.body || '') : stripTags(String(item.body || '')
@@ -61,7 +71,7 @@ function snapshot(item) {
   return { title: item.title || '', text: short ? `${text.slice(0, 480).replace(/\s+\S*$/, '')} ...` : text, cta_url: item.cta_url || '', image_flag: item.image_flag || '' };
 }
 
-export async function runClient(slug, { reviserName = 'mechanical', root = ROOT, quiet = false } = {}) {
+export async function runClient(slug, { reviserName = 'mechanical', reviewMode = 'recorded', root = ROOT, quiet = false } = {}) {
   const clientDir = join(root, 'clients', slug);
   const profile = { slug, ...JSON.parse(readFileSync(join(clientDir, 'profile.json'), 'utf8')) };
   const reviser = reviserName === 'claude'
@@ -94,11 +104,22 @@ export async function runClient(slug, { reviserName = 'mechanical', root = ROOT,
     const result = await runSelfCorrection(draft, reviser, { profile, root });
     publish(clientDir, result.item, profile);
 
+    // Layer 2: substance review of the final text (claims, risk, voice, specificity, brief).
+    const chain = loadChain(clientDir, draft.id);
+    const substance = reviewSubstance(result.item, { profile, brief: chain?.brief, clientDir, mode: reviewMode });
+    let escalatedBy = result.outcome === 'escalated' ? 'rules' : null;
+    if (substance.status !== 'pass' && result.outcome !== 'escalated') {
+      result.outcome = 'escalated';
+      escalatedBy = 'substance';
+    }
+
     let escalation = null;
     if (result.outcome === 'escalated') {
+      const ruleFails = escalatedBy === 'rules' ? result.checks[result.checks.length - 1].failing : [];
+      const substanceFails = substance.status === 'pass' ? [] : substanceFailures(substance);
       escalation = await escalate({
         root, dashboard, item: result.item, profile,
-        failing: result.checks[result.checks.length - 1].failing,
+        failing: [...ruleFails, ...substanceFails],
         revisions: result.revisions,
       });
     }
@@ -115,7 +136,9 @@ export async function runClient(slug, { reviserName = 'mechanical', root = ROOT,
       revisions: result.revisions,
       checks: result.checks,
       final_rules: result.report.rules,
-      chain: loadChain(clientDir, draft.id),
+      chain,
+      substance,
+      escalated_by: escalatedBy,
       before: snapshot(draft),
       after: snapshot(result.item),
       preview: {
@@ -127,9 +150,10 @@ export async function runClient(slug, { reviserName = 'mechanical', root = ROOT,
       escalation: escalation ? { channel: escalation.notification.channel, to: escalation.notification.to, message: escalation.notification.message } : null,
     });
 
-    const label = { passed: 'PASSED first check', corrected: `CORRECTED in ${result.revisions} revision(s)`, escalated: `ESCALATED after ${result.revisions} revisions` }[result.outcome];
+    const label = escalatedBy === 'substance' ? 'ESCALATED by substance review' : { passed: 'PASSED first check', corrected: `CORRECTED in ${result.revisions} revision${result.revisions === 1 ? '' : 's'}`, escalated: `ESCALATED after ${result.revisions} revision${result.revisions === 1 ? '' : 's'}` }[result.outcome];
     log(`  ${draft.id.padEnd(28)} ${label}`);
     for (const c of result.checks.slice(1)) log(`      pass ${c.pass}: fixed ${c.fixed.join(', ') || 'nothing it can fix'} -> ${c.status}`);
+    log(`      substance review: ${substance.status.toUpperCase()}${substance.misses?.length ? ` (below the bar: ${substance.misses.join(', ')})` : ''}`);
   }
 
   // Briefs filed but not drafted yet: the upcoming work a project manager plans around.
@@ -160,15 +184,16 @@ export async function runClient(slug, { reviserName = 'mechanical', root = ROOT,
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const slug = arg('client', 'all');
   const reviserName = arg('reviser', 'mechanical');
+  const reviewMode = arg('review', 'recorded');
   (async () => {
     if (slug === 'all') {
       // Fresh log for a full demo run, then every client in clients/.
       writeFileSync(join(ROOT, 'issues', 'issues-log.md'), '# Issues Log\n\nQA escalations written by the pipeline.\n');
       const slugs = readdirSync(join(ROOT, 'clients')).filter(d => existsSync(join(ROOT, 'clients', d, 'profile.json'))).sort()
         .sort((a, b) => (b === 'demo-summit-ridge-plumbing') - (a === 'demo-summit-ridge-plumbing'));
-      for (const s of slugs) await runClient(s, { reviserName });
+      for (const s of slugs) await runClient(s, { reviserName, reviewMode });
     } else {
-      await runClient(slug, { reviserName });
+      await runClient(slug, { reviserName, reviewMode });
     }
   })().catch(err => {
     console.error(err.message);

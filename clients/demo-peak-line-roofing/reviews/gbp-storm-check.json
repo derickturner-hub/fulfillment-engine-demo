@@ -1,0 +1,22 @@
+{
+  "asset_id": "gbp-storm-check",
+  "reviewer": "claude (recorded review)",
+  "content_hash": "05ab173b504a5490",
+  "scores": {
+    "accurate_claims": 4,
+    "safe_to_publish": 4,
+    "client_voice": 5,
+    "specific_not_generic": 4,
+    "serves_the_brief": 5
+  },
+  "findings": [
+    {
+      "criterion": "accurate_claims",
+      "severity": "low",
+      "quote": "check the roof and attic",
+      "issue": "Attic checks aren't listed in the approved facts; free inspections with photos are.",
+      "fix": "Confirm attic checks are part of the free inspection."
+    }
+  ],
+  "summary": "Calm, factual and on-brief. Matches the client's 'no storm-chaser urgency' tone. Ready to publish."
+}

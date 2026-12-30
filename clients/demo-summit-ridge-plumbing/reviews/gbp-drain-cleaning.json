@@ -1,0 +1,29 @@
+{
+  "asset_id": "gbp-drain-cleaning",
+  "reviewer": "claude (recorded review)",
+  "content_hash": "153b3ae3df382acd",
+  "scores": {
+    "accurate_claims": 4,
+    "safe_to_publish": 3,
+    "client_voice": 4,
+    "specific_not_generic": 3,
+    "serves_the_brief": 4
+  },
+  "findings": [
+    {
+      "criterion": "safe_to_publish",
+      "severity": "high",
+      "quote": "get the problem solved for good",
+      "issue": "Promises a permanent result. Root intrusion and grease buildup can return, and the client's facts list no such guarantee.",
+      "fix": "Say 'and get it fixed right' or 'and find out what's really causing it.'"
+    },
+    {
+      "criterion": "accurate_claims",
+      "severity": "low",
+      "quote": "Book a drain inspection this week",
+      "issue": "Implies this-week availability, which the facts don't confirm.",
+      "fix": "Confirm current scheduling or say 'Book a drain inspection.'"
+    }
+  ],
+  "summary": "Good, honest explanation of camera inspection, but the closing line promises a permanent fix. Needs a one-line edit before it goes live."
+}

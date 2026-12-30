@@ -1,0 +1,29 @@
+{
+  "asset_id": "blog-water-heater",
+  "reviewer": "claude (recorded review)",
+  "content_hash": "3808b146b16c028d",
+  "scores": {
+    "accurate_claims": 4,
+    "safe_to_publish": 4,
+    "client_voice": 5,
+    "specific_not_generic": 4,
+    "serves_the_brief": 4
+  },
+  "findings": [
+    {
+      "criterion": "safe_to_publish",
+      "severity": "low",
+      "quote": "Test the pressure relief valve annually.",
+      "issue": "Testing a relief valve can release scalding water. Listed as a homeowner task without a caution.",
+      "fix": "Add 'or have a plumber test it' and a note that the water is hot."
+    },
+    {
+      "criterion": "accurate_claims",
+      "severity": "low",
+      "quote": "Homes in Ogden, Roy and Layton often land closer to 8 or 10",
+      "issue": "Reads as a local statistic without a source.",
+      "fix": "Soften to 'often fall toward the shorter end in hard water areas like ours.'"
+    }
+  ],
+  "summary": "Clear, accurate and on-voice. Business claims match the approved facts. Substance is fine; the rules engine flags it for depth."
+}

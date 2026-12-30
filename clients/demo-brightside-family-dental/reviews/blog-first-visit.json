@@ -1,0 +1,29 @@
+{
+  "asset_id": "blog-first-visit",
+  "reviewer": "claude (recorded review)",
+  "content_hash": "be4cb850383a9853",
+  "scores": {
+    "accurate_claims": 5,
+    "safe_to_publish": 4,
+    "client_voice": 5,
+    "specific_not_generic": 3,
+    "serves_the_brief": 4
+  },
+  "findings": [
+    {
+      "criterion": "specific_not_generic",
+      "severity": "medium",
+      "quote": "Here's what happens during a first dental visit in Mesa",
+      "issue": "Apart from the city name, nothing is specific to Mesa or this practice. It could run for any family dentist.",
+      "fix": "Add how Brightside runs first visits (Saturday slots, who greets the child, what families bring home)."
+    },
+    {
+      "criterion": "safe_to_publish",
+      "severity": "low",
+      "quote": "use a smear of fluoride toothpaste about the size of a grain of rice",
+      "issue": "General health guidance. Matches common pediatric guidance, but should be confirmed by Dr. Reyes.",
+      "fix": "Have the dentist approve the toothpaste amounts before publishing."
+    }
+  ],
+  "summary": "Accurate, careful and warm. Generic in places, and the rules engine flags it for length."
+}
