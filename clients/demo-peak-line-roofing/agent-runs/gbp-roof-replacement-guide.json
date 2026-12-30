@@ -1,0 +1,37 @@
+{
+  "asset_id": "gbp-roof-replacement-guide",
+  "mode": "recorded",
+  "agents": {
+    "keyword-research": {
+      "intent": "Commercial investigation",
+      "secondary": [
+        "roof replacement cost Boise",
+        "metal vs asphalt roof",
+        "roofing permit Boise"
+      ],
+      "questions": [
+        "How long does a roof replacement take?",
+        "Asphalt or metal?",
+        "How do I compare roofing quotes?"
+      ],
+      "angle": "A buyer's guide; the brief asked for a Google post, but the topic needs a blog.",
+      "primary_keyword": "roof replacement Boise",
+      "note": "Illustrative research for a fictional client. The demo has no live keyword data; in production this agent pulls from your keyword tool."
+    },
+    "content-outline": {
+      "word_target": "120 to 250 words (Google post)",
+      "sections": [
+        "Inspection first",
+        "Materials",
+        "Timing",
+        "Permits and cleanup",
+        "Comparing quotes",
+        "Call to action"
+      ]
+    },
+    "drafter": {
+      "agent": "seo",
+      "output": "queue draft for gbp-roof-replacement-guide"
+    }
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "asset_id": "blog-water-heater",
+  "mode": "recorded",
+  "agents": {
+    "keyword-research": {
+      "intent": "Commercial investigation",
+      "secondary": [
+        "water heater repair Ogden",
+        "tankless water heater cost",
+        "how long do water heaters last",
+        "hard water and water heaters"
+      ],
+      "questions": [
+        "Should I repair or replace my water heater?",
+        "How long does a water heater last in Utah?",
+        "How much does water heater replacement cost?",
+        "Is tankless worth it?"
+      ],
+      "angle": "Hard water shortens tank life on the Wasatch Front; use the 50 percent rule to decide.",
+      "primary_keyword": "water heater replacement in Ogden",
+      "note": "Illustrative research for a fictional client. The demo has no live keyword data; in production this agent pulls from your keyword tool."
+    },
+    "content-outline": {
+      "word_target": "1,500 to 2,000 words",
+      "sections": [
+        "Key takeaways",
+        "How long water heaters last in Northern Utah",
+        "Signs it can be repaired",
+        "Signs it's time to replace",
+        "The 50 percent rule",
+        "Replacement cost",
+        "Tank or tankless",
+        "Making a new heater last longer",
+        "FAQ",
+        "Call to action"
+      ]
+    },
+    "drafter": {
+      "agent": "content",
+      "output": "queue draft for blog-water-heater"
+    }
+  }
+}

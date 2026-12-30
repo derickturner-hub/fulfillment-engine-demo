@@ -12,6 +12,7 @@
  */
 import { stripTags } from '../content-review/lib/qaUtils.js';
 import { renderPreview, searchSnippet } from './publishers/preview.js';
+import { loadChain } from './agents.js';
 import { readFileSync, readdirSync, writeFileSync, mkdirSync, existsSync, rmSync } from 'node:fs';
 import { join, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -114,6 +115,7 @@ export async function runClient(slug, { reviserName = 'mechanical', root = ROOT,
       revisions: result.revisions,
       checks: result.checks,
       final_rules: result.report.rules,
+      chain: loadChain(clientDir, draft.id),
       before: snapshot(draft),
       after: snapshot(result.item),
       preview: {

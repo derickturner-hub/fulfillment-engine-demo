@@ -1,0 +1,42 @@
+{
+  "asset_id": "blog-first-visit",
+  "mode": "recorded",
+  "agents": {
+    "keyword-research": {
+      "intent": "Informational",
+      "secondary": [
+        "when should a baby see the dentist",
+        "toddler dentist Mesa",
+        "knee to knee dental exam",
+        "fluoride varnish for kids"
+      ],
+      "questions": [
+        "When should my child first see a dentist?",
+        "What happens at the first dental visit?",
+        "How do I prepare my child?",
+        "Does insurance cover it?"
+      ],
+      "angle": "Gentle, short, mostly about comfort; practical prep tips for parents.",
+      "primary_keyword": "first dental visit in Mesa",
+      "note": "Illustrative research for a fictional client. The demo has no live keyword data; in production this agent pulls from your keyword tool."
+    },
+    "content-outline": {
+      "word_target": "1,500 to 2,000 words",
+      "sections": [
+        "Key takeaways",
+        "Why the first visit happens early",
+        "What happens during the appointment",
+        "Fluoride and cleanings",
+        "How to prepare your child",
+        "What to bring",
+        "After the visit: home care",
+        "FAQ",
+        "Call to action"
+      ]
+    },
+    "drafter": {
+      "agent": "content",
+      "output": "queue draft for blog-first-visit"
+    }
+  }
+}

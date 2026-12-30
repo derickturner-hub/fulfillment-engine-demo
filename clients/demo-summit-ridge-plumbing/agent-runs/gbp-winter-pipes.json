@@ -1,0 +1,35 @@
+{
+  "asset_id": "gbp-winter-pipes",
+  "mode": "recorded",
+  "agents": {
+    "keyword-research": {
+      "intent": "Informational, seasonal",
+      "secondary": [
+        "burst pipe prevention",
+        "pipe insulation Ogden",
+        "winterize plumbing"
+      ],
+      "questions": [
+        "How do I keep pipes from freezing?",
+        "What do I do if a pipe freezes?",
+        "What temperature do pipes freeze?"
+      ],
+      "angle": "Practical checklist plus what to do if a pipe freezes, ending with an inspection offer.",
+      "primary_keyword": "frozen pipes Ogden",
+      "note": "Illustrative research for a fictional client. The demo has no live keyword data; in production this agent pulls from your keyword tool."
+    },
+    "content-outline": {
+      "word_target": "120 to 250 words (Google post)",
+      "sections": [
+        "Hook: cold snaps and burst pipes",
+        "3 quick prevention steps",
+        "What to do if a pipe freezes",
+        "Offer: insulation and inspection"
+      ]
+    },
+    "drafter": {
+      "agent": "seo",
+      "output": "queue draft for gbp-winter-pipes"
+    }
+  }
+}

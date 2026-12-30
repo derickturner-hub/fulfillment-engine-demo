@@ -8,7 +8,7 @@
   },
   "reviser": "mechanical",
   "max_revisions": 3,
-  "generated_at": "2026-12-30T21:06:57.564Z",
+  "generated_at": "2026-12-30T21:49:51.100Z",
   "summary": {
     "total": 4,
     "passed": 1,
@@ -95,6 +95,45 @@
           "detail": "394 characters."
         }
       ],
+      "chain": {
+        "brief": {
+          "id": "gbp-winter-pipes",
+          "type": "gbp_post",
+          "requested_by": "Jordan",
+          "due": "2026-12-29",
+          "topic": "Winter pipe protection tips before the next cold snap",
+          "primary_keyword": "frozen pipes Ogden",
+          "audience": "Ogden homeowners",
+          "goal": "Book pre-freeze inspections"
+        },
+        "mode": "recorded",
+        "research": {
+          "intent": "Informational, seasonal",
+          "secondary": [
+            "burst pipe prevention",
+            "pipe insulation Ogden",
+            "winterize plumbing"
+          ],
+          "questions": [
+            "How do I keep pipes from freezing?",
+            "What do I do if a pipe freezes?",
+            "What temperature do pipes freeze?"
+          ],
+          "angle": "Practical checklist plus what to do if a pipe freezes, ending with an inspection offer.",
+          "primary_keyword": "frozen pipes Ogden",
+          "note": "Illustrative research for a fictional client. The demo has no live keyword data; in production this agent pulls from your keyword tool."
+        },
+        "outline": {
+          "word_target": "120 to 250 words (Google post)",
+          "sections": [
+            "Hook: cold snaps and burst pipes",
+            "3 quick prevention steps",
+            "What to do if a pipe freezes",
+            "Offer: insulation and inspection"
+          ]
+        },
+        "drafter": "seo"
+      },
       "before": {
         "title": "GBP post: Winter pipe protection",
         "text": "Cold snaps are hard on Ogden homes. A few minutes of prep can save you from a burst pipe: disconnect garden hoses, open cabinet doors under sinks on outside walls, and keep the thermostat at 55 degrees or higher when you travel. If a pipe does freeze, shut off the main valve and leave the faucet open while it thaws. Our team can inspect exposed lines and add insulation before the next storm.",
@@ -219,6 +258,43 @@
           "detail": "204 characters."
         }
       ],
+      "chain": {
+        "brief": {
+          "id": "gbp-drain-cleaning",
+          "type": "gbp_post",
+          "requested_by": "Jordan",
+          "due": "2026-12-30",
+          "topic": "Slow drains and camera inspection",
+          "primary_keyword": "drain cleaning Ogden",
+          "audience": "Homeowners with recurring clogs",
+          "goal": "Book drain service this week"
+        },
+        "mode": "recorded",
+        "research": {
+          "intent": "Transactional",
+          "secondary": [
+            "camera drain inspection",
+            "clogged drain repair",
+            "main line clog"
+          ],
+          "questions": [
+            "Why does my drain keep clogging?",
+            "What is a camera inspection?"
+          ],
+          "angle": "Recurring slow drains signal a deeper clog; camera inspection removes guesswork.",
+          "primary_keyword": "drain cleaning Ogden",
+          "note": "Illustrative research for a fictional client. The demo has no live keyword data; in production this agent pulls from your keyword tool."
+        },
+        "outline": {
+          "word_target": "120 to 250 words (Google post)",
+          "sections": [
+            "Problem: slow drains don't fix themselves",
+            "Method: camera inspection",
+            "Call to action"
+          ]
+        },
+        "drafter": "seo"
+      },
       "before": {
         "title": "GBP post: Slow drains",
         "text": "Slow drains rarely fix themselves — they usually mean buildup deeper in the line. Our technicians use camera inspection to find the clog and clear it without guesswork. Call us at (801) 555-0142 or visit https://example.com/summit-ridge-plumbing to get on the schedule this week.",
@@ -459,6 +535,53 @@
           "detail": "1550 words."
         }
       ],
+      "chain": {
+        "brief": {
+          "id": "blog-water-heater",
+          "type": "blog",
+          "requested_by": "Jordan",
+          "due": "2027-01-05",
+          "topic": "Repair or replace a water heater",
+          "primary_keyword": "water heater replacement in Ogden",
+          "audience": "Homeowners with a failing tank",
+          "goal": "Rank for replacement searches and book estimates"
+        },
+        "mode": "recorded",
+        "research": {
+          "intent": "Commercial investigation",
+          "secondary": [
+            "water heater repair Ogden",
+            "tankless water heater cost",
+            "how long do water heaters last",
+            "hard water and water heaters"
+          ],
+          "questions": [
+            "Should I repair or replace my water heater?",
+            "How long does a water heater last in Utah?",
+            "How much does water heater replacement cost?",
+            "Is tankless worth it?"
+          ],
+          "angle": "Hard water shortens tank life on the Wasatch Front; use the 50 percent rule to decide.",
+          "primary_keyword": "water heater replacement in Ogden",
+          "note": "Illustrative research for a fictional client. The demo has no live keyword data; in production this agent pulls from your keyword tool."
+        },
+        "outline": {
+          "word_target": "1,500 to 2,000 words",
+          "sections": [
+            "Key takeaways",
+            "How long water heaters last in Northern Utah",
+            "Signs it can be repaired",
+            "Signs it's time to replace",
+            "The 50 percent rule",
+            "Replacement cost",
+            "Tank or tankless",
+            "Making a new heater last longer",
+            "FAQ",
+            "Call to action"
+          ]
+        },
+        "drafter": "content"
+      },
       "before": {
         "title": "Should You Repair or Replace Your Water Heater?",
         "text": "If your water heater is more than ten years old and needs a major repair, replacement is usually the better investment. If it is newer and the problem is a single part, a repair often makes sense. This guide walks Ogden homeowners through the signs, costs and tradeoffs so you can decide with confidence, whether you are weighing a simple fix or planning a water heater replacement in Ogden this year. 🔥\nKey Takeaways\nMost tank water heaters last 8 to 12 years in Northern Utah, ...",
@@ -702,6 +825,52 @@
           "detail": "5 <h2> sections; needs 7 to 11."
         }
       ],
+      "chain": {
+        "brief": {
+          "id": "city-roy-ut",
+          "type": "city_page",
+          "requested_by": "Jordan",
+          "due": "2026-12-28",
+          "topic": "Service area page for Roy, UT",
+          "primary_keyword": "plumber in Roy UT",
+          "audience": "Roy homeowners searching for a local plumber",
+          "goal": "Rank in Roy and convert to calls"
+        },
+        "mode": "recorded",
+        "research": {
+          "intent": "Transactional, local",
+          "secondary": [
+            "Roy UT drain cleaning",
+            "water heater repair Roy",
+            "emergency plumber Roy UT",
+            "repiping Roy Utah"
+          ],
+          "questions": [
+            "Who is a good plumber in Roy?",
+            "Do you offer emergency service in Roy?",
+            "What do plumbing repairs cost in Roy?"
+          ],
+          "angle": "Roy's mix of 1960s homes near the base and newer west-side builds, each with different plumbing problems.",
+          "primary_keyword": "plumber in Roy UT",
+          "note": "Illustrative research for a fictional client. The demo has no live keyword data; in production this agent pulls from your keyword tool."
+        },
+        "outline": {
+          "word_target": "1,800 to 2,200 words, 7 to 11 sections",
+          "sections": [
+            "Plumbing in Roy homes",
+            "Services",
+            "Water heaters",
+            "Drains and sewer lines",
+            "Repiping older homes",
+            "Emergency service",
+            "Neighborhoods served",
+            "Pricing approach",
+            "FAQ",
+            "Call to action"
+          ]
+        },
+        "drafter": "content"
+      },
       "before": {
         "title": "Plumber in Roy, UT | Summit Ridge Plumbing",
         "text": "Homes in Roy range from 1960s ranch houses near the base to newer builds on the west side, and each era comes with its own plumbing quirks. Summit Ridge Plumbing has worked on both for years. We handle everything from a stubborn kitchen drain to a full repipe, and we explain the problem and the price before any work starts.\nPlumbing Services for Roy Homes\nOur licensed plumbers cover the work most Roy homeowners need, with trucks stocked so most jobs are finished in a single ...",
@@ -741,7 +910,7 @@
       "text": "Plumber in Roy, UT | Summit Ridge Plumbing (city_page) still fails QA after 3 self-correction attempts: word_count_depth, h2_section_depth",
       "done": false,
       "priority": "high",
-      "created_at": "2026-12-30T21:06:57.597Z"
+      "created_at": "2026-12-30T21:49:51.126Z"
     }
   ]
 }

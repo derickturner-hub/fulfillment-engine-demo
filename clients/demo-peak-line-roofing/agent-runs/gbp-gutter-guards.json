@@ -1,0 +1,34 @@
+{
+  "asset_id": "gbp-gutter-guards",
+  "mode": "recorded",
+  "agents": {
+    "keyword-research": {
+      "intent": "Commercial investigation",
+      "secondary": [
+        "ice dams Boise",
+        "fascia rot",
+        "gutter cleaning"
+      ],
+      "questions": [
+        "Are gutter guards worth it?",
+        "How long does install take?"
+      ],
+      "angle": "Clogged gutters cause fascia rot and ice dams; install takes half a day.",
+      "primary_keyword": "gutter guards Boise",
+      "note": "Illustrative research for a fictional client. The demo has no live keyword data; in production this agent pulls from your keyword tool."
+    },
+    "content-outline": {
+      "word_target": "120 to 250 words (Google post)",
+      "sections": [
+        "Problem",
+        "Solution",
+        "Install time",
+        "Call to action"
+      ]
+    },
+    "drafter": {
+      "agent": "seo",
+      "output": "queue draft for gbp-gutter-guards"
+    }
+  }
+}

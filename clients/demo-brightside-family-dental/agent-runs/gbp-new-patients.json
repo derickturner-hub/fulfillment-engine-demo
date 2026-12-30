@@ -1,0 +1,35 @@
+{
+  "asset_id": "gbp-new-patients",
+  "mode": "recorded",
+  "agents": {
+    "keyword-research": {
+      "intent": "Transactional, local",
+      "secondary": [
+        "dentist accepting new patients Mesa",
+        "Saturday dentist Mesa",
+        "kids dentist Mesa"
+      ],
+      "questions": [
+        "Is the dentist taking new patients?",
+        "Do you take my insurance?"
+      ],
+      "angle": "Early and Saturday hours, insurance checked before the first visit.",
+      "primary_keyword": "family dentist Mesa",
+      "note": "Illustrative research for a fictional client. The demo has no live keyword data; in production this agent pulls from your keyword tool."
+    },
+    "content-outline": {
+      "word_target": "120 to 250 words (Google post)",
+      "sections": [
+        "Welcome",
+        "Services",
+        "Hours",
+        "Insurance",
+        "Call to action"
+      ]
+    },
+    "drafter": {
+      "agent": "seo",
+      "output": "queue draft for gbp-new-patients"
+    }
+  }
+}

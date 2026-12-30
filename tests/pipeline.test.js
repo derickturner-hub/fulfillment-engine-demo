@@ -67,3 +67,18 @@ test('publisher renders a preview page for every published asset', async () => {
   assert.ok(!blog.includes('alert(1)'));
   assert.equal(searchSnippet({ id: 'b', type: 'blog', title: 'T', primary_keyword: 'water heater Ogden' }, profile).url, 'example.com/test/blog/water-heater-ogden');
 });
+
+test('every demo asset carries its brief and recorded agent run', async () => {
+  const { loadChain } = await import('../pipeline/agents.js');
+  const { readdirSync, readFileSync } = await import('node:fs');
+  const { join } = await import('node:path');
+  for (const slug of readdirSync('clients').filter(d => d.startsWith('demo-'))) {
+    const q = join('clients', slug, 'queue');
+    for (const f of readdirSync(q).filter(f => f.endsWith('.json'))) {
+      const id = JSON.parse(readFileSync(join(q, f), 'utf8')).id;
+      const c = loadChain(join('clients', slug), id);
+      assert.ok(c, `${slug}/${id} has a brief`);
+      assert.ok(c.research && c.outline, `${slug}/${id} has research and an outline`);
+    }
+  }
+});

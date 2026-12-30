@@ -1,0 +1,34 @@
+{
+  "asset_id": "gbp-storm-check",
+  "mode": "recorded",
+  "agents": {
+    "keyword-research": {
+      "intent": "Transactional, timely",
+      "secondary": [
+        "wind damage roof Boise",
+        "lifted shingles",
+        "storm roof repair"
+      ],
+      "questions": [
+        "How do I know if wind damaged my roof?",
+        "Is a roof inspection free?"
+      ],
+      "angle": "Damage isn't visible from the ground; photo-documented inspection.",
+      "primary_keyword": "roof inspection Boise",
+      "note": "Illustrative research for a fictional client. The demo has no live keyword data; in production this agent pulls from your keyword tool."
+    },
+    "content-outline": {
+      "word_target": "120 to 250 words (Google post)",
+      "sections": [
+        "Hook: last week's wind",
+        "Hidden damage risk",
+        "Free inspection with photos",
+        "Call to action"
+      ]
+    },
+    "drafter": {
+      "agent": "seo",
+      "output": "queue draft for gbp-storm-check"
+    }
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "asset_id": "city-roy-ut",
+  "mode": "recorded",
+  "agents": {
+    "keyword-research": {
+      "intent": "Transactional, local",
+      "secondary": [
+        "Roy UT drain cleaning",
+        "water heater repair Roy",
+        "emergency plumber Roy UT",
+        "repiping Roy Utah"
+      ],
+      "questions": [
+        "Who is a good plumber in Roy?",
+        "Do you offer emergency service in Roy?",
+        "What do plumbing repairs cost in Roy?"
+      ],
+      "angle": "Roy's mix of 1960s homes near the base and newer west-side builds, each with different plumbing problems.",
+      "primary_keyword": "plumber in Roy UT",
+      "note": "Illustrative research for a fictional client. The demo has no live keyword data; in production this agent pulls from your keyword tool."
+    },
+    "content-outline": {
+      "word_target": "1,800 to 2,200 words, 7 to 11 sections",
+      "sections": [
+        "Plumbing in Roy homes",
+        "Services",
+        "Water heaters",
+        "Drains and sewer lines",
+        "Repiping older homes",
+        "Emergency service",
+        "Neighborhoods served",
+        "Pricing approach",
+        "FAQ",
+        "Call to action"
+      ]
+    },
+    "drafter": {
+      "agent": "content",
+      "output": "queue draft for city-roy-ut"
+    }
+  }
+}

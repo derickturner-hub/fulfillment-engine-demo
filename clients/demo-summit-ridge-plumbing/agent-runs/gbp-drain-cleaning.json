@@ -1,0 +1,33 @@
+{
+  "asset_id": "gbp-drain-cleaning",
+  "mode": "recorded",
+  "agents": {
+    "keyword-research": {
+      "intent": "Transactional",
+      "secondary": [
+        "camera drain inspection",
+        "clogged drain repair",
+        "main line clog"
+      ],
+      "questions": [
+        "Why does my drain keep clogging?",
+        "What is a camera inspection?"
+      ],
+      "angle": "Recurring slow drains signal a deeper clog; camera inspection removes guesswork.",
+      "primary_keyword": "drain cleaning Ogden",
+      "note": "Illustrative research for a fictional client. The demo has no live keyword data; in production this agent pulls from your keyword tool."
+    },
+    "content-outline": {
+      "word_target": "120 to 250 words (Google post)",
+      "sections": [
+        "Problem: slow drains don't fix themselves",
+        "Method: camera inspection",
+        "Call to action"
+      ]
+    },
+    "drafter": {
+      "agent": "seo",
+      "output": "queue draft for gbp-drain-cleaning"
+    }
+  }
+}

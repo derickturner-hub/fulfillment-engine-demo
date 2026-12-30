@@ -1,0 +1,34 @@
+{
+  "asset_id": "gbp-whitening",
+  "mode": "recorded",
+  "agents": {
+    "keyword-research": {
+      "intent": "Transactional, seasonal",
+      "secondary": [
+        "in-office whitening",
+        "professional teeth whitening Mesa"
+      ],
+      "questions": [
+        "How long does whitening take?",
+        "Is professional whitening safe?"
+      ],
+      "angle": "One-hour in-office treatment by hygienists; December spots fill fast.",
+      "primary_keyword": "teeth whitening Mesa",
+      "note": "Illustrative research for a fictional client. The demo has no live keyword data; in production this agent pulls from your keyword tool."
+    },
+    "content-outline": {
+      "word_target": "120 to 250 words (Google post)",
+      "sections": [
+        "Hook",
+        "Treatment",
+        "Safety",
+        "Urgency",
+        "Call to action"
+      ]
+    },
+    "drafter": {
+      "agent": "seo",
+      "output": "queue draft for gbp-whitening"
+    }
+  }
+}
