@@ -4,7 +4,7 @@ A file-backed system for running agency fulfillment work (local SEO, Google Busi
 
 An account manager files a brief. Specialist agents research keywords, outline and draft it. A deterministic QA gate checks every asset against house rules and the client's own rules. Failures get targeted fixes, up to three passes. Anything still failing is published anyway and handed to the account manager with exactly what's left, so the pipeline never stalls and nothing slips through silently. Account managers, project managers and leadership each get their own view.
 
-**See it without installing anything:** [live dashboard](https://claude.ai/artifact/9LK7urN5qbwVRXQhvRUzsb) (results from one run across three fictional clients).
+**See it without installing anything:** [live dashboard](https://derickturner-hub.github.io/fulfillment-engine-demo/dashboard/) (results from one run across three fictional clients).
 
 **Try it in under a minute:**
 
@@ -51,7 +51,9 @@ graph LR
 | Layer | What checks it | What it catches | What happens on a miss |
 | :--- | :--- | :--- | :--- |
 | 1. Rules | Plain code (`content-review/lib/qaChecklist.js`) | Formatting, length, structure, headings, contact details in the wrong place, the client's banned phrases | Automatic targeted fixes, up to 3 passes; stops early if a pass can't fix anything |
-| 2. Substance | An AI editor with a fixed rubric (`content-review/lib/substance.js`) | Claims not backed by the client's approved facts, promises and regulated claims, off-voice copy, generic filler, missing the brief's goal | Goes to the account manager with the exact words quoted and a suggested fix |
+| 2. Substance | An AI editor with a fixed rubric (`content-review/lib/substance.js`) | Claims not backed by the client's approved facts, promises and regulated claims, off-voice copy, generic filler, missing the brief's goal, and no Move 37 | Goes to the account manager with the exact words quoted and a suggested fix |
+
+**The Move 37 rule.** Named after AlphaGo's Move 37 against Lee Sedol in 2016, the unconventional play estimated at a 1-in-10,000 chance of a human choosing it, which helped win the game. Every brief names an unconventional but sound angle, the drafting agents are told to deliver it, and the AI editor scores whether the piece has an insight a typical competitor page wouldn't. It's a pass/fail gate for long-form pieces and a scored flag for short posts. Novelty never outranks accuracy.
 
 Every substance score has a pass mark, and "claims match approved facts" and "nothing risky" must score 4 of 5 or better. A saved review is tied to the exact text it reviewed: if the text changes, the review no longer counts and the asset goes back to a person.
 
@@ -68,7 +70,7 @@ Three fictional businesses in different industries, each with an account manager
 | Peak Line Roofing | Three Google posts | Pass | Pass, with small details to confirm | Ready |
 | Brightside Family Dental | Google post: new patients | Pass | "so there are no surprises" reads as a cost promise | To a person |
 | | Google post: whitening | Pass | Pass; flags consent for a before-and-after photo | Ready |
-| | Blog: child's first visit | 899 words, this client needs 1,200 | Pass | To a person |
+| | Blog: child's first visit | 899 words, this client needs 1,200 | No Move 37: it says what every first-visit article says | To a person |
 
 **What this shows:** when the drafting agents get the rules, AI first drafts mostly pass formatting. Where they actually fall down is depth and substance: running short on long pieces, and stating things nobody approved. That's why the second layer exists.
 

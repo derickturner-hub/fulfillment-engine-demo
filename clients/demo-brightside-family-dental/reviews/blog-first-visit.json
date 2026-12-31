@@ -7,7 +7,8 @@
     "safe_to_publish": 4,
     "client_voice": 5,
     "specific_not_generic": 3,
-    "serves_the_brief": 4
+    "serves_the_brief": 4,
+    "move_37": 2
   },
   "findings": [
     {
@@ -23,6 +24,13 @@
       "quote": "use a smear of fluoride toothpaste about the size of a grain of rice",
       "issue": "General health guidance. Matches common pediatric guidance, but should be confirmed by Dr. Reyes.",
       "fix": "Have the dentist approve the toothpaste amounts before publishing."
+    },
+    {
+      "criterion": "move_37",
+      "severity": "medium",
+      "quote": "Here's what happens during a first dental visit in Mesa",
+      "issue": "Covers what every first-visit article covers; no angle a parent couldn't find on ten other dental sites.",
+      "fix": "Add something unconventional but sound, for example a parent's script for the car ride there, written by the team."
     }
   ],
   "summary": "Accurate, careful and warm. Generic in places, and the rules engine flags it for length."

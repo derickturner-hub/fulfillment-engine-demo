@@ -31,7 +31,14 @@ export const RUBRIC = [
     ask: 'Local and practical detail a competitor\'s page would not have. Not generic copy that could run for any business.' },
   { id: 'serves_the_brief', name: 'Does the job the brief asked for', gate: 3,
     ask: 'Delivers on the brief\'s goal and audience, answers the obvious questions, and ends with a clear next step.' },
+  // Move 37: AlphaGo's unconventional move in Game 2 against Lee Sedol (2016), estimated at a
+  // 1-in-10,000 chance of a human playing it, that helped win the game. Every long-form piece
+  // needs one sound, non-obvious insight a typical competitor page wouldn't have.
+  { id: 'move_37', name: 'Has a Move 37', gate: 3, gateByType: { gbp_post: 0 },
+    ask: 'Contains at least one unconventional but accurate, defensible insight, angle or recommendation that a typical competitor page would not include. Generic advice scores 1 to 2. Gated for long-form pieces; scored but not gated for short posts.' },
 ];
+
+export const gateFor = (c, type) => (c.gateByType && type in c.gateByType ? c.gateByType[type] : c.gate);
 
 export function contentHash(item) {
   const text = [item.title, item.meta_description, item.body, item.cta_url].map(x => x || '').join('\n');
@@ -39,8 +46,8 @@ export function contentHash(item) {
 }
 
 /** Pass/fail from scores: every criterion must meet its gate. */
-export function verdict(scores) {
-  const misses = RUBRIC.filter(c => (scores[c.id] ?? 0) < c.gate).map(c => c.id);
+export function verdict(scores, type) {
+  const misses = RUBRIC.filter(c => (scores[c.id] ?? 0) < gateFor(c, type)).map(c => c.id);
   return { status: misses.length ? 'fail' : 'pass', misses };
 }
 
@@ -50,7 +57,8 @@ export function buildReviewPrompt(item, profile, brief) {
     'You are a senior editor reviewing agency content before it goes live. Score it against the rubric. Be strict: when unsure, score lower and say why.',
     '',
     'Rubric (score each 1 to 5):',
-    ...RUBRIC.map(c => `- ${c.id}: ${c.ask} (passes at ${c.gate}+)`),
+    ...RUBRIC.map(c => `- ${c.id}: ${c.ask} (passes at ${gateFor(c, item.type)}+)`),
+    brief?.move_37 ? `The brief's intended Move 37: ${brief.move_37}` : '',
     '',
     `Client: ${profile.name} (${profile.city})`,
     `Approved facts: ${JSON.stringify(profile.facts || {})}`,
@@ -95,6 +103,6 @@ export function reviewSubstance(item, { profile, brief, clientDir, mode = 'recor
         summary: 'The text changed after this review was saved, so the review no longer counts. Needs a fresh review.' };
     }
   }
-  const v = verdict(review.scores || {});
+  const v = verdict(review.scores || {}, item.type);
   return { ...review, ...v, content_hash: hash };
 }

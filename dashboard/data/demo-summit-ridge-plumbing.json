@@ -20,7 +20,7 @@
   },
   "reviser": "mechanical",
   "max_revisions": 3,
-  "generated_at": "2026-12-30T22:09:15.335Z",
+  "generated_at": "2026-12-31T17:57:07.051Z",
   "summary": {
     "total": 4,
     "passed": 1,
@@ -162,7 +162,8 @@
           "safe_to_publish": 5,
           "client_voice": 5,
           "specific_not_generic": 4,
-          "serves_the_brief": 4
+          "serves_the_brief": 4,
+          "move_37": 2
         },
         "findings": [
           {
@@ -171,6 +172,13 @@
             "quote": "before the next cold snap",
             "issue": "No local detail; the same post could run for any cold-climate plumber.",
             "fix": "Mention Ogden or Weber County winters, or the crawl spaces common in older local homes."
+          },
+          {
+            "criterion": "move_37",
+            "severity": "low",
+            "quote": "If a pipe freezes, call us before you try to thaw it",
+            "issue": "Standard freeze tips any plumber posts; nothing a competitor wouldn't say.",
+            "fix": "Add the non-obvious point: open the cabinet doors on outside walls is common, but tell them which Ogden-era homes have crawl space lines that freeze first."
           }
         ],
         "summary": "Accurate, safe, practical advice with a clear offer. Ready to publish.",
@@ -328,7 +336,8 @@
           "safe_to_publish": 3,
           "client_voice": 4,
           "specific_not_generic": 3,
-          "serves_the_brief": 4
+          "serves_the_brief": 4,
+          "move_37": 3
         },
         "findings": [
           {
@@ -554,7 +563,8 @@
           "topic": "Repair or replace a water heater",
           "primary_keyword": "water heater replacement in Ogden",
           "audience": "Homeowners with a failing tank",
-          "goal": "Rank for replacement searches and book estimates"
+          "goal": "Rank for replacement searches and book estimates",
+          "move_37": "Hard water, not age alone, decides when an Ogden water heater should be replaced."
         },
         "mode": "recorded",
         "research": {
@@ -601,7 +611,8 @@
           "safe_to_publish": 4,
           "client_voice": 5,
           "specific_not_generic": 4,
-          "serves_the_brief": 4
+          "serves_the_brief": 4,
+          "move_37": 3
         },
         "findings": [
           {
@@ -833,7 +844,8 @@
           "topic": "Service area page for Roy, UT",
           "primary_keyword": "plumber in Roy UT",
           "audience": "Roy homeowners searching for a local plumber",
-          "goal": "Rank in Roy and convert to calls"
+          "goal": "Rank in Roy and convert to calls",
+          "move_37": "Roy's plumbing problems split by housing era, so diagnose by when the home was built."
         },
         "mode": "recorded",
         "research": {
@@ -879,7 +891,8 @@
           "safe_to_publish": 4,
           "client_voice": 5,
           "specific_not_generic": 5,
-          "serves_the_brief": 4
+          "serves_the_brief": 4,
+          "move_37": 4
         },
         "findings": [
           {
@@ -950,21 +963,21 @@
       "text": "GBP post: Slow drains (gbp_post) still fails QA after 0 self-correction attempts: substance:safe_to_publish",
       "done": false,
       "priority": "high",
-      "created_at": "2026-12-30T22:09:15.361Z"
+      "created_at": "2026-12-31T17:57:07.066Z"
     },
     {
       "id": "qa-flag-blog-water-heater",
       "text": "Water Heater Repair vs. Replacement in Ogden | Summit Ridge Plumbing (blog) still fails QA after 1 self-correction attempts: word_count_depth",
       "done": false,
       "priority": "high",
-      "created_at": "2026-12-30T22:09:15.366Z"
+      "created_at": "2026-12-31T17:57:07.071Z"
     },
     {
       "id": "qa-flag-city-roy-ut",
       "text": "Plumber in Roy, UT | Summit Ridge Plumbing (city_page) still fails QA after 1 self-correction attempts: word_count_depth, substance:accurate_claims",
       "done": false,
       "priority": "high",
-      "created_at": "2026-12-30T22:09:15.369Z"
+      "created_at": "2026-12-31T17:57:07.074Z"
     }
   ],
   "backlog": [
@@ -976,7 +989,8 @@
       "topic": "Tankless vs tank water heaters for Ogden homes",
       "primary_keyword": "tankless water heater Ogden",
       "audience": "Homeowners replacing a water heater",
-      "goal": "Capture comparison searches"
+      "goal": "Capture comparison searches",
+      "move_37": "In hard water, tankless only wins if you commit to descaling; otherwise a high-efficiency tank is the better buy."
     },
     {
       "id": "city-layton-ut",

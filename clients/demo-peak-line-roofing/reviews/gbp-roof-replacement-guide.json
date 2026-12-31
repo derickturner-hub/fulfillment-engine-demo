@@ -7,7 +7,8 @@
     "safe_to_publish": 5,
     "client_voice": 5,
     "specific_not_generic": 4,
-    "serves_the_brief": 4
+    "serves_the_brief": 4,
+    "move_37": 3
   },
   "findings": [
     {

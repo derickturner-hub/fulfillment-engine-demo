@@ -7,7 +7,8 @@
     "safe_to_publish": 5,
     "client_voice": 5,
     "specific_not_generic": 4,
-    "serves_the_brief": 4
+    "serves_the_brief": 4,
+    "move_37": 2
   },
   "findings": [
     {
@@ -16,6 +17,13 @@
       "quote": "before the next cold snap",
       "issue": "No local detail; the same post could run for any cold-climate plumber.",
       "fix": "Mention Ogden or Weber County winters, or the crawl spaces common in older local homes."
+    },
+    {
+      "criterion": "move_37",
+      "severity": "low",
+      "quote": "If a pipe freezes, call us before you try to thaw it",
+      "issue": "Standard freeze tips any plumber posts; nothing a competitor wouldn't say.",
+      "fix": "Add the non-obvious point: open the cabinet doors on outside walls is common, but tell them which Ogden-era homes have crawl space lines that freeze first."
     }
   ],
   "summary": "Accurate, safe, practical advice with a clear offer. Ready to publish."

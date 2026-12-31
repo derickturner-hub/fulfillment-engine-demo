@@ -17,7 +17,7 @@
   },
   "reviser": "mechanical",
   "max_revisions": 3,
-  "generated_at": "2026-12-30T22:09:15.380Z",
+  "generated_at": "2026-12-31T17:57:07.083Z",
   "summary": {
     "total": 3,
     "passed": 3,
@@ -158,7 +158,8 @@
           "safe_to_publish": 4,
           "client_voice": 5,
           "specific_not_generic": 4,
-          "serves_the_brief": 5
+          "serves_the_brief": 5,
+          "move_37": 3
         },
         "findings": [
           {
@@ -325,7 +326,8 @@
           "safe_to_publish": 4,
           "client_voice": 4,
           "specific_not_generic": 4,
-          "serves_the_brief": 4
+          "serves_the_brief": 4,
+          "move_37": 2
         },
         "findings": [
           {
@@ -341,6 +343,13 @@
             "quote": "Most Boise-area installs take about half a day",
             "issue": "Install time comes from the brief's research, not the approved facts.",
             "fix": "Have the account manager confirm typical install time."
+          },
+          {
+            "criterion": "move_37",
+            "severity": "low",
+            "quote": "Gutter guards keep leaves and needles out",
+            "issue": "Standard gutter guard pitch.",
+            "fix": "Add a non-obvious angle, such as which tree types around Boise make guards worth it and which don't."
           }
         ],
         "summary": "Clear and useful. Two small claims worth confirming, nothing blocking.",
@@ -502,7 +511,8 @@
           "safe_to_publish": 5,
           "client_voice": 5,
           "specific_not_generic": 4,
-          "serves_the_brief": 4
+          "serves_the_brief": 4,
+          "move_37": 3
         },
         "findings": [
           {
@@ -549,7 +559,8 @@
       "topic": "Roof replacement buyer's guide (moved from the escalated Google post)",
       "primary_keyword": "roof replacement Boise",
       "audience": "Homeowners planning a new roof",
-      "goal": "Generate replacement estimates"
+      "goal": "Generate replacement estimates",
+      "move_37": "The cheapest bid often costs more because it skips ventilation, the part buyers never see."
     }
   ]
 }

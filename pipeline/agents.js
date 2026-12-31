@@ -61,7 +61,8 @@ export function draftLive(slug, briefId, root = ROOT) {
     'You are the keyword-research agent. Build a keyword plan for this brief.',
     readRules(root, 'keyword-research'),
     `Client: ${profile.name} (${profile.city}). Brief: ${JSON.stringify(brief)}`,
-    'Reply with ONLY JSON: {"intent": str, "primary_keyword": str, "secondary": [str], "questions": [str], "angle": str}',
+    'Also propose a Move 37: one unconventional but defensible angle competitors are missing.',
+    'Reply with ONLY JSON: {"intent": str, "primary_keyword": str, "secondary": [str], "questions": [str], "angle": str, "move_37": str}',
   ].join('\n\n'));
 
   const outline = askClaude([
@@ -76,6 +77,7 @@ export function draftLive(slug, briefId, root = ROOT) {
     : '{"id","type","title","meta_description","primary_keyword","body"} where body is HTML starting with one <h1>';
   const draft = askClaude([
     `You are the ${domain} agent. Write the asset from the outline. Follow the domain rules.`,
+    'Move 37 rule: include at least one sound, non-obvious insight or recommendation a typical competitor page would not have (AlphaGo\'s Move 37: unconventional, 1-in-10,000, and right). Use the brief\'s move_37 angle if it has one. Never trade accuracy for novelty.',
     readRules(root, domain),
     `Client: ${JSON.stringify(profile)}\nBrief: ${JSON.stringify(brief)}\nKeyword plan: ${JSON.stringify(research)}\nOutline: ${JSON.stringify(outline)}`,
     `Reply with ONLY one JSON object shaped ${shape}. Use id "${brief.id}".`,

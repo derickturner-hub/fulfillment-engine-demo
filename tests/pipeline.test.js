@@ -98,7 +98,9 @@ test('every demo asset carries its brief and recorded agent run', async () => {
 
 test('substance review: gates, stale reviews and escalation', async () => {
   const { verdict, reviewSubstance, contentHash } = await import('../content-review/lib/substance.js');
-  const ok = { accurate_claims: 5, safe_to_publish: 4, client_voice: 3, specific_not_generic: 3, serves_the_brief: 3 };
+  const ok = { accurate_claims: 5, safe_to_publish: 4, client_voice: 3, specific_not_generic: 3, serves_the_brief: 3, move_37: 3 };
+  assert.equal(verdict({ ...ok, move_37: 1 }, 'gbp_post').status, 'pass', 'Move 37 is not gated for short posts');
+  assert.deepEqual(verdict({ ...ok, move_37: 2 }, 'blog').misses, ['move_37']);
   assert.equal(verdict(ok).status, 'pass');
   assert.deepEqual(verdict({ ...ok, safe_to_publish: 3 }).misses, ['safe_to_publish']);
 
